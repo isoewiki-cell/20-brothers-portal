@@ -1,1 +1,985 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>20 Brothers Limited Mabera — Member & Executive Contribution Portal</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { theme: { extend: { colors: { brand: { 950: '#062419', 900: '#0b3b28', 800: '#105338', 700: '#156b48', 600: '#1b855a', 50: '#eefaf4', }, gold: { 500: '#eab308', 400: '#facc15', 100: '#fef9c3', } } } } }; </script> <style> @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'); body { font-family: 'Inter', sans-serif; background-color: #f3f6f4; } .progress-bar-fill { transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); } @media print { .no-print { display: none !important; } body { background: #ffffff !important; } .print-card { box-shadow: none !important; border: 1px solid #d1d5db !important; } } </style> </head> <body class="min-h-screen text-slate-800 antialiased"> <!-- Top Navigation Bar --> <header class="bg-brand-950 text-white border-b border-brand-800 sticky top-0 z-30 no-print"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3"> <div class="flex items-center gap-3 min-w-0"> <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-amber-600 text-brand-950 font-extrabold flex items-center justify-center shadow-md shrink-0 text-sm"> 20B </div> <div class="truncate"> <div class="flex items-center gap-2"> <span class="font-bold tracking-tight text-sm sm:text-base truncate">20 BROTHERS LIMITED MABERA</span> <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-800 text-gold-400 border border-brand-700"> FY Oct 2026 – Oct 2027 </span> </div> <p class="text-xs text-emerald-200/80 truncate">All Members Registered • Shares (KES 2,500) & Welfare (KES 1,220)</p> </div> </div> <div class="flex items-center gap-2 sm:gap-3 shrink-0" id="header-actions"> <!-- Populated dynamically --> </div> </div> </header> <!-- Main Application Container --> <main id="app-root" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"></main> <!-- Toast Notification --> <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print"> <div class="bg-brand-950 text-white border border-brand-700 px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm"> <span class="w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0"></span> <span id="toast-message">Action completed</span> </div> </div> <script> // ========================================================================= // FINANCIAL YEAR & TARGET CONFIGURATION (OCT 2026 - OCT 2027) // ========================================================================= const FY_MONTHS = [ { key: '2026-10', label: 'Oct 2026', short: 'Oct', half: 'H1' }, { key: '2026-11', label: 'Nov 2026', short: 'Nov', half: 'H1' }, { key: '2026-12', label: 'Dec 2026', short: 'Dec', half: 'H1' }, { key: '2027-01', label: 'Jan 2027', short: 'Jan', half: 'H1' }, { key: '2027-02', label: 'Feb 2027', short: 'Feb', half: 'H1' }, { key: '2027-03', label: 'Mar 2027', short: 'Mar', half: 'H1' }, { key: '2027-04', label: 'Apr 2027', short: 'Apr', half: 'H2' }, { key: '2027-05', label: 'May 2027', short: 'May', half: 'H2' }, { key: '2027-06', label: 'Jun 2027', short: 'Jun', half: 'H2' }, { key: '2027-07', label: 'Jul 2027', short: 'Jul', half: 'H2' }, { key: '2027-08', label: 'Aug 2027', short: 'Aug', half: 'H2' }, { key: '2027-09', label: 'Sep 2027', short: 'Sep', half: 'H2' }, { key: '2027-10', label: 'Oct 2027', short: 'Oct', half: 'H2' } ]; const TARGETS = { shares: 2500, // KES 2,500 per cycle/month target welfare: 1220 // KES 1,220 per cycle/month target }; const STORAGE_KEY = 'twenty_brothers_mabera_fy26_27_v3'; // Exact 26-member roster & October 2026 baseline from uploaded screenshots const INITIAL_MEMBERS = [ { id: '20B-01', name: 'Charles Gibiti', role: 'Chairperson', phone: '07XX-000-001', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-02', name: 'Isoe Wicliffe', role: 'Secretary & Admin', phone: '07XX-000-002', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-03', name: 'Chacha Kigera', role: 'Assistant Chairperson', phone: '07XX-000-003', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-04', name: 'Moses Isaiah', role: 'Assistant Secretary', phone: '07XX-000-004', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-05', name: 'Dan Boke', role: 'Treasurer & Admin', phone: '07XX-000-005', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-06', name: 'Elijah Wambura', role: 'Welfare Chair', phone: '07XX-000-006', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-07', name: 'Samuel Getanda', role: 'Member', phone: '07XX-000-007', pin: '1234', sharesOct: 2500, welfareOct: 500 }, { id: '20B-08', name: 'Lucas Kamotho', role: 'Member', phone: '07XX-000-008', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-09', name: 'Stephen Murimi', role: 'Member', phone: '07XX-000-009', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-10', name: 'Peter Boke', role: 'Member', phone: '07XX-000-010', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-11', name: 'Kevin Nsato', role: 'Member', phone: '07XX-000-011', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-12', name: 'Fabian Sagati', role: 'Member', phone: '07XX-000-012', pin: '1234', sharesOct: 2500, welfareOct: 0 }, { id: '20B-13', name: 'David Robi', role: 'Member', phone: '07XX-000-013', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-14', name: 'Godfrey Magoe', role: 'Member', phone: '07XX-000-014', pin: '1234', sharesOct: 2500, welfareOct: 0 }, { id: '20B-15', name: 'Felix Nyanokwe', role: 'Member', phone: '07XX-000-015', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-16', name: 'Willy Wambura', role: 'Member', phone: '07XX-000-016', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-17', name: 'Peter Mwita', role: 'Member', phone: '07XX-000-017', pin: '1234', sharesOct: 2500, welfareOct: 0 }, { id: '20B-18', name: 'Matiko Hezekiah', role: 'Member', phone: '07XX-000-018', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-19', name: 'Steve Oganga', role: 'Member', phone: '07XX-000-019', pin: '1234', sharesOct: 2500, welfareOct: 0 }, { id: '20B-20', name: 'Moses Wambura', role: 'Member', phone: '07XX-000-020', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-21', name: 'Sammy Rioba', role: 'Member', phone: '07XX-000-021', pin: '1234', sharesOct: 2500, welfareOct: 0 }, { id: '20B-22', name: 'Patrick Masegeso', role: 'Member', phone: '07XX-000-022', pin: '1234', sharesOct: 2500, welfareOct: 0 }, { id: '20B-23', name: 'Patrick Bogonko', role: 'Member', phone: '07XX-000-023', pin: '1234', sharesOct: 2500, welfareOct: 1220 }, { id: '20B-24', name: 'Sheryl John', role: 'Member', phone: '07XX-000-024', pin: '1234', sharesOct: 2500, welfareOct: 0 }, { id: '20B-25', name: 'Kelvin Marwa', role: 'Member', phone: '07XX-000-025', pin: '1234', sharesOct: 2500, welfareOct: 0 }, { id: '20B-26', name: 'Charles Rioba', role: 'Member', phone: '07XX-000-026', pin: '1234', sharesOct: 2500, welfareOct: 0 } ]; function createFreshState() { // Monthly records map: { '2026-10': { shares: number|null, welfare: number|null }, ... } // null means blank/unrecorded (used for Nov 2026 - Oct 2027 until recorded) const members = INITIAL_MEMBERS.map((m, idx) => { const months = {}; FY_MONTHS.forEach((fm) => { if (fm.key === '2026-10') { months[fm.key] = { shares: m.sharesOct, welfare: m.welfareOct }; } else { months[fm.key] = { shares: null, welfare: null }; } }); const isAdmin = ['20B-01', '20B-02', '20B-05'].includes(m.id); return { id: m.id, name: m.name, role: m.role, phone: m.phone, pin: m.pin, isAdmin, months }; }); const ledger = []; let txCounter = 1001; INITIAL_MEMBERS.forEach((m, idx) => { const dateStr = `2026-10-${String((idx % 10) + 1).padStart(2, '0')}`; if (m.sharesOct > 0) { ledger.push({ id: `TX-${txCounter++}`, date: dateStr, monthKey: '2026-10', memberId: m.id, memberName: m.name, category: 'Shares', amount: m.sharesOct, ref: `OCT-SH-${String(idx + 1).padStart(2, '0')}`, verifiedBy: 'Dan Boke (Treasurer)' }); } if (m.welfareOct > 0) { ledger.push({ id: `TX-${txCounter++}`, date: dateStr, monthKey: '2026-10', memberId: m.id, memberName: m.name, category: 'Welfare', amount: m.welfareOct, ref: m.welfareOct < 1220 ? `OCT-WF-PART-${String(idx + 1).padStart(2, '0')}` : `OCT-WF-${String(idx + 1).padStart(2, '0')}`, verifiedBy: 'Elijah Wambura / Dan Boke' }); } }); return { currentUserId: null, inspectedMemberId: null, activeTab: 'portal', // 'portal' | 'admin' monthViewMode: 'all', // 'all' | 'h1' | 'h2' members, ledger }; } let state = loadState(); function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const parsed = JSON.parse(raw); if (Array.isArray(parsed.members) && parsed.members.length === 26) { return parsed; } } } catch (e) { console.warn('Storage load fallback:', e); } const fresh = createFreshState(); saveState(fresh); return fresh; } function saveState(nextState = state) { state = nextState; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.warn('Storage save error:', e); } } function formatKES(num) { return 'KES ' + Number(num || 0).toLocaleString('en-KE'); } function showToast(msg) { const el = document.getElementById('toast'); const textEl = document.getElementById('toast-message'); textEl.textContent = msg; el.classList.remove('translate-y-20', 'opacity-0'); el.classList.add('translate-y-0', 'opacity-100'); clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(() => { el.classList.remove('translate-y-0', 'opacity-100'); el.classList.add('translate-y-20', 'opacity-0'); }, 3200); } // Compute totals & progress for a single member across Oct 2026 - Oct 2027 function getMemberStats(member) { let totalShares = 0; let totalWelfare = 0; let recordedMonthsCount = 0; FY_MONTHS.forEach((fm) => { const rec = member.months?.[fm.key] || { shares: null, welfare: null }; const hasShares = rec.shares !== null && rec.shares !== undefined; const hasWelfare = rec.welfare !== null && rec.welfare !== undefined; if (hasShares || hasWelfare) { recordedMonthsCount += 1; } if (hasShares) totalShares += Number(rec.shares); if (hasWelfare) totalWelfare += Number(rec.welfare); }); // Active/recorded cycle target (based on months that have been recorded so far) const activeMonths = Math.max(1, recordedMonthsCount); const activeSharesTarget = activeMonths * TARGETS.shares; const activeWelfareTarget = activeMonths * TARGETS.welfare; // Full 13-month FY target (Oct 2026 - Oct 2027) const fullFySharesTarget = FY_MONTHS.length * TARGETS.shares; const fullFyWelfareTarget = FY_MONTHS.length * TARGETS.welfare; const fullFyTotalTarget = fullFySharesTarget + fullFyWelfareTarget; const totalContributed = totalShares + totalWelfare; const sharesActivePct = Math.min(100, Math.round((totalShares / activeSharesTarget) * 100)); const welfareActivePct = Math.min(100, Math.round((totalWelfare / activeWelfareTarget) * 100)); const fyOverallPct = Math.min(100, Math.round((totalContributed / fullFyTotalTarget) * 100)); const sharesBalanceActive = Math.max(0, activeSharesTarget - totalShares); const welfareBalanceActive = Math.max(0, activeWelfareTarget - totalWelfare); return { totalShares, totalWelfare, totalContributed, recordedMonthsCount, activeSharesTarget, activeWelfareTarget, fullFySharesTarget, fullFyWelfareTarget, fullFyTotalTarget, sharesActivePct, welfareActivePct, fyOverallPct, sharesBalanceActive, welfareBalanceActive }; } function getGroupStats() { let groupShares = 0; let groupWelfare = 0; let octSharesCleared = 0; let octWelfareCleared = 0; let octWelfarePartial = 0; state.members.forEach((m) => { const stats = getMemberStats(m); groupShares += stats.totalShares; groupWelfare += stats.totalWelfare; const oct = m.months['2026-10'] || { shares: null, welfare: null }; if ((oct.shares || 0) >= TARGETS.shares) octSharesCleared += 1; if ((oct.welfare || 0) >= TARGETS.welfare) { octWelfareCleared += 1; } else if ((oct.welfare || 0) > 0) { octWelfarePartial += 1; } }); const count = state.members.length; const octSharesTarget = count * TARGETS.shares; const octWelfareTarget = count * TARGETS.welfare; return { memberCount: count, groupShares, groupWelfare, groupTotal: groupShares + groupWelfare, octSharesCleared, octWelfareCleared, octWelfarePartial, octSharesTarget, octWelfareTarget }; } // ========================================================================= // ACTIONS // ========================================================================= function loginAs(memberId) { const member = state.members.find((m) => m.id === memberId); if (!member) return; state.currentUserId = member.id; state.inspectedMemberId = member.id; state.activeTab = 'portal'; saveState(); render(); showToast(`Logged in as ${member.name}`); } function logoutUser() { state.currentUserId = null; state.inspectedMemberId = null; state.activeTab = 'portal'; saveState(); render(); showToast('Signed out of portal'); } function openLoginScreen() { state.currentUserId = null; state.inspectedMemberId = null; saveState(); render(); } function switchTab(tab) { state.activeTab = tab; saveState(); render(); } function setMonthViewMode(mode) { state.monthViewMode = mode; saveState(); render(); } function inspectMember(memberId) { state.inspectedMemberId = memberId; state.activeTab = 'portal'; saveState(); render(); const target = state.members.find((m) => m.id === memberId); if (target) showToast(`Viewing ${target.name}'s portal`); } function resetToOctBaseline() { const fresh = createFreshState(); fresh.currentUserId = state.currentUserId; fresh.inspectedMemberId = state.inspectedMemberId || state.currentUserId; fresh.activeTab = state.activeTab; fresh.monthViewMode = state.monthViewMode; saveState(fresh); render(); showToast('Reset to Oct 2026 screenshot baseline (Nov 2026–Oct 2027 blank)'); } function clearMonthCell(memberId, monthKey, field) { const member = state.members.find((m) => m.id === memberId); if (!member) return; if (!member.months[monthKey]) { member.months[monthKey] = { shares: null, welfare: null }; } member.months[monthKey][field] = null; saveState(); render(); showToast(`Cleared ${field} for ${member.name} (${monthKey})`); } // ========================================================================= // RENDER HEADER & LOGIN VIEW // ========================================================================= function renderHeader() { const headerActions = document.getElementById('header-actions'); const currentUser = state.members.find((m) => m.id === state.currentUserId); if (!currentUser) { headerActions.innerHTML = ` <button onclick="openLoginScreen()" class="px-3.5 py-2 rounded-lg bg-gold-400 hover:bg-gold-500 text-brand-950 font-semibold text-xs sm:text-sm transition shadow"> Member / Executive Login </button> `; return; } const adminSwitch = currentUser.isAdmin ? ` <div class="inline-flex rounded-lg bg-brand-900 p-1 border border-brand-700"> <button onclick="switchTab('portal')" class="px-2.5 sm:px-3 py-1 rounded-md text-xs font-semibold transition ${ state.activeTab === 'portal' ? 'bg-gold-400 text-brand-950' : 'text-emerald-100 hover:text-white' }"> My Portal </button> <button onclick="switchTab('admin')" class="px-2.5 sm:px-3 py-1 rounded-md text-xs font-semibold transition ${ state.activeTab === 'admin' ? 'bg-gold-400 text-brand-950' : 'text-emerald-100 hover:text-white' }"> Executive Panel </button> </div> ` : ''; headerActions.innerHTML = ` ${adminSwitch} <button onclick="openLoginScreen()" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg bg-brand-800 hover:bg-brand-700 text-emerald-100 text-xs font-medium border border-brand-700 transition"> Switch Account </button> <button onclick="logoutUser()" class="px-3 py-1.5 rounded-lg bg-red-600/90 hover:bg-red-600 text-white text-xs font-semibold transition"> Log Out </button> `; } function renderLoginView() { const g = getGroupStats(); const memberOptions = state.members .map((m) => `<option value="${m.id}">${m.id} — ${m.name} (${m.role})</option>`) .join(''); return ` <div class="space-y-6"> <!-- Hero Banner --> <div class="bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-brand-700/60"> <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"> <div class="space-y-2 max-w-2xl"> <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-800/90 border border-brand-600 text-gold-400 text-xs font-semibold"> <span>FINANCIAL YEAR: OCTOBER 2026 – OCTOBER 2027</span> </div> <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight"> 20 Brothers Limited Mabera Portal </h1> <p class="text-sm sm:text-base text-emerald-100/90"> All <strong>26 members</strong> are already registered. Log in to view your personal monthly columns (<strong>Oct 2026 – Oct 2027</strong>) for <strong>Shares (KES 2,500)</strong> and <strong>Welfare (KES 1,220)</strong> and track your real-time progress. </p> </div> <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 shrink-0"> <div class="bg-brand-950/70 border border-brand-700/70 rounded-xl p-3.5"> <p class="text-[11px] uppercase tracking-wider text-emerald-300">Oct Shares Cleared</p> <p class="text-xl font-bold text-white mt-0.5">${g.octSharesCleared}/${g.memberCount}</p> <p class="text-xs text-gold-400 mt-0.5">${formatKES(g.groupShares)}</p> </div> <div class="bg-brand-950/70 border border-brand-700/70 rounded-xl p-3.5"> <p class="text-[11px] uppercase tracking-wider text-emerald-300">Oct Welfare Cleared</p> <p class="text-xl font-bold text-white mt-0.5">${g.octWelfareCleared}/${g.memberCount}</p> <p class="text-xs text-gold-400 mt-0.5">${formatKES(g.groupWelfare)}</p> </div> <div class="col-span-2 sm:col-span-1 bg-brand-950/70 border border-brand-700/70 rounded-xl p-3.5"> <p class="text-[11px] uppercase tracking-wider text-emerald-300">Total Collected</p> <p class="text-xl font-bold text-gold-400 mt-0.5">${formatKES(g.groupTotal)}</p> <p class="text-xs text-emerald-200/80 mt-0.5">Oct 2026 baseline</p> </div> </div> </div> </div> <!-- Login Cards --> <div class="grid grid-cols-1 lg:grid-cols-12 gap-6"> <!-- Quick Executive & Sample Member Logins --> <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5"> <div class="flex items-center justify-between"> <div> <h2 class="text-lg font-bold text-slate-900">Quick Sign-In (Click to Enter Portal)</h2> <p class="text-xs text-slate-500">Select an executive officer or any member to inspect their personal dashboard.</p> </div> <button onclick="resetToOctBaseline()" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition"> Reset Oct Baseline </button> </div> <div> <p class="text-xs font-bold uppercase tracking-wider text-brand-800 mb-2.5">Executive & Admin Accounts</p> <div class="grid grid-cols-1 sm:grid-cols-3 gap-3"> <button onclick="loginAs('20B-02')" class="text-left p-3.5 rounded-xl border-2 border-brand-700 bg-brand-50/60 hover:bg-brand-50 transition group"> <div class="flex items-center justify-between"> <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-brand-900 text-gold-400">SECRETARY</span> <span class="text-xs text-brand-700 font-semibold group-hover:translate-x-0.5 transition">Enter →</span> </div> <p class="font-bold text-slate-900 mt-2 text-sm">Isoe Wicliffe</p> <p class="text-xs text-slate-500">ID: 20B-02 • Admin Access</p> </button> <button onclick="loginAs('20B-01')" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-600 bg-white hover:bg-brand-50/30 transition group"> <div class="flex items-center justify-between"> <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-white">CHAIR</span> <span class="text-xs text-brand-700 font-semibold group-hover:translate-x-0.5 transition">Enter →</span> </div> <p class="font-bold text-slate-900 mt-2 text-sm">Charles Gibiti</p> <p class="text-xs text-slate-500">ID: 20B-01 • Admin Access</p> </button> <button onclick="loginAs('20B-05')" class="text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-600 bg-white hover:bg-brand-50/30 transition group"> <div class="flex items-center justify-between"> <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-white">TREASURER</span> <span class="text-xs text-brand-700 font-semibold group-hover:translate-x-0.5 transition">Enter →</span> </div> <p class="font-bold text-slate-900 mt-2 text-sm">Dan Boke</p> <p class="text-xs text-slate-500">ID: 20B-05 • Admin Access</p> </button> </div> </div> <div> <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Sample Member Accounts</p> <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"> <button onclick="loginAs('20B-07')" class="flex items-center justify-between p-3 rounded-xl border border-amber-300 bg-amber-50/50 hover:bg-amber-50 text-left transition"> <div> <p class="text-sm font-semibold text-slate-900">Samuel Getanda</p> <p class="text-xs text-amber-800">Oct Shares: 2,500 • Oct Welfare: 500 (Bal 720)</p> </div> <span class="text-xs font-bold text-amber-900">Open →</span> </button> <button onclick="loginAs('20B-12')" class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-brand-600 bg-white text-left transition"> <div> <p class="text-sm font-semibold text-slate-900">Fabian Sagati</p> <p class="text-xs text-slate-500">Oct Shares: 2,500 • Oct Welfare: 0</p> </div> <span class="text-xs font-bold text-brand-700">Open →</span> </button> <button onclick="loginAs('20B-03')" class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-brand-600 bg-white text-left transition"> <div> <p class="text-sm font-semibold text-slate-900">Chacha Kigera</p> <p class="text-xs text-slate-500">Oct Shares: 2,500 • Oct Welfare: 1,220</p> </div> <span class="text-xs font-bold text-brand-700">Open →</span> </button> <button onclick="loginAs('20B-06')" class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-brand-600 bg-white text-left transition"> <div> <p class="text-sm font-semibold text-slate-900">Elijah Wambura</p> <p class="text-xs text-slate-500">Oct Shares: 2,500 • Oct Welfare: 1,220</p> </div> <span class="text-xs font-bold text-brand-700">Open →</span> </button> </div> </div> </div> <!-- Standard Member Login Form --> <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between"> <form id="login-form" class="space-y-4"> <div> <h2 class="text-lg font-bold text-slate-900">Member Login</h2> <p class="text-xs text-slate-500 mt-0.5">Choose your name from the 26 registered brothers and enter your PIN (default: <span class="font-mono font-semibold text-slate-700">1234</span>).</p> </div> <div> <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Select Member</label> <select id="login-member-select" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"> ${memberOptions} </select> </div> <div> <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Security PIN</label> <input id="login-pin-input" type="password" value="1234" maxlength="6" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-brand-600" placeholder="Enter PIN" /> </div> <button type="submit" class="w-full py-3 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-sm shadow transition"> Log In to My Personal Portal </button> </form> <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 space-y-1"> <p><strong class="text-slate-700">Financial Year:</strong> October 2026 – October 2027 (13 monthly columns).</p> <p><strong class="text-slate-700">Contributions:</strong> Shares (KES 2,500) & Welfare (KES 1,220). No registration fee.</p> </div> </div> </div> </div> `; } // ========================================================================= // PERSONAL MEMBER PORTAL VIEW (OCT 2026 - OCT 2027 COLUMNS + PROGRESS) // ========================================================================= function renderPersonalPortal(currentUser) { const inspected = state.members.find((m) => m.id === (state.inspectedMemberId || currentUser.id)) || currentUser; const stats = getMemberStats(inspected); const visibleMonths = FY_MONTHS.filter((m) => { if (state.monthViewMode === 'h1') return m.half === 'H1'; if (state.monthViewMode === 'h2') return m.half === 'H2'; return true; }); const memberSelector = currentUser.isAdmin ? ` <div class="flex flex-wrap items-center gap-2"> <label class="text-xs font-semibold text-slate-600">Inspect Member Portal:</label> <select onchange="inspectMember(this.value)" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-600"> ${state.members.map((m) => `<option value="${m.id}" ${m.id === inspected.id ? 'selected' : ''}>${m.id} — ${m.name}</option>`).join('')} </select> </div> ` : ''; const memberLedger = state.ledger.filter((tx) => tx.memberId === inspected.id); // Build Monthly Columns Table const monthHeaderCols = visibleMonths .map((fm) => { const isOct26 = fm.key === '2026-10'; return ` <th colspan="2" class="px-2 py-2.5 text-center border-l border-slate-200 ${ isOct26 ? 'bg-brand-900 text-gold-400' : 'bg-slate-100 text-slate-800' }"> <div class="text-xs font-bold">${fm.label}</div> <div class="text-[10px] font-medium ${isOct26 ? 'text-emerald-200' : 'text-slate-500'}"> ${isOct26 ? 'Baseline' : 'Blank / Open'} </div> </th> `; }) .join(''); const monthSubHeaderCols = visibleMonths .map((fm) => { const isOct26 = fm.key === '2026-10'; return ` <th class="px-2 py-1.5 text-right text-[10px] font-bold uppercase tracking-wider border-l border-slate-200 ${ isOct26 ? 'bg-brand-800 text-white' : 'bg-slate-50 text-blue-700' }">Shares</th> <th class="px-2 py-1.5 text-right text-[10px] font-bold uppercase tracking-wider border-l border-slate-200 ${ isOct26 ? 'bg-brand-800 text-gold-300' : 'bg-slate-50 text-emerald-700' }">Welfare</th> `; }) .join(''); const monthDataCells = visibleMonths .map((fm) => { const rec = inspected.months?.[fm.key] || { shares: null, welfare: null }; const shVal = rec.shares; const wfVal = rec.welfare; // Shares cell rendering let shHtml = `<span class="text-slate-300 font-medium">—</span>`; if (shVal !== null && shVal !== undefined) { if (shVal >= TARGETS.shares) { shHtml = ` <div class="inline-flex flex-col items-end"> <span class="font-bold text-blue-800 text-xs">${Number(shVal).toLocaleString()}</span> <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">Cleared</span> </div> `; } else if (shVal > 0) { const bal = TARGETS.shares - shVal; shHtml = ` <div class="inline-flex flex-col items-end"> <span class="font-bold text-amber-800 text-xs">${Number(shVal).toLocaleString()}</span> <span class="text-[10px] font-semibold text-amber-700">Bal ${bal.toLocaleString()}</span> </div> `; } else { shHtml = ` <div class="inline-flex flex-col items-end"> <span class="font-semibold text-slate-500 text-xs">0</span> <span class="text-[10px] text-rose-600">Due 2,500</span> </div> `; } } // Welfare cell rendering let wfHtml = `<span class="text-slate-300 font-medium">—</span>`; if (wfVal !== null && wfVal !== undefined) { if (wfVal >= TARGETS.welfare) { wfHtml = ` <div class="inline-flex flex-col items-end"> <span class="font-bold text-emerald-800 text-xs">${Number(wfVal).toLocaleString()}</span> <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded">Cleared</span> </div> `; } else if (wfVal > 0) { const bal = TARGETS.welfare - wfVal; wfHtml = ` <div class="inline-flex flex-col items-end"> <span class="font-bold text-amber-800 text-xs">${Number(wfVal).toLocaleString()}</span> <span class="text-[10px] font-semibold text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded">Bal ${bal.toLocaleString()}</span> </div> `; } else { wfHtml = ` <div class="inline-flex flex-col items-end"> <span class="font-semibold text-rose-600 text-xs">0</span> <span class="text-[10px] text-rose-600">Due 1,220</span> </div> `; } } const clearAction = currentUser.isAdmin && (shVal !== null || wfVal !== null) ? ` <div class="mt-1 flex items-center justify-center gap-1.5 text-[10px] no-print"> ${shVal !== null ? `<button onclick="clearMonthCell('${inspected.id}', '${fm.key}', 'shares')" class="text-slate-400 hover:text-rose-600 underline" title="Clear Shares">clr S</button>` : ''} ${wfVal !== null ? `<button onclick="clearMonthCell('${inspected.id}', '${fm.key}', 'welfare')" class="text-slate-400 hover:text-rose-600 underline" title="Clear Welfare">clr W</button>` : ''} </div> ` : ''; return ` <td class="px-2.5 py-3 text-right border-l border-slate-200 align-top whitespace-nowrap ${ fm.key === '2026-10' ? 'bg-blue-50/30' : '' }"> ${shHtml} ${clearAction} </td> <td class="px-2.5 py-3 text-right border-l border-slate-200 align-top whitespace-nowrap ${ fm.key === '2026-10' ? 'bg-emerald-50/30' : '' }"> ${wfHtml} </td> `; }) .join(''); return ` <div class="space-y-6"> <!-- Member Portal Header Card --> <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card"> <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4"> <div> <div class="flex flex-wrap items-center gap-2"> <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-900 text-gold-400">${inspected.id}</span> <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Registered Member</span> <span class="text-xs text-slate-500">${inspected.role}</span> </div> <h1 class="text-2xl font-extrabold text-slate-900 mt-1.5">${inspected.name}</h1> <p class="text-xs text-slate-500">Financial Year: <strong>October 2026 – October 2027</strong> • Recorded Months: <strong>${stats.recordedMonthsCount} of ${FY_MONTHS.length}</strong></p> </div> <div class="flex flex-wrap items-center gap-2.5 no-print"> ${memberSelector} ${ currentUser.isAdmin ? `<button onclick="switchTab('admin')" class="px-3.5 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs font-semibold transition">+ Record Payment</button>` : '' } <button onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"> Print Statement </button> </div> </div> <!-- Progress Bars Grid --> <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6 pt-6 border-t border-slate-100"> <!-- Shares Progress --> <div class="bg-blue-50/50 border border-blue-200/80 rounded-xl p-4 space-y-2.5"> <div class="flex items-center justify-between"> <span class="text-xs font-bold uppercase tracking-wider text-blue-900">Shares Progress</span> <span class="text-sm font-extrabold text-blue-800">${stats.sharesActivePct}%</span> </div> <div class="flex items-baseline justify-between"> <span class="text-xl font-extrabold text-slate-900">${formatKES(stats.totalShares)}</span> <span class="text-xs text-slate-600">of ${formatKES(stats.activeSharesTarget)} (recorded)</span> </div> <div class="w-full h-3 bg-blue-200/70 rounded-full overflow-hidden"> <div class="h-full bg-blue-600 progress-bar-fill rounded-full" style="width: ${stats.sharesActivePct}%"></div> </div> <div class="flex items-center justify-between text-xs"> <span class="text-slate-600">Cycle Target: <strong>${formatKES(TARGETS.shares)}</strong></span> <span class="${stats.sharesBalanceActive === 0 ? 'text-emerald-700 font-bold' : 'text-amber-700 font-semibold'}"> ${stats.sharesBalanceActive === 0 ? 'Cleared ✓' : 'Bal: ' + formatKES(stats.sharesBalanceActive)} </span> </div> </div> <!-- Welfare Progress --> <div class="bg-emerald-50/50 border border-emerald-200/80 rounded-xl p-4 space-y-2.5"> <div class="flex items-center justify-between"> <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">Welfare Progress</span> <span class="text-sm font-extrabold text-emerald-800">${stats.welfareActivePct}%</span> </div> <div class="flex items-baseline justify-between"> <span class="text-xl font-extrabold text-slate-900">${formatKES(stats.totalWelfare)}</span> <span class="text-xs text-slate-600">of ${formatKES(stats.activeWelfareTarget)} (recorded)</span> </div> <div class="w-full h-3 bg-emerald-200/70 rounded-full overflow-hidden"> <div class="h-full bg-emerald-600 progress-bar-fill rounded-full" style="width: ${stats.welfareActivePct}%"></div> </div> <div class="flex items-center justify-between text-xs"> <span class="text-slate-600">Cycle Target: <strong>${formatKES(TARGETS.welfare)}</strong></span> <span class="${stats.welfareBalanceActive === 0 ? 'text-emerald-700 font-bold' : 'text-amber-700 font-semibold'}"> ${stats.welfareBalanceActive === 0 ? 'Cleared ✓' : 'Bal: ' + formatKES(stats.welfareBalanceActive)} </span> </div> </div> <!-- Overall FY (Oct 2026 - Oct 2027) Progress --> <div class="bg-brand-50/70 border border-brand-200 rounded-xl p-4 space-y-2.5"> <div class="flex items-center justify-between"> <span class="text-xs font-bold uppercase tracking-wider text-brand-900">Full FY (13 Mos) Progress</span> <span class="text-sm font-extrabold text-brand-800">${stats.fyOverallPct}%</span> </div> <div class="flex items-baseline justify-between"> <span class="text-xl font-extrabold text-slate-900">${formatKES(stats.totalContributed)}</span> <span class="text-xs text-slate-600">of ${formatKES(stats.fullFyTotalTarget)}</span> </div> <div class="w-full h-3 bg-brand-200/80 rounded-full overflow-hidden"> <div class="h-full bg-brand-700 progress-bar-fill rounded-full" style="width: ${stats.fyOverallPct}%"></div> </div> <div class="flex items-center justify-between text-xs text-slate-600"> <span>Oct 2026 – Oct 2027</span> <span class="font-semibold text-brand-900">${stats.recordedMonthsCount}/13 mos entered</span> </div> </div> </div> </div> <!-- Monthly Contribution Columns: October 2026 to October 2027 --> <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-card"> <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"> <div> <h2 class="text-lg font-bold text-slate-900">Monthly Contributions Schedule (Oct 2026 – Oct 2027)</h2> <p class="text-xs text-slate-500 mt-0.5"> <strong>October 2026</strong> is updated from your screenshots; <strong>November 2026 – October 2027</strong> are blank (<span class="font-mono">—</span>) until recorded. </p> </div> <div class="inline-flex rounded-lg bg-slate-100 p-1 self-start no-print"> <button onclick="setMonthViewMode('all')" class="px-3 py-1 rounded-md text-xs font-semibold transition ${ state.monthViewMode === 'all' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900' }">All 13 Months</button> <button onclick="setMonthViewMode('h1')" class="px-3 py-1 rounded-md text-xs font-semibold transition ${ state.monthViewMode === 'h1' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900' }">Oct – Mar</button> <button onclick="setMonthViewMode('h2')" class="px-3 py-1 rounded-md text-xs font-semibold transition ${ state.monthViewMode === 'h2' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900' }">Apr – Oct</button> </div> </div> <div class="overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="border-b border-slate-200"> <th rowspan="2" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-50 sticky left-0 z-10 border-r border-slate-200"> Member </th> ${monthHeaderCols} <th colspan="2" class="px-3 py-2.5 text-center border-l border-slate-300 bg-gold-100/70 text-brand-950"> <div class="text-xs font-extrabold">FY Totals</div> <div class="text-[10px] font-semibold text-brand-800">Cumulative</div> </th> </tr> <tr class="border-b border-slate-200"> ${monthSubHeaderCols} <th class="px-3 py-1.5 text-right text-[10px] font-bold uppercase tracking-wider border-l border-slate-300 bg-gold-100/50 text-blue-900"> Shares </th> <th class="px-3 py-1.5 text-right text-[10px] font-bold uppercase tracking-wider border-l border-slate-200 bg-gold-100/50 text-emerald-900"> Welfare </th> </tr> </thead> <tbody class="divide-y divide-slate-200 text-sm"> <tr class="hover:bg-slate-50/60"> <td class="px-4 py-3.5 font-bold text-slate-900 bg-white sticky left-0 z-10 border-r border-slate-200 whitespace-nowrap"> <div>${inspected.name}</div> <div class="text-[11px] font-normal text-slate-500">${inspected.id} • ${inspected.role}</div> </td> ${monthDataCells} <td class="px-3 py-3.5 text-right font-extrabold text-blue-900 bg-gold-100/30 border-l border-slate-300 whitespace-nowrap"> ${formatKES(stats.totalShares)} </td> <td class="px-3 py-3.5 text-right font-extrabold text-emerald-900 bg-gold-100/30 border-l border-slate-200 whitespace-nowrap"> ${formatKES(stats.totalWelfare)} </td> </tr> </tbody> </table> </div> </div> <!-- Member Payment Receipts --> <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 print-card"> <h3 class="text-base font-bold text-slate-900 mb-3">Recorded Receipts & Payment Log (${inspected.name})</h3> ${ memberLedger.length === 0 ? `<p class="text-sm text-slate-500 py-4">No payments recorded yet for ${inspected.name}.</p>` : ` <div class="overflow-x-auto"> <table class="w-full text-left border-collapse text-sm"> <thead> <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500 bg-slate-50"> <th class="py-2.5 px-3">Date</th> <th class="py-2.5 px-3">Month</th> <th class="py-2.5 px-3">Category</th> <th class="py-2.5 px-3">Reference</th> <th class="py-2.5 px-3 text-right">Amount</th> <th class="py-2.5 px-3">Verified By</th> </tr> </thead> <tbody class="divide-y divide-slate-100"> ${memberLedger .map( (tx) => ` <tr> <td class="py-2.5 px-3 text-slate-600">${tx.date}</td> <td class="py-2.5 px-3 font-medium text-slate-800">${tx.monthKey}</td> <td class="py-2.5 px-3"> <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${ tx.category === 'Shares' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800' }">${tx.category}</span> </td> <td class="py-2.5 px-3 font-mono text-xs text-slate-600">${tx.ref}</td> <td class="py-2.5 px-3 text-right font-bold text-slate-900">${formatKES(tx.amount)}</td> <td class="py-2.5 px-3 text-xs text-slate-500">${tx.verifiedBy}</td> </tr> ` ) .join('')} </tbody> </table> </div> ` } </div> </div> `; } // ========================================================================= // EXECUTIVE ADMIN PANEL (RECORD SHARES / WELFARE ACROSS OCT 2026 - OCT 2027) // ========================================================================= function renderExecutivePanel(currentUser) { const g = getGroupStats(); const memberSelectHtml = state.members .map((m) => `<option value="${m.id}">${m.id} — ${m.name}</option>`) .join(''); const monthSelectHtml = FY_MONTHS.map( (fm) => `<option value="${fm.key}" ${fm.key === '2026-10' ? 'selected' : ''}>${fm.label} (${fm.key})</option>` ).join(''); const rosterRows = state.members .map((m) => { const st = getMemberStats(m); const oct = m.months['2026-10'] || { shares: null, welfare: null }; const shOk = (oct.shares || 0) >= TARGETS.shares; const wfOk = (oct.welfare || 0) >= TARGETS.welfare; const wfPart = !wfOk && (oct.welfare || 0) > 0; return ` <tr class="hover:bg-slate-50/80"> <td class="py-3 px-3 whitespace-nowrap"> <div class="font-bold text-slate-900 text-sm">${m.name}</div> <div class="text-[11px] text-slate-500">${m.id} • ${m.role}</div> </td> <td class="py-3 px-3 text-right whitespace-nowrap"> <div class="font-bold text-sm text-blue-900">${formatKES(oct.shares || 0)}</div> <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${ shOk ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }">${shOk ? 'Cleared' : 'Pending'}</span> </td> <td class="py-3 px-3 text-right whitespace-nowrap"> <div class="font-bold text-sm text-emerald-900">${formatKES(oct.welfare || 0)}</div> <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${ wfOk ? 'bg-emerald-100 text-emerald-800' : wfPart ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800' }">${wfOk ? 'Cleared' : wfPart ? 'Bal ' + (TARGETS.welfare - oct.welfare) : 'Unpaid'}</span> </td> <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-slate-900"> ${formatKES(st.totalContributed)} </td> <td class="py-3 px-3 text-right whitespace-nowrap"> <button onclick="inspectMember('${m.id}')" class="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-200 text-xs font-semibold transition"> View Portal </button> </td> </tr> `; }) .join(''); return ` <div class="space-y-6"> <!-- Group Summary Cards --> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"> <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Shares Collected</p> <p class="text-2xl font-extrabold text-blue-900 mt-1">${formatKES(g.groupShares)}</p> <p class="text-xs text-slate-500 mt-1">${g.octSharesCleared}/${g.memberCount} cleared in Oct 2026</p> </div> <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"> <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Welfare Collected</p> <p class="text-2xl font-extrabold text-emerald-900 mt-1">${formatKES(g.groupWelfare)}</p> <p class="text-xs text-slate-500 mt-1">${g.octWelfareCleared}/${g.memberCount} cleared, ${g.octWelfarePartial} partial in Oct</p> </div> <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm"> <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Combined Group Fund</p> <p class="text-2xl font-extrabold text-brand-900 mt-1">${formatKES(g.groupTotal)}</p> <p class="text-xs text-slate-500 mt-1">FY Oct 2026 – Oct 2027</p> </div> <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between"> <div> <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Baseline Controls</p> <p class="text-xs text-slate-500 mt-1">Restore Oct 2026 screenshot values & blank future months.</p> </div> <button onclick="resetToOctBaseline()" class="mt-3 w-full py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 transition"> Reset Oct Baseline </button> </div> </div> <div class="grid grid-cols-1 lg:grid-cols-12 gap-6"> <!-- Payment Entry Form --> <div class="lg:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm self-start"> <h2 class="text-lg font-bold text-slate-900">Record Monthly Contribution</h2> <p class="text-xs text-slate-500 mt-0.5">Select a member, financial year month (Oct 2026 – Oct 2027), and category.</p> <form id="admin-payment-form" class="mt-4 space-y-4"> <div> <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Member</label> <select id="pay-member" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"> ${memberSelectHtml} </select> </div> <div class="grid grid-cols-2 gap-3"> <div> <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Month</label> <select id="pay-month" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"> ${monthSelectHtml} </select> </div> <div> <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Category</label> <select id="pay-category" onchange="syncSuggestedAmount()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-600"> <option value="Shares">Shares (2,500)</option> <option value="Welfare">Welfare (1,220)</option> </select> </div> </div> <div class="grid grid-cols-2 gap-3"> <div> <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Amount (KES)</label> <input id="pay-amount" type="number" min="1" step="1" value="2500" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-600" /> </div> <div> <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">M-Pesa / Ref</label> <input id="pay-ref" type="text" placeholder="e.g. TKL89..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-brand-600" /> </div> </div> <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-sm shadow transition"> Save & Update Member Portal </button> </form> </div> <!-- 26-Member Roster Table --> <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm overflow-hidden"> <div class="flex items-center justify-between mb-4"> <div> <h2 class="text-lg font-bold text-slate-900">All 26 Registered Members</h2> <p class="text-xs text-slate-500">Click <strong>View Portal</strong> on any member to inspect their Oct 2026 – Oct 2027 monthly columns and progress bars.</p> </div> </div> <div class="overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-50"> <th class="py-2.5 px-3">Member</th> <th class="py-2.5 px-3 text-right">Oct Shares</th> <th class="py-2.5 px-3 text-right">Oct Welfare</th> <th class="py-2.5 px-3 text-right">FY Total</th> <th class="py-2.5 px-3 text-right">Portal</th> </tr> </thead> <tbody class="divide-y divide-slate-100"> ${rosterRows} </tbody> </table> </div> </div> </div> </div> `; } function syncSuggestedAmount() { const catEl = document.getElementById('pay-category'); const amtEl = document.getElementById('pay-amount'); if (!catEl || !amtEl) return; amtEl.value = catEl.value === 'Welfare' ? TARGETS.welfare : TARGETS.shares; } // ========================================================================= // MAIN RENDER & EVENT BINDING // ========================================================================= function render() { renderHeader(); const root = document.getElementById('app-root'); const currentUser = state.members.find((m) => m.id === state.currentUserId); if (!currentUser) { root.innerHTML = renderLoginView(); const form = document.getElementById('login-form'); if (form) { form.addEventListener('submit', (e) => { e.preventDefault(); const memberId = document.getElementById('login-member-select').value; const pin = document.getElementById('login-pin-input').value.trim(); const target = state.members.find((m) => m.id === memberId); if (!target) return; if (pin && pin !== target.pin && pin !== '1234') { showToast('Incorrect PIN. Use 1234.'); return; } loginAs(memberId); }); } return; } if (currentUser.isAdmin && state.activeTab === 'admin') { root.innerHTML = renderExecutivePanel(currentUser); const payForm = document.getElementById('admin-payment-form'); if (payForm) { payForm.addEventListener('submit', (e) => { e.preventDefault(); const memberId = document.getElementById('pay-member').value; const monthKey = document.getElementById('pay-month').value; const category = document.getElementById('pay-category').value; const amount = Number(document.getElementById('pay-amount').value); const refInput = document.getElementById('pay-ref').value.trim(); const member = state.members.find((m) => m.id === memberId); if (!member || isNaN(amount) || amount <= 0) return; if (!member.months[monthKey]) { member.months[monthKey] = { shares: null, welfare: null }; } if (category === 'Shares') { member.months[monthKey].shares = (Number(member.months[monthKey].shares) || 0) + amount; } else { member.months[monthKey].welfare = (Number(member.months[monthKey].welfare) || 0) + amount; } state.ledger.unshift({ id: `TX-${Date.now().toString().slice(-6)}`, date: new Date().toISOString().slice(0, 10), monthKey, memberId: member.id, memberName: member.name, category, amount, ref: refInput || `MAN-${Math.floor(1000 + Math.random() * 9000)}`, verifiedBy: `${currentUser.name} (${currentUser.role})` }); saveState(); render(); showToast(`Recorded ${formatKES(amount)} ${category} for ${member.name} (${monthKey})`); }); } } else { root.innerHTML = renderPersonalPortal(currentUser); } } render(); </script> </body> </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 Brothers – Member & Officials Portal</title>
+  <style>
+    :root {
+      --bg-canvas: #FFFDF9;
+      --bg-soft: #F0F9FF;
+      --card-bg: #FFFFFF;
+      --ink-main: #0F172A;
+      --ink-muted: #475569;
+      --indigo: #4338CA;
+      --indigo-dark: #312E81;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --purple: #7C3AED;
+      --purple-bg: #F5F3FF;
+      --coral: #E11D48;
+      --coral-bg: #FFF1F2;
+      --border: #CBD5E1;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-canvas) 0%, var(--bg-soft) 55%, var(--emerald-bg) 100%);
+      color: var(--ink-main);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(120deg, var(--indigo-dark), var(--indigo), var(--purple));
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 25px rgba(49, 46, 129, 0.22);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1E3A8A, #0F172A);
+      border: 2px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+
+    .logo-num {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #FFFFFF 0%, #BFDBFE 45%, #60A5FA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #F8FAFC;
+      margin-top: 2px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .brand-motto {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: #FDE68A;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Large Touch-Friendly Buttons */
+    button, select, input {
+      font-family: inherit;
+      font-size: 16px;
+      border-radius: 12px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 18px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-amber {
+      background: #F59E0B;
+      color: #111827;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .btn-indigo {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #FFFFFF;
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Accounts Banner */
+    .accounts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .acc-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .acc-shares {
+      border-color: #10B981;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--emerald-bg) 100%);
+    }
+
+    .acc-welfare {
+      border-color: #F59E0B;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--amber-bg) 100%);
+    }
+
+    .acc-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .acc-shares .acc-badge {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .acc-welfare .acc-badge {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .tab-btn {
+      min-height: 52px;
+      padding: 12px 14px;
+      background: var(--card-bg);
+      color: var(--ink-main);
+      border: 2px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: var(--indigo);
+      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.25);
+    }
+
+    /* Main Cards & Stats */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      border-radius: 14px;
+      padding: 16px;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .stat-1 { background: linear-gradient(135deg, #4338CA, #6366F1); }
+    .stat-2 { background: linear-gradient(135deg, #059669, #10B981); }
+    .stat-3 { background: linear-gradient(135deg, #D97706, #F59E0B); }
+    .stat-4 { background: linear-gradient(135deg, #7C3AED, #A855F7); }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+
+    /* Login Box */
+    .login-center {
+      max-width: 520px;
+      margin: 12px auto;
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 10px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #1E3A8A, #0F172A);
+      border: 3px solid #93C5FD;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-logo .logo-num {
+      font-size: 32px;
+    }
+
+    .field-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: #FFFFFF;
+    }
+
+    th {
+      background: #EEF2FF;
+      color: var(--indigo-dark);
+      text-align: left;
+      padding: 12px;
+      font-size: 14px;
+      border-bottom: 2px solid #C7D2FE;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 15px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .pill-ok {
+      background: var(--emerald-bg);
+      color: #065F46;
+    }
+
+    .pill-warn {
+      background: var(--amber-bg);
+      color: #92400E;
+    }
+
+    .pill-due {
+      background: var(--coral-bg);
+      color: #9F1239;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      z-index: 999;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header with Logo & Motto -->
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="logo-box" aria-label="20 Brothers Logo">
+          <span class="logo-num">20</span>
+          <span class="logo-sub">BROTHERS</span>
+        </div>
+        <div>
+          <h1 class="brand-title">20 Brothers Portal</h1>
+          <p class="brand-motto">United in Brotherhood, Growing Together</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-amber" type="button" onclick="copyWhatsAppInvite()">📲 WhatsApp Link</button>
+        <button id="logoutBtn" class="btn btn-ghost hidden" type="button" onclick="logoutUser()">🚪 Log Out</button>
+      </div>
+    </header>
+
+    <!-- Official M-Pesa Accounts -->
+    <section class="accounts-grid" aria-label="Official Payment Accounts">
+      <div class="acc-card acc-shares">
+        <span class="acc-badge">Shares Account</span>
+        <h3 style="margin:8px 0 4px;">Paybill: 522533 | Acc: 8160773</h3>
+        <p style="margin:0; color:var(--ink-muted); font-size:14px;">
+          <strong>MABERA TWENTY BROTHERS LIMITED</strong> · Target: <strong>KES 2,500</strong> / cycle (Oct 2026 – Oct 2027)
+        </p>
+      </div>
+      <div class="acc-card acc-welfare">
+        <span class="acc-badge">Welfare Account</span>
+        <h3 style="margin:8px 0 4px;">Paybill: 522533 | Acc: 7968216</h3>
+        <p style="margin:0; color:var(--ink-muted); font-size:14px;">
+          <strong>MABERA TWENTY BROTHERS WELFARE</strong> · Target: <strong>KES 1,220</strong> / cycle (Oct 2026 – Oct 2027)
+        </p>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs" aria-label="Portal Sections">
+      <button id="tab-login" class="tab-btn active" type="button" onclick="showSection('login')">🔐 Member / Official Login</button>
+      <button id="tab-profile" class="tab-btn" type="button" onclick="showSection('profile')">👤 My Profile & Ledger</button>
+      <button id="tab-overview" class="tab-btn" type="button" onclick="showSection('overview')">📊 Group Cycles & Visitation</button>
+      <button id="tab-officials" class="tab-btn" type="button" onclick="showSection('officials')">🛠️ Officials Console</button>
+    </nav>
+
+    <!-- LOGIN SECTION -->
+    <section id="sec-login" class="card">
+      <div class="login-center">
+        <div class="login-logo">
+          <span class="logo-num">20</span>
+          <span class="logo-sub">BROTHERS</span>
+        </div>
+        <h2 style="margin:0;">20 Brothers Portal Login</h2>
+        <p style="margin:4px 0 16px; color:var(--purple); font-weight:700;">United in Brotherhood, Growing Together</p>
+
+        <div class="field-group">
+          <label for="loginMemberSelect">Select Member or Search Phone / Name</label>
+          <input id="loginSearch" type="text" placeholder="Type name or phone (e.g. Isoe or 0723...)" oninput="filterLoginMembers()" style="margin-bottom:8px;" />
+          <select id="loginMemberSelect"></select>
+        </div>
+
+        <div class="field-group">
+          <label for="loginPin">Access PIN (Member Default: 2026 | Officials PIN: 2020)</label>
+          <input id="loginPin" type="password" inputmode="numeric" placeholder="Enter PIN" />
+        </div>
+
+        <button class="btn btn-indigo" type="button" style="width:100%; min-height:54px;" onclick="handleLogin()">
+          ✅ Sign In to Portal
+        </button>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); text-align:left;">
+          <p style="margin:0 0 8px; font-weight:700; font-size:14px;">Quick Access for 3 Officials (PIN: 2020):</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-emerald" type="button" onclick="quickOfficial('Charles Gibiti')">Charles Gibiti</button>
+            <button class="btn btn-purple" type="button" onclick="quickOfficial('Isoe Wicliffe')">Isoe Wicliffe (Sec)</button>
+            <button class="btn btn-amber" type="button" onclick="quickOfficial('Dan Boke')">Dan Boke</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBER PROFILE & 13-CYCLE LEDGER -->
+    <section id="sec-profile" class="card hidden">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 id="profileName" style="margin:0;">Member Profile</h2>
+          <p id="profileMeta" style="margin:4px 0 0; color:var(--ink-muted);"></p>
+        </div>
+        <button class="btn btn-purple" type="button" onclick="changeMyPin()">🔑 Change My PIN</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box stat-1">
+          <div>Oct 2026 – Oct 2027 Target</div>
+          <div id="statTargetAll" class="stat-val">KES 48,360</div>
+        </div>
+        <div class="stat-box stat-2">
+          <div>Shares Paid (To Date)</div>
+          <div id="statSharesPaid" class="stat-val">KES 0</div>
+        </div>
+        <div class="stat-box stat-3">
+          <div>Welfare Paid (To Date)</div>
+          <div id="statWelfarePaid" class="stat-val">KES 0</div>
+        </div>
+        <div class="stat-box stat-4">
+          <div>Combined Balance Due</div>
+          <div id="statBalanceDue" class="stat-val">KES 0</div>
+        </div>
+      </div>
+
+      <h3 style="margin:12px 0 8px;">13-Cycle Statement (October 2026 – October 2027)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cycle</th>
+              <th>Shares (2,500)</th>
+              <th>Shares Status</th>
+              <th>Welfare (1,220)</th>
+              <th>Welfare Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="profileLedgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GROUP CYCLES & VISITATION SECTION -->
+    <section id="sec-overview" class="card hidden">
+      <h2 style="margin:0 0 12px;">Group Overview (Oct 2026 – Oct 2027)</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <select id="overviewCycleSelect" onchange="renderOverview()" style="min-height:48px; padding:8px 12px; border:2px solid var(--border);"></select>
+        <button class="btn btn-emerald" type="button" onclick="copyCycleSummary()">📋 Copy Cycle Report for WhatsApp</button>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Member</th>
+              <th>Phone</th>
+              <th>Shares</th>
+              <th>Welfare</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="overviewTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:0 0 8px;">Child Bearing Visitation Order (Cases to Settle This Year)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Brother</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="visitationBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OFFICIALS CONSOLE -->
+    <section id="sec-officials" class="card hidden">
+      <div id="officialsLockedNotice" style="background:var(--coral-bg); border:1px solid #FECDD3; padding:16px; border-radius:14px;">
+        <h3 style="margin:0 0 6px; color:#9F1239;">Officials Access Required</h3>
+        <p style="margin:0 0 12px;">Only the 3 officials (<strong>Charles Gibiti</strong>, <strong>Isoe Wicliffe</strong>, <strong>Dan Boke</strong>) can update member payments using Officials PIN <strong>2020</strong>.</p>
+        <button class="btn btn-coral" type="button" onclick="showSection('login')">🔐 Go to Login</button>
+      </div>
+
+      <div id="officialsPanel" class="hidden">
+        <h2 style="margin:0 0 12px;">Officials Payment & Visitation Console</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:14px;">
+          <div class="field-group" style="margin:0;">
+            <label for="offMember">Member</label>
+            <select id="offMember"></select>
+          </div>
+          <div class="field-group" style="margin:0;">
+            <label for="offCycle">Cycle</label>
+            <select id="offCycle"></select>
+          </div>
+          <div class="field-group" style="margin:0;">
+            <label for="offShares">Shares Paid (KES)</label>
+            <input id="offShares" type="number" min="0" step="50" value="2500" />
+          </div>
+          <div class="field-group" style="margin:0;">
+            <label for="offWelfare">Welfare Paid (KES)</label>
+            <input id="offWelfare" type="number" min="0" step="10" value="1220" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="offNote">Status / Note (e.g., Cleared, Partial BL 720, Late)</label>
+          <input id="offNote" type="text" placeholder="Optional note" />
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-emerald" type="button" onclick="saveOfficialUpdate()">💾 Save & Update Member Balance</button>
+          <button class="btn btn-amber" type="button" onclick="resetPortalData()">↺ Reset to Initial Oct/Nov 2026 Data</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "mabera_20_brothers_v1";
+    const SHARES_TARGET = 2500;
+    const WELFARE_TARGET = 1220;
+    const OFFICIALS = ["Charles Gibiti", "Isoe Wicliffe", "Dan Boke"];
+
+    const CYCLES = [
+      { id: "2026-10", label: "Cycle 1 – Oct 2026 (Deadline Oct 10, 2026)" },
+      { id: "2026-11", label: "Cycle 2 – Nov 2026 (Deadline Dec 10, 2026)" },
+      { id: "2026-12", label: "Cycle 3 – Dec 2026" },
+      { id: "2027-01", label: "Cycle 4 – Jan 2027" },
+      { id: "2027-02", label: "Cycle 5 – Feb 2027" },
+      { id: "2027-03", label: "Cycle 6 – Mar 2027" },
+      { id: "2027-04", label: "Cycle 7 – Apr 2027" },
+      { id: "2027-05", label: "Cycle 8 – May 2027" },
+      { id: "2027-06", label: "Cycle 9 – Jun 2027" },
+      { id: "2027-07", label: "Cycle 10 – Jul 2027" },
+      { id: "2027-08", label: "Cycle 11 – Aug 2027" },
+      { id: "2027-09", label: "Cycle 12 – Sep 2027" },
+      { id: "2027-10", label: "Cycle 13 – Oct 2027" }
+    ];
+
+    const INITIAL_MEMBERS = [
+      { no: 1, name: "Charles Gibiti", phone: "+254705356017", pin: "2026", isOfficial: true },
+      { no: 2, name: "Isoe Wicliffe", phone: "+254723258936", pin: "2026", isOfficial: true },
+      { no: 3, name: "Chacha Kigera", phone: "+254714119988", pin: "2026", isOfficial: false },
+      { no: 4, name: "Moses Isaiah", phone: "+254726122433", pin: "2026", isOfficial: false },
+      { no: 5, name: "Dan Boke", phone: "+254726916094", pin: "2026", isOfficial: true },
+      { no: 6, name: "Elijah Wambura", phone: "+254729688029", pin: "2026", isOfficial: false },
+      { no: 7, name: "Samuel Getanda", phone: "+254705326708", pin: "2026", isOfficial: false },
+      { no: 8, name: "Lucas Kamotho", phone: "+254790881572", pin: "2026", isOfficial: false },
+      { no: 9, name: "Stephen Murimi", phone: "+254711540999", pin: "2026", isOfficial: false },
+      { no: 10, name: "Peter Boke", phone: "+254791025380", pin: "2026", isOfficial: false },
+      { no: 11, name: "Kevin Nsato", phone: "+254729692183", pin: "2026", isOfficial: false },
+      { no: 12, name: "Fabian Sagati", phone: "+254713250739", pin: "2026", isOfficial: false },
+      { no: 13, name: "David Robi", phone: "+254798677818", pin: "2026", isOfficial: false },
+      { no: 14, name: "Godfrey Magoe", phone: "+254759331270", pin: "2026", isOfficial: false },
+      { no: 15, name: "Felix Nyanokwe", phone: "+254706816820", pin: "2026", isOfficial: false },
+      { no: 16, name: "Willy Wambura", phone: "+254706678118", pin: "2026", isOfficial: false },
+      { no: 17, name: "Peter Mwita", phone: "+254793576301", pin: "2026", isOfficial: false },
+      { no: 18, name: "Matiko Hezekiah", phone: "+254757633542", pin: "2026", isOfficial: false },
+      { no: 19, name: "Steve Oganga", phone: "+254719538533", pin: "2026", isOfficial: false },
+      { no: 20, name: "Moses Wambura", phone: "+254706159307", pin: "2026", isOfficial: false },
+      { no: 21, name: "Sammy Rioba", phone: "+254722521914", pin: "2026", isOfficial: false },
+      { no: 22, name: "Patrick Masegeso", phone: "+254701325534", pin: "2026", isOfficial: false },
+      { no: 23, name: "Patrick Bogonko", phone: "+254799569299", pin: "2026", isOfficial: false },
+      { no: 24, name: "Sheryl John", phone: "+254791172503", pin: "2026", isOfficial: false },
+      { no: 25, name: "Kelvin Marwa", phone: "+254710453454", pin: "2026", isOfficial: false },
+      { no: 26, name: "Charles Rioba", phone: "+254745363999", pin: "2026", isOfficial: false },
+      { no: 27, name: "David Sasi", phone: "+254740567875", pin: "2026", isOfficial: false }
+    ];
+
+    const OCT_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27]);
+    const NOV_SHARES_PAID = new Set([1,5,18]);
+    const OCT_WELFARE_PAID = new Set([1,2,3,4,5,6,8,9,10,11,13,15,16,18,20,23,27]);
+    const NOV_WELFARE_PAID = new Set([1,5,8,18]);
+
+    function buildDefaultState() {
+      const records = {};
+      INITIAL_MEMBERS.forEach(m => {
+        records[m.no] = {};
+        CYCLES.forEach(c => {
+          let shares = 0;
+          let welfare = 0;
+          let note = "";
+
+          if (c.id === "2026-10") {
+            shares = OCT_SHARES_PAID.has(m.no) ? 2500 : 0;
+            if (m.no === 7) {
+              welfare = 500;
+              note = "Half Cleared (BL 720)";
+            } else {
+              welfare = OCT_WELFARE_PAID.has(m.no) ? 1220 : 0;
+            }
+          } else if (c.id === "2026-11") {
+            shares = NOV_SHARES_PAID.has(m.no) ? 2500 : 0;
+            if (m.no === 5) {
+              welfare = 1420;
+              note = "Paid 1,420";
+            } else if (m.no === 8) {
+              welfare = 1420;
+              note = "Paid 1,420";
+            } else if (m.no === 18) {
+              welfare = 1220;
+              note = "Late";
+            } else {
+              welfare = NOV_WELFARE_PAID.has(m.no) ? 1220 : 0;
+            }
+          }
+
+          records[m.no][c.id] = { shares, welfare, note };
+        });
+      });
+
+      return {
+        members: INITIAL_MEMBERS,
+        records,
+        visitation: [
+          { order: 1, name: "Elijah Wambura", status: "Pending Settlement" },
+          { order: 2, name: "Peter Nyamohanga", status: "Pending Settlement" },
+          { order: 3, name: "Lucas Kamotho", status: "Pending Settlement" },
+          { order: 4, name: "Sammy Rioba", status: "Pending Settlement" }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let currentUser = null;
+    let isOfficialSession = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const fresh = buildDefaultState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2800);
+    }
+
+    function populateDropdowns() {
+      filterLoginMembers();
+      const offMember = document.getElementById("offMember");
+      offMember.innerHTML = state.members.map(m => `<option value="${m.no}">${m.no}. ${m.name}</option>`).join("");
+
+      const offCycle = document.getElementById("offCycle");
+      const ovCycle = document.getElementById("overviewCycleSelect");
+      const opts = CYCLES.map(c => `<option value="${c.id}">${c.label}</option>`).join("");
+      offCycle.innerHTML = opts;
+      ovCycle.innerHTML = opts;
+    }
+
+    function filterLoginMembers() {
+      const q = (document.getElementById("loginSearch").value || "").toLowerCase().trim();
+      const sel = document.getElementById("loginMemberSelect");
+      const matches = state.members.filter(m =>
+        m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q)
+      );
+      sel.innerHTML = matches.map(m =>
+        `<option value="${m.no}">${m.no}. ${m.name} (${m.phone})</option>`
+      ).join("");
+    }
+
+    function quickOfficial(name) {
+      const found = state.members.find(m => m.name === name);
+      if (found) {
+        document.getElementById("loginMemberSelect").value = found.no;
+        document.getElementById("loginPin").value = "2020";
+        handleLogin();
+      }
+    }
+
+    function handleLogin() {
+      const no = Number(document.getElementById("loginMemberSelect").value);
+      const pin = document.getElementById("loginPin").value.trim();
+      const member = state.members.find(m => m.no === no);
+      if (!member) return;
+
+      if (pin === "2020") {
+        if (!OFFICIALS.includes(member.name)) {
+          showToast("PIN 2020 is reserved for the 3 officials.");
+          return;
+        }
+        currentUser = member;
+        isOfficialSession = true;
+      } else if (pin === member.pin) {
+        currentUser = member;
+        isOfficialSession = false;
+      } else {
+        showToast("Incorrect PIN. Try 2026 for member or 2020 for officials.");
+        return;
+      }
+
+      document.getElementById("loginPin").value = "";
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      renderProfile();
+      renderOfficialsPanel();
+      showSection("profile");
+      showToast(`Welcome, ${member.name}!`);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      isOfficialSession = false;
+      document.getElementById("logoutBtn").classList.add("hidden");
+      renderOfficialsPanel();
+      showSection("login");
+      showToast("Logged out.");
+    }
+
+    function showSection(name) {
+      ["login", "profile", "overview", "officials"].forEach(sec => {
+        document.getElementById("sec-" + sec).classList.toggle("hidden", sec !== name);
+        document.getElementById("tab-" + sec).classList.toggle("active", sec === name);
+      });
+      if (name === "overview") renderOverview();
+      if (name === "officials") renderOfficialsPanel();
+    }
+
+    function renderProfile() {
+      const targetMember = currentUser || state.members[1]; // Default preview: Isoe Wicliffe
+      document.getElementById("profileName").textContent =
+        `${targetMember.no}. ${targetMember.name}` + (isOfficialSession ? " (Official Mode)" : "");
+      document.getElementById("profileMeta").textContent =
+        `Phone: ${targetMember.phone} · Tracking Window: Oct 2026 – Oct 2027 (13 Cycles)`;
+
+      let sharesPaid = 0;
+      let welfarePaid = 0;
+      const tbody = document.getElementById("profileLedgerBody");
+      tbody.innerHTML = "";
+
+      CYCLES.forEach(c => {
+        const rec = state.records[targetMember.no][c.id] || { shares: 0, welfare: 0, note: "" };
+        sharesPaid += Number(rec.shares || 0);
+        welfarePaid += Number(rec.welfare || 0);
+
+        const sPill = rec.shares >= SHARES_TARGET
+          ? `<span class="pill pill-ok">Cleared</span>`
+          : rec.shares > 0
+            ? `<span class="pill pill-warn">Partial</span>`
+            : `<span class="pill pill-due">Pending</span>`;
+
+        const wPill = rec.welfare >= WELFARE_TARGET
+          ? `<span class="pill pill-ok">Cleared</span>`
+          : rec.welfare > 0
+            ? `<span class="pill pill-warn">Partial</span>`
+            : `<span class="pill pill-due">Pending</span>`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${c.label}</strong></td>
+          <td>KES ${Number(rec.shares || 0).toLocaleString()}</td>
+          <td>${sPill}</td>
+          <td>KES ${Number(rec.welfare || 0).toLocaleString()}</td>
+          <td>${wPill}</td>
+          <td>${rec.note || "-"}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const totalTargetAll = CYCLES.length * (SHARES_TARGET + WELFARE_TARGET);
+      const balanceDue = Math.max(0, totalTargetAll - (sharesPaid + welfarePaid));
+
+      document.getElementById("statTargetAll").textContent = `KES ${totalTargetAll.toLocaleString()}`;
+      document.getElementById("statSharesPaid").textContent = `KES ${sharesPaid.toLocaleString()}`;
+      document.getElementById("statWelfarePaid").textContent = `KES ${welfarePaid.toLocaleString()}`;
+      document.getElementById("statBalanceDue").textContent = `KES ${balanceDue.toLocaleString()}`;
+    }
+
+    function changeMyPin() {
+      if (!currentUser) {
+        showToast("Please sign in to your member profile first.");
+        return;
+      }
+      const nextPin = prompt("Enter a new 4-digit PIN for your account:", currentUser.pin);
+      if (nextPin && nextPin.trim().length >= 4) {
+        const m = state.members.find(x => x.no === currentUser.no);
+        m.pin = nextPin.trim();
+        currentUser.pin = nextPin.trim();
+        saveState();
+        showToast("Your PIN has been updated.");
+      }
+    }
+
+    function renderOverview() {
+      const cycleId = document.getElementById("overviewCycleSelect").value || "2026-10";
+      const tbody = document.getElementById("overviewTableBody");
+      tbody.innerHTML = "";
+
+      state.members.forEach(m => {
+        const rec = state.records[m.no][cycleId] || { shares: 0, welfare: 0, note: "" };
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${m.no}</td>
+          <td><strong>${m.name}</strong></td>
+          <td>${m.phone}</td>
+          <td>KES ${Number(rec.shares || 0).toLocaleString()}</td>
+          <td>KES ${Number(rec.welfare || 0).toLocaleString()} ${rec.note ? `(${rec.note})` : ""}</td>
+          <td><button class="btn btn-indigo" type="button" style="min-height:38px; padding:6px 12px; font-size:13px;" onclick="previewMember(${m.no})">View</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const vBody = document.getElementById("visitationBody");
+      vBody.innerHTML = state.visitation.map(v => `
+        <tr>
+          <td><strong>${v.order}</strong></td>
+          <td>${v.name}</td>
+          <td><span class="pill pill-warn">${v.status}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function previewMember(no) {
+      currentUser = state.members.find(m => m.no === no) || null;
+      renderProfile();
+      showSection("profile");
+    }
+
+    function renderOfficialsPanel() {
+      document.getElementById("officialsLockedNotice").classList.toggle("hidden", isOfficialSession);
+      document.getElementById("officialsPanel").classList.toggle("hidden", !isOfficialSession);
+    }
+
+    function saveOfficialUpdate() {
+      if (!isOfficialSession) {
+        showToast("Officials login required.");
+        return;
+      }
+      const no = Number(document.getElementById("offMember").value);
+      const cycleId = document.getElementById("offCycle").value;
+      const shares = Math.max(0, Number(document.getElementById("offShares").value || 0));
+      const welfare = Math.max(0, Number(document.getElementById("offWelfare").value || 0));
+      const note = document.getElementById("offNote").value.trim();
+
+      state.records[no][cycleId] = { shares, welfare, note };
+      saveState();
+      renderProfile();
+      renderOverview();
+      showToast("Payment updated and saved!");
+    }
+
+    function resetPortalData() {
+      if (!confirm("Reset all payment records back to initial Oct/Nov 2026 data?")) return;
+      state = buildDefaultState();
+      saveState();
+      renderProfile();
+      renderOverview();
+      showToast("Portal data reset to initial records.");
+    }
+
+    function copyWhatsAppInvite() {
+      const link = window.location.href.startsWith("http") ? window.location.href : "https://YOUR-PORTAL-LINK.netlify.app";
+      const text =
+        `*20 BROTHERS PORTAL*\n` +
+        `_United in Brotherhood, Growing Together_\n\n` +
+        `Trace your Shares & Welfare progress (Oct 2026 – Oct 2027):\n` +
+        `${link}\n\n` +
+        `• Default Member PIN: *2026*\n` +
+        `• Shares Acc: Paybill *522533*, Acc *8160773* (KES 2,500/cycle)\n` +
+        `• Welfare Acc: Paybill *522533*, Acc *7968216* (KES 1,220/cycle)`;
+      navigator.clipboard?.writeText(text);
+      showToast("WhatsApp link & invite message copied!");
+    }
+
+    function copyCycleSummary() {
+      const cycleId = document.getElementById("overviewCycleSelect").value || "2026-10";
+      const cycleObj = CYCLES.find(c => c.id === cycleId);
+      let sCount = 0;
+      let wCount = 0;
+      state.members.forEach(m => {
+        const r = state.records[m.no][cycleId];
+        if (r.shares >= SHARES_TARGET) sCount++;
+        if (r.welfare >= WELFARE_TARGET) wCount++;
+      });
+      const summary = `*20 BROTHERS – ${cycleObj.label}*\nShares Cleared: ${sCount}/27\nWelfare Cleared: ${wCount}/27`;
+      navigator.clipboard?.writeText(summary);
+      showToast("Cycle summary copied for WhatsApp!");
+    }
+
+    populateDropdowns();
+    renderProfile();
+    renderOverview();
+    renderOfficialsPanel();
+  </script>
+</body>
+</html>
