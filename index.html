@@ -6,28 +6,27 @@
   <title>20 Brothers – Member & Officials Portal</title>
   <style>
     :root {
-      --bg-deep: #04132B;
-      --bg-mid: #082452;
-      --bg-glow: #0EA5E9;
-      --surface: rgba(10, 33, 74, 0.86);
-      --surface-solid: #0C2A5E;
-      --surface-light: #EFF6FF;
-      --ink-light: #F8FAFC;
-      --ink-soft: #BAE6FD;
-      --ink-dark: #0A1F44;
-      --ink-muted: #475569;
-      --blue-bright: #38BDF8;
-      --blue-royal: #2563EB;
-      --blue-neon: #60A5FA;
-      --gold: #FACC15;
-      --emerald: #34D399;
-      --rose: #FB7185;
-      --border-glow: rgba(125, 211, 252, 0.45);
-      --border-light: #BFDBFE;
-      --radius-lg: 24px;
-      --radius-md: 18px;
+      --bg-page: #F4F7EE;
+      --bg-card: #FFFFFF;
+      --bg-tint: #E9EFE0;
+      --ink-dark: #1A2416;
+      --ink-body: #33412E;
+      --ink-muted: #5C6B56;
+      --olive-dark: #2F4F18;
+      --olive: #4A7225;
+      --olive-light: #759E45;
+      --sage-pill: #DCE7CE;
+      --amber-soft: #FEF3C7;
+      --amber-ink: #92400E;
+      --rose-soft: #FFE4E6;
+      --rose-ink: #9F1239;
+      --emerald-soft: #DCFCE7;
+      --emerald-ink: #166534;
+      --border: #D6E0CA;
+      --radius-lg: 22px;
+      --radius-md: 16px;
       --radius-sm: 12px;
-      --shadow-glow: 0 14px 36px rgba(2, 132, 199, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      --shadow: 0 10px 28px rgba(47, 79, 24, 0.08);
     }
 
     * {
@@ -37,145 +36,296 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.28), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.36), transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.22), transparent 50%),
-        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #061A3D 100%);
-      color: var(--ink-light);
+      background: var(--bg-page);
+      color: var(--ink-dark);
       min-height: 100vh;
       line-height: 1.5;
-      overflow-x: hidden;
     }
 
     .container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 14px 16px 44px;
+      padding: 14px 16px 40px;
     }
 
-    /* Top Poster Header */
-    .poster-header {
-      position: relative;
-      background: linear-gradient(135deg, rgba(15, 52, 114, 0.94), rgba(7, 30, 69, 0.96));
-      border: 2px solid var(--border-glow);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-glow);
-      overflow: hidden;
-    }
-
-    .poster-header::before {
-      content: "";
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      right: -35px;
-      top: -45px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(125, 211, 252, 0.35), rgba(37, 99, 235, 0.05) 70%);
-      pointer-events: none;
-    }
-
-    .top-url-pill {
-      display: inline-block;
-      background: rgba(2, 132, 199, 0.28);
-      border: 1px solid var(--border-glow);
-      color: var(--ink-soft);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
+    /* Top Navigation Bar (Reference Inspired) */
+    .topnav {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      margin-bottom: 10px;
-      word-break: break-all;
-    }
-
-    .header-main {
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      box-shadow: var(--shadow);
     }
 
     .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .title-3d {
+    .brand-name {
       margin: 0;
-      font-size: clamp(22px, 4vw, 32px);
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 48%, #7DD3FC 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--olive-dark);
+      letter-spacing: -0.2px;
     }
 
-    .motto-line {
-      margin: 2px 0 0;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold);
+    .brand-tagline {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--olive);
     }
 
     .nav-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
-    /* Reference-Style Pill Badges & Buttons */
-    .pill-badge {
-      min-height: 42px;
+    .nav-btn {
+      min-height: 44px;
       padding: 8px 14px;
       border-radius: 999px;
-      border: 1.5px solid rgba(125, 211, 252, 0.55);
-      background: linear-gradient(180deg, rgba(30, 86, 175, 0.72), rgba(11, 37, 84, 0.9));
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-body);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-tint);
+    }
+
+    .nav-btn.active {
+      background: var(--olive);
       color: #FFFFFF;
+    }
+
+    .nav-cta {
+      background: var(--olive-dark);
+      color: #FFFFFF;
+    }
+
+    .nav-cta:hover {
+      background: var(--olive);
+    }
+
+    /* Hero Banner (Reference Feature Card) */
+    .hero-card {
+      position: relative;
+      margin-top: 14px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 250px;
+      background:
+        linear-gradient(105deg, rgba(20, 35, 14, 0.88) 0%, rgba(47, 79, 24, 0.72) 55%, rgba(117, 158, 69, 0.35) 100%),
+        radial-gradient(circle at 82% 25%, #A3C962 0%, #4A7225 48%, #1E3210 100%);
+      color: #FFFFFF;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .hero-title {
+      margin: 10px 0 6px;
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 660px;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 15px;
+      color: #ECFDF5;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Floating Clock, Calendar & Daily Quote Bar (Reference Search/Strip Bar) */
+    .utility-strip {
+      margin-top: -18px;
+      position: relative;
+      z-index: 2;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      align-items: center;
+    }
+
+    .clock-box {
+      background: var(--bg-tint);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .clock-time {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--olive-dark);
+      line-height: 1.2;
+    }
+
+    .clock-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-body);
+      margin-top: 2px;
+    }
+
+    .quote-box {
+      background: #FAFDF6;
+      border: 1px dashed var(--olive-light);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .quote-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--olive);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+
+    /* Cycle Calendar Strip */
+    .calendar-card {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .cycle-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-top: 10px;
+    }
+
+    .cycle-chip {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--ink-body);
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(2, 8, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
-    .pill-badge:hover {
-      border-color: #FFFFFF;
-    }
-
-    .pill-badge.active {
-      background: linear-gradient(180deg, #38BDF8, #1D4ED8);
+    .cycle-chip.active {
+      background: var(--olive);
       color: #FFFFFF;
-      border-color: #E0F2FE;
+      border-color: var(--olive);
     }
 
-    .pill-gold {
-      background: linear-gradient(180deg, #FDE047, #EAB308);
-      color: #0A1F44;
-      border-color: #FEF08A;
+    /* Accounts Row */
+    .accounts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .acc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .acc-tag {
+      display: inline-block;
+      background: var(--sage-pill);
+      color: var(--olive-dark);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    /* Cards, Buttons, Inputs */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow);
     }
 
     .btn {
       min-height: 48px;
       padding: 11px 18px;
       border-radius: var(--radius-sm);
-      border: 1.5px solid rgba(125, 211, 252, 0.5);
-      font-weight: 800;
+      border: none;
+      font-weight: 700;
       font-size: 15px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     .btn:active {
@@ -183,20 +333,23 @@
     }
 
     .btn-primary {
-      background: linear-gradient(180deg, #38BDF8, #2563EB);
+      background: var(--olive);
       color: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
     }
 
-    .btn-secondary {
-      background: rgba(15, 52, 114, 0.85);
-      color: #E0F2FE;
+    .btn-primary:hover {
+      background: var(--olive-dark);
     }
 
-    .btn-gold {
-      background: linear-gradient(180deg, #FDE047, #F59E0B);
-      color: #0A1F44;
-      border-color: #FEF08A;
+    .btn-soft {
+      background: var(--bg-tint);
+      color: var(--olive-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-accent {
+      background: #EAB308;
+      color: #1A2416;
     }
 
     .btn-sm {
@@ -206,132 +359,65 @@
       border-radius: 10px;
     }
 
-    /* Showcase Feature Box (Reference Center Frame) */
-    .showcase-box {
-      margin-top: 16px;
-      background: linear-gradient(145deg, rgba(16, 56, 122, 0.88), rgba(7, 27, 64, 0.94));
-      border: 2px solid var(--border-glow);
-      border-radius: var(--radius-lg);
-      padding: 22px 20px;
-      box-shadow: var(--shadow-glow);
-    }
-
-    .feature-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 14px 0 16px;
-    }
-
-    .feature-chip {
-      background: rgba(6, 24, 58, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.4);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #E0F2FE;
-    }
-
-    /* Contact / Clock / Quote Framing (Reference Bottom Framed Card) */
-    .framed-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .framed-card {
-      background: linear-gradient(160deg, rgba(17, 59, 128, 0.84), rgba(6, 23, 56, 0.92));
-      border: 1.5px solid var(--border-glow);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: 0 10px 24px rgba(2, 8, 23, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    .clock-digits {
-      font-size: 24px;
-      font-weight: 900;
-      color: #FFFFFF;
-      letter-spacing: 0.5px;
-    }
-
-    .clock-sub {
-      font-size: 13px;
-      color: var(--ink-soft);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .quote-copy {
-      margin: 6px 0 0;
-      font-size: 14px;
-      font-style: italic;
-      color: #F0F9FF;
-      font-weight: 600;
-    }
-
-    /* Cycle Calendar Strip */
-    .cycle-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-top: 10px;
-    }
-
-    .cycle-btn {
-      flex: 0 0 auto;
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      background: rgba(6, 24, 58, 0.75);
-      color: var(--ink-soft);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .cycle-btn.active {
-      background: linear-gradient(180deg, #38BDF8, #2563EB);
-      color: #FFFFFF;
-      border-color: #FFFFFF;
-    }
-
-    /* Content Sections & Form Inputs */
-    .section-card {
-      margin-top: 16px;
-      background: rgba(9, 31, 70, 0.9);
-      border: 1.5px solid var(--border-glow);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-glow);
-    }
-
     .field {
       margin-bottom: 14px;
     }
 
     .field label {
       display: block;
-      font-size: 14px;
       font-weight: 700;
-      color: var(--ink-soft);
+      font-size: 14px;
       margin-bottom: 6px;
+      color: var(--ink-dark);
     }
 
     .field input,
-    .field select {
+    .field select,
+    .field textarea {
       width: 100%;
       min-height: 48px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
-      border: 1.5px solid rgba(125, 211, 252, 0.45);
-      background: #06183A;
-      color: #FFFFFF;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-dark);
       font-family: inherit;
       font-size: 15px;
+    }
+
+    /* Profile Header & Passport Upload */
+    .profile-top {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .passport-frame {
+      width: 104px;
+      height: 124px;
+      border-radius: 14px;
+      border: 2px solid var(--olive);
+      background: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .passport-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .form-grid-2 {
@@ -340,42 +426,7 @@
       gap: 12px;
     }
 
-    /* Passport & Profile Box */
-    .profile-box {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 18px;
-      align-items: center;
-      background: rgba(6, 24, 58, 0.72);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .passport-slot {
-      width: 108px;
-      height: 128px;
-      border-radius: 14px;
-      border: 2px solid var(--blue-bright);
-      background: #04132B;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
-
-    .passport-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    /* Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -383,23 +434,23 @@
       margin: 14px 0 18px;
     }
 
-    .stat-tile {
-      background: rgba(6, 24, 58, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.38);
+    .stat-card {
+      background: var(--bg-tint);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px;
     }
 
-    .stat-title {
+    .stat-label {
       font-size: 12px;
-      color: var(--ink-soft);
       font-weight: 700;
+      color: var(--ink-muted);
     }
 
-    .stat-val {
+    .stat-num {
       font-size: 22px;
-      font-weight: 900;
-      color: #FFFFFF;
+      font-weight: 800;
+      color: var(--olive-dark);
       margin-top: 4px;
     }
 
@@ -407,29 +458,28 @@
     .table-wrap {
       overflow-x: auto;
       border-radius: var(--radius-md);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      border: 1px solid var(--border);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       min-width: 660px;
-      background: #06183A;
-      color: #F8FAFC;
+      background: #FFFFFF;
     }
 
     th {
-      background: #0E316E;
-      color: #E0F2FE;
+      background: var(--bg-tint);
+      color: var(--olive-dark);
       text-align: left;
       padding: 12px;
       font-size: 13px;
-      border-bottom: 1px solid rgba(125, 211, 252, 0.3);
+      border-bottom: 1px solid var(--border);
     }
 
     td {
       padding: 11px 12px;
-      border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+      border-bottom: 1px solid #EEF2E6;
       font-size: 14px;
     }
 
@@ -441,25 +491,24 @@
       font-weight: 800;
     }
 
-    .b-ok { background: rgba(52, 211, 153, 0.2); color: var(--emerald); }
-    .b-mid { background: rgba(250, 204, 21, 0.2); color: var(--gold); }
-    .b-due { background: rgba(251, 113, 133, 0.2); color: var(--rose); }
+    .b-ok { background: var(--emerald-soft); color: var(--emerald-ink); }
+    .b-mid { background: var(--amber-soft); color: var(--amber-ink); }
+    .b-due { background: var(--rose-soft); color: var(--rose-ink); }
 
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0284C7;
+      background: var(--olive-dark);
       color: #FFFFFF;
-      border: 1px solid #BAE6FD;
       padding: 12px 20px;
       border-radius: 999px;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 14px;
       z-index: 1000;
       display: none;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
 
     .hidden {
@@ -467,7 +516,7 @@
     }
 
     @media (max-width: 600px) {
-      .profile-box {
+      .profile-top {
         grid-template-columns: 1fr;
         justify-items: center;
         text-align: center;
@@ -477,121 +526,830 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Poster Header with Custom Metallic-Blue 20 Brothers Logo -->
-    <header class="poster-header">
-      <div class="top-url-pill">https://isoewiki-cell.github.io/20-brothers-portal/</div>
-      <div class="header-main">
-        <div class="brand-lockup">
-          <svg width="58" height="58" viewBox="0 0 72 72" fill="none" aria-label="20 Brothers Blue Emblem">
-            <defs>
-              <linearGradient id="blueShield" x1="6" y1="6" x2="66" y2="66" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#60A5FA"/>
-                <stop offset="50%" stop-color="#1D4ED8"/>
-                <stop offset="100%" stop-color="#0A1F44"/>
-              </linearGradient>
-              <linearGradient id="silverShine" x1="18" y1="14" x2="54" y2="48" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="55%" stop-color="#BAE6FD"/>
-                <stop offset="100%" stop-color="#38BDF8"/>
-              </linearGradient>
-            </defs>
-            <rect x="3" y="3" width="66" height="66" rx="20" fill="url(#blueShield)" stroke="#BAE6FD" stroke-width="2.5"/>
-            <circle cx="36" cy="36" r="25" stroke="#E0F2FE" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7"/>
-            <text x="36" y="39" text-anchor="middle" fill="url(#silverShine)" font-family="system-ui, sans-serif" font-size="25" font-weight="900">20</text>
-            <text x="36" y="53" text-anchor="middle" fill="#FDE047" font-family="system-ui, sans-serif" font-size="8" font-weight="900" letter-spacing="1">BROTHERS</text>
-          </svg>
-          <div>
-            <h1 class="title-3d">20 BROTHERS PORTAL</h1>
-            <p class="motto-line">United in Brotherhood, Growing Together</p>
-          </div>
+    <!-- Top Bar with Custom 20 Brothers SVG Logo -->
+    <header class="topnav">
+      <div class="brand-lockup">
+        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-label="20 Brothers Emblem">
+          <rect x="2" y="2" width="60" height="60" rx="18" fill="#2F4F18" stroke="#759E45" stroke-width="3"/>
+          <circle cx="32" cy="32" r="22" stroke="#D9F99D" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.65"/>
+          <text x="32" y="34" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="21" font-weight="900">20</text>
+          <text x="32" y="47" text-anchor="middle" fill="#D9F99D" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800" letter-spacing="0.8">BROTHERS</text>
+        </svg>
+        <div>
+          <h1 class="brand-name">20 Brothers Portal</h1>
+          <p class="brand-tagline">United in Brotherhood, Growing Together</p>
         </div>
+      </div>
 
-        <nav class="nav-pills" aria-label="Portal Navigation">
-          <button id="tab-login" class="pill-badge active" type="button" onclick="showSection('login')">Sign In</button>
-          <button id="tab-profile" class="pill-badge" type="button" onclick="showSection('profile')">Profile & Passport</button>
-          <button id="tab-overview" class="pill-badge" type="button" onclick="showSection('overview')">13 Cycles & Visitation</button>
-          <button id="tab-officials" class="pill-badge" type="button" onclick="showSection('officials')">Officials</button>
-          <button class="pill-badge pill-gold" type="button" onclick="copyWhatsAppInvite()">Share Link</button>
-          <button id="logoutBtn" class="pill-badge hidden" type="button" onclick="logoutUser()">Log Out</button>
-        </nav>
+      <div class="nav-pills">
+        <button id="tab-login" class="nav-btn active" type="button" onclick="showSection('login')">Login</button>
+        <button id="tab-profile" class="nav-btn" type="button" onclick="showSection('profile')">My Profile & Ledger</button>
+        <button id="tab-overview" class="nav-btn" type="button" onclick="showSection('overview')">Cycles & Visitation</button>
+        <button id="tab-officials" class="nav-btn" type="button" onclick="showSection('officials')">Officials</button>
+        <button class="nav-btn nav-cta" type="button" onclick="copyWhatsAppInvite()">Share Link</button>
+        <button id="logoutBtn" class="nav-btn btn-soft hidden" type="button" onclick="logoutUser()">Log Out</button>
       </div>
     </header>
 
-    <!-- Reference-Inspired Center Showcase Card -->
-    <section class="showcase-box">
-      <h2 style="margin:0 0 6px; font-size:clamp(20px, 3vw, 26px); font-weight:900; color:#FFFFFF;">
-        20 Brothers Limited – Mabera · Member & Officials Hub
-      </h2>
-      <p style="margin:0; color:var(--ink-soft); font-size:14px;">
-        Track 13 cycles (Oct 2026 – Oct 2027), upload your passport photo, update your member profile, and view shares & welfare accounts anytime.
-      </p>
-
-      <div class="feature-chips">
-        <span class="feature-chip">✓ 27 Registered Members</span>
-        <span class="feature-chip">✓ Shares: KES 2,500 / Cycle</span>
-        <span class="feature-chip">✓ Welfare: KES 1,220 / Cycle</span>
-        <span class="feature-chip">✓ Passport & Profile Sync</span>
+    <!-- Reference-Inspired Hero Section -->
+    <section class="hero-card">
+      <div>
+        <span class="hero-badge">20 Brothers Limited – Mabera · 13 Cycles (Oct 2026 – Oct 2027)</span>
+        <h2 class="hero-title">Building Lasting Brotherhood, Steady Shares & Shared Welfare</h2>
+        <p class="hero-sub">
+          Track monthly shares (KES 2,500) and welfare (KES 1,220), upload your passport photo, keep your member profile current, and stay aligned across every cycle.
+        </p>
       </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <button class="btn btn-gold" type="button" onclick="showSection('profile')">Update Profile & Passport</button>
-        <button class="btn btn-primary" type="button" onclick="showSection('overview')">Open Cycle Ledger</button>
+      <div class="hero-actions">
+        <button class="btn btn-accent" type="button" onclick="showSection('profile')">Open My Profile & Passport</button>
+        <button class="btn btn-soft" type="button" onclick="showSection('overview')">View Cycle Ledger</button>
       </div>
     </section>
 
-    <!-- Live Date, Time & Daily Brotherhood Quote (Reference Framed Cards) -->
-    <section class="framed-grid" aria-label="Date, Time and Quote of the Day">
-      <div class="framed-card">
-        <div style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:var(--blue-bright); text-transform:uppercase;">
-          Live Date & Time
-        </div>
-        <div id="liveClock" class="clock-digits" style="margin-top:4px;">--:--:--</div>
-        <div id="liveDate" class="clock-sub">Loading date...</div>
+    <!-- Live Date, Time & Daily Brotherhood Quote Strip -->
+    <section class="utility-strip" aria-label="Date, Time and Quote of the Day">
+      <div class="clock-box">
+        <div id="liveClock" class="clock-time">--:--:--</div>
+        <div id="liveDate" class="clock-date">Loading date & calendar...</div>
       </div>
 
-      <div class="framed-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:var(--gold); text-transform:uppercase;">
-            Quote of the Day · Unity in Brotherhood
-          </span>
-          <button class="pill-badge" style="min-height:32px; padding:4px 10px; font-size:12px;" type="button" onclick="cycleQuote()">
-            Next Quote
-          </button>
+      <div class="quote-box">
+        <div class="quote-label">
+          <span>Quote of the Day · Unity in Brotherhood</span>
+          <button class="btn btn-soft btn-sm" type="button" onclick="cycleQuote()">Next Quote</button>
         </div>
-        <p id="dailyQuoteText" class="quote-copy"></p>
+        <p id="dailyQuoteText" class="quote-text"></p>
       </div>
     </section>
 
     <!-- 13-Cycle Calendar Strip -->
-    <section class="framed-card" style="margin-top:16px;" aria-label="13-Cycle Calendar">
+    <section class="calendar-card" aria-label="13-Cycle Calendar">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
-        <strong style="color:#FFFFFF;">Cycle Calendar (Oct 2026 – Oct 2027)</strong>
-        <span id="activeCycleNote" style="font-size:13px; color:var(--gold); font-weight:700;"></span>
+        <strong>Cycle Calendar (October 2026 – October 2027)</strong>
+        <span id="activeCycleNote" style="font-size:13px; color:var(--olive-dark); font-weight:700;"></span>
       </div>
-      <div id="cycleCalendarStrip" class="cycle-strip"></div>
+      <div id="cycleCalendarStrip" class="cycle-pills"></div>
     </section>
 
-    <!-- Official M-Pesa Payment Cards -->
-    <section class="framed-grid" aria-label="Official Payment Accounts">
-      <div class="framed-card">
-        <span class="pill-badge" style="min-height:28px; padding:3px 10px; font-size:11px;">Shares Account</span>
-        <h3 style="margin:8px 0 4px; color:#FFFFFF;">Paybill 522533 · Acc 8160773</h3>
-        <p style="margin:0; font-size:13px; color:var(--ink-soft);">
-          <strong>MABERA TWENTY BROTHERS LIMITED</strong> · Target: <strong>KES 2,500</strong> / cycle
+    <!-- Official M-Pesa Accounts -->
+    <section class="accounts-grid" aria-label="Official Accounts">
+      <div class="acc-card">
+        <span class="acc-tag">Shares Account</span>
+        <h3 style="margin:4px 0;">Paybill 522533 · Acc 8160773</h3>
+        <p style="margin:0; font-size:13px; color:var(--ink-muted);">
+          <strong>MABERA TWENTY BROTHERS LIMITED</strong> · Target: <strong>KES 2,500</strong> per cycle
         </p>
       </div>
-      <div class="framed-card">
-        <span class="pill-badge" style="min-height:28px; padding:3px 10px; font-size:11px;">Welfare Account</span>
-        <h3 style="margin:8px 0 4px; color:#FFFFFF;">Paybill 522533 · Acc 7968216</h3>
-        <p style="margin:0; font-size:13px; color:var(--ink-soft);">
-          <strong>MABERA TWENTY BROTHERS WELFARE</strong> · Target: <strong>KES 1,220</strong> / cycle
+      <div class="acc-card">
+        <span class="acc-tag">Welfare Account</span>
+        <h3 style="margin:4px 0;">Paybill 522533 · Acc 7968216</h3>
+        <p style="margin:0; font-size:13px; color:var(--ink-muted);">
+          <strong>MABERA TWENTY BROTHERS WELFARE</strong> · Target: <strong>KES 1,220</strong> per cycle
         </p>
       </div>
     </section>
 
     <!-- LOGIN SECTION -->
-    <section id="sec-login" class="section-card">
+    <section id="sec-login" class="card">
       <div style="max-width:540px; margin:0 auto;">
-        <h2 style="margin:0 0 4px; color:#FFFFFF;">Member & Official Sign In</h2>
-        <p style="margin:0 0 16px; color:var(--ink-soft); font-size:14px;">
-          Choose your name
+        <h2 style="margin:0 0 4px; color:var(--olive-dark);">Member & Official Sign In</h2>
+        <p style="margin:0 0 16px; color:var(--ink-muted); font-size:14px;">
+          Select your name to view your profile, upload your passport photo, and check your 13-cycle statement.
+        </p>
+
+        <div class="field">
+          <label for="loginSearch">Search Name or Phone</label>
+          <input id="loginSearch" type="text" placeholder="Type name or phone number..." oninput="filterLoginMembers()" />
+        </div>
+
+        <div class="field">
+          <label for="loginMemberSelect">Select Member (27 Registered)</label>
+          <select id="loginMemberSelect"></select>
+        </div>
+
+        <div class="field">
+          <label for="loginPin">Access PIN (Member Default: 2026 | Officials PIN: 2020)</label>
+          <input id="loginPin" type="password" inputmode="numeric" placeholder="Enter PIN" />
+        </div>
+
+        <button class="btn btn-primary" type="button" style="width:100%;" onclick="handleLogin()">
+          Sign In to Portal
+        </button>
+
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <p style="margin:0 0 8px; font-size:13px; font-weight:700; color:var(--ink-body);">
+            Officials Quick Sign-In (PIN: 2020):
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-soft btn-sm" type="button" onclick="quickOfficial('Charles Gibiti')">Charles Gibiti</button>
+            <button class="btn btn-soft btn-sm" type="button" onclick="quickOfficial('Isoe Wicliffe')">Isoe Wicliffe</button>
+            <button class="btn btn-soft btn-sm" type="button" onclick="quickOfficial('Dan Boke')">Dan Boke</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBER PROFILE, PASSPORT UPLOAD & 13-CYCLE LEDGER -->
+    <section id="sec-profile" class="card hidden">
+      <div class="profile-top">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+          <div id="passportPreview" class="passport-frame">No Passport Photo</div>
+          <label class="btn btn-soft btn-sm" for="passportInput" style="cursor:pointer;">
+            Upload Passport
+          </label>
+          <input id="passportInput" type="file" accept="image/*" class="hidden" onchange="handlePassportUpload(event)" />
+        </div>
+
+        <div>
+          <h2 id="profileDisplayTitle" style="margin:0; color:var(--olive-dark);">Member Profile</h2>
+          <p id="profileDisplaySub" style="margin:4px 0 12px; font-size:14px; color:var(--ink-muted);"></p>
+
+          <div class="form-grid-2">
+            <div class="field" style="margin:0;">
+              <label for="editName">Full Name</label>
+              <input id="editName" type="text" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="editPhone">Phone Number</label>
+              <input id="editPhone" type="text" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="editLocation">Sub-County / Ward / Residence</label>
+              <input id="editLocation" type="text" placeholder="e.g. Mabera, Migori" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="editBeneficiary">Next of Kin / Beneficiary Note</label>
+              <input id="editBeneficiary" type="text" placeholder="Optional contact or note" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="editPin">Personal Login PIN</label>
+              <input id="editPin" type="text" inputmode="numeric" maxlength="8" />
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-primary btn-sm" type="button" onclick="saveMemberProfile()">Save Profile Changes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">13-Cycle Combined Target</div>
+          <div id="statTargetAll" class="stat-num">KES 48,360</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Shares Paid</div>
+          <div id="statSharesPaid" class="stat-num">KES 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Welfare Paid</div>
+          <div id="statWelfarePaid" class="stat-num">KES 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Combined Balance Due</div>
+          <div id="statBalanceDue" class="stat-num">KES 0</div>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 8px; color:var(--olive-dark);">13-Cycle Statement (Oct 2026 – Oct 2027)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cycle</th>
+              <th>Shares (2,500)</th>
+              <th>Status</th>
+              <th>Welfare (1,220)</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="profileLedgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GROUP CYCLES & VISITATION -->
+    <section id="sec-overview" class="card hidden">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <h2 style="margin:0; color:var(--olive-dark);">Group Cycle Ledger & Visitation</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <select id="overviewCycleSelect" onchange="syncCycleSelection(this.value)" style="min-height:42px; padding:6px 12px; border-radius:10px; border:1.5px solid var(--border);"></select>
+          <button class="btn btn-primary btn-sm" type="button" onclick="copyCycleSummary()">Copy Cycle Summary</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Member</th>
+              <th>Phone</th>
+              <th>Shares</th>
+              <th>Welfare</th>
+              <th>Profile</th>
+            </tr>
+          </thead>
+          <tbody id="overviewTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:0 0 8px; color:var(--olive-dark);">Child Bearing Visitation Order</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Brother</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="visitationBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OFFICIALS CONSOLE -->
+    <section id="sec-officials" class="card hidden">
+      <div id="officialsLockedNotice" style="background:var(--rose-soft); color:var(--rose-ink); padding:16px; border-radius:var(--radius-md);">
+        <h3 style="margin:0 0 6px;">Officials Sign-In Required</h3>
+        <p style="margin:0 0 10px; font-size:14px;">
+          Only the 3 officials (<strong>Charles Gibiti</strong>, <strong>Isoe Wicliffe</strong>, <strong>Dan Boke</strong>) can update cycle payment figures using Officials PIN <strong>2020</strong>.
+        </p>
+        <button class="btn btn-primary btn-sm" type="button" onclick="showSection('login')">Go to Sign In</button>
+      </div>
+
+      <div id="officialsPanel" class="hidden">
+        <h2 style="margin:0 0 12px; color:var(--olive-dark);">Officials Payment Console</h2>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="offMember">Member</label>
+            <select id="offMember"></select>
+          </div>
+          <div class="field">
+            <label for="offCycle">Cycle</label>
+            <select id="offCycle"></select>
+          </div>
+          <div class="field">
+            <label for="offShares">Shares Paid (KES)</label>
+            <input id="offShares" type="number" min="0" step="50" value="2500" />
+          </div>
+          <div class="field">
+            <label for="offWelfare">Welfare Paid (KES)</label>
+            <input id="offWelfare" type="number" min="0" step="10" value="1220" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="offNote">Note / Status</label>
+          <input id="offNote" type="text" placeholder="e.g. Cleared, Partial BL 720, Late" />
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" type="button" onclick="saveOfficialUpdate()">Save Cycle Update</button>
+          <button class="btn btn-soft" type="button" onclick="resetPortalData()">Reset Default Data</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "mabera_20_brothers_v2";
+    const SHARES_TARGET = 2500;
+    const WELFARE_TARGET = 1220;
+    const OFFICIALS = ["Charles Gibiti", "Isoe Wicliffe", "Dan Boke"];
+
+    const BROTHERHOOD_QUOTES = [
+      "“Iron sharpens iron, and one brother sharpens another when we stand shoulder to shoulder.”",
+      "“Alone we move fast; together in brotherhood we build a legacy that lasts generations.”",
+      "“True brotherhood is measured not only when the table is full, but when we carry one another’s weight.”",
+      "“Shared purpose turns twenty individual steps into one unstoppable stride forward.”",
+      "“Respect in counsel, patience in seasons, and loyalty in action keep brotherhood strong.”"
+    ];
+
+    const CYCLES = [
+      { id: "2026-10", label: "Cycle 1 · Oct 2026", deadline: "Deadline: Oct 10, 2026" },
+      { id: "2026-11", label: "Cycle 2 · Nov 2026", deadline: "Deadline: Dec 10, 2026" },
+      { id: "2026-12", label: "Cycle 3 · Dec 2026", deadline: "Cycle 3 Window" },
+      { id: "2027-01", label: "Cycle 4 · Jan 2027", deadline: "Cycle 4 Window" },
+      { id: "2027-02", label: "Cycle 5 · Feb 2027", deadline: "Cycle 5 Window" },
+      { id: "2027-03", label: "Cycle 6 · Mar 2027", deadline: "Cycle 6 Window" },
+      { id: "2027-04", label: "Cycle 7 · Apr 2027", deadline: "Cycle 7 Window" },
+      { id: "2027-05", label: "Cycle 8 · May 2027", deadline: "Cycle 8 Window" },
+      { id: "2027-06", label: "Cycle 9 · Jun 2027", deadline: "Cycle 9 Window" },
+      { id: "2027-07", label: "Cycle 10 · Jul 2027", deadline: "Cycle 10 Window" },
+      { id: "2027-08", label: "Cycle 11 · Aug 2027", deadline: "Cycle 11 Window" },
+      { id: "2027-09", label: "Cycle 12 · Sep 2027", deadline: "Cycle 12 Window" },
+      { id: "2027-10", label: "Cycle 13 · Oct 2027", deadline: "Final Cycle · Oct 2027" }
+    ];
+
+    const INITIAL_MEMBERS = [
+      { no: 1, name: "Charles Gibiti", phone: "+254705356017", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 2, name: "Isoe Wicliffe", phone: "+254723258936", pin: "2026", location: "Mabera, Migori", beneficiary: "", passportPhoto: "" },
+      { no: 3, name: "Chacha Kigera", phone: "+254714119988", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 4, name: "Moses Isaiah", phone: "+254726122433", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 5, name: "Dan Boke", phone: "+254726916094", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 6, name: "Elijah Wambura", phone: "+254729688029", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 7, name: "Samuel Getanda", phone: "+254705326708", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 8, name: "Lucas Kamotho", phone: "+254790881572", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 9, name: "Stephen Murimi", phone: "+254711540999", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 10, name: "Peter Boke", phone: "+254791025380", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 11, name: "Kevin Nsato", phone: "+254729692183", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 12, name: "Fabian Sagati", phone: "+254713250739", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 13, name: "David Robi", phone: "+254798677818", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 14, name: "Godfrey Magoe", phone: "+254759331270", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 15, name: "Felix Nyanokwe", phone: "+254706816820", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 16, name: "Willy Wambura", phone: "+254706678118", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 17, name: "Peter Mwita", phone: "+254793576301", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 18, name: "Matiko Hezekiah", phone: "+254757633542", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 19, name: "Steve Oganga", phone: "+254719538533", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 20, name: "Moses Wambura", phone: "+254706159307", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 21, name: "Sammy Rioba", phone: "+254722521914", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 22, name: "Patrick Masegeso", phone: "+254701325534", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 23, name: "Patrick Bogonko", phone: "+254799569299", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 24, name: "Sheryl John", phone: "+254791172503", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 25, name: "Kelvin Marwa", phone: "+254710453454", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 26, name: "Charles Rioba", phone: "+254745363999", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" },
+      { no: 27, name: "David Sasi", phone: "+254740567875", pin: "2026", location: "Mabera", beneficiary: "", passportPhoto: "" }
+    ];
+
+    const OCT_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27]);
+    const NOV_SHARES_PAID = new Set([1,5,18]);
+    const OCT_WELFARE_PAID = new Set([1,2,3,4,5,6,8,9,10,11,13,15,16,18,20,23,27]);
+    const NOV_WELFARE_PAID = new Set([1,5,8,18]);
+
+    function buildDefaultState() {
+      const records = {};
+      INITIAL_MEMBERS.forEach(m => {
+        records[m.no] = {};
+        CYCLES.forEach(c => {
+          let shares = 0;
+          let welfare = 0;
+          let note = "";
+
+          if (c.id === "2026-10") {
+            shares = OCT_SHARES_PAID.has(m.no) ? 2500 : 0;
+            if (m.no === 7) {
+              welfare = 500;
+              note = "Half Cleared (BL 720)";
+            } else {
+              welfare = OCT_WELFARE_PAID.has(m.no) ? 1220 : 0;
+            }
+          } else if (c.id === "2026-11") {
+            shares = NOV_SHARES_PAID.has(m.no) ? 2500 : 0;
+            if (m.no === 5 || m.no === 8) {
+              welfare = 1420;
+              note = "Paid 1,420";
+            } else if (m.no === 18) {
+              welfare = 1220;
+              note = "Late";
+            } else {
+              welfare = NOV_WELFARE_PAID.has(m.no) ? 1220 : 0;
+            }
+          }
+
+          records[m.no][c.id] = { shares, welfare, note };
+        });
+      });
+
+      return {
+        members: INITIAL_MEMBERS,
+        records,
+        visitation: [
+          { order: 1, name: "Elijah Wambura", status: "Pending Settlement" },
+          { order: 2, name: "Peter Nyamohanga", status: "Pending Settlement" },
+          { order: 3, name: "Lucas Kamotho", status: "Pending Settlement" },
+          { order: 4, name: "Sammy Rioba", status: "Pending Settlement" }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let currentUser = null;
+    let isOfficialSession = false;
+    let selectedCycleId = "2026-10";
+    let quoteIndex = new Date().getDate() % BROTHERHOOD_QUOTES.length;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          parsed.members = parsed.members.map(m => ({
+            location: "Mabera",
+            beneficiary: "",
+            passportPhoto: "",
+            ...m
+          }));
+          return parsed;
+        }
+      } catch (e) {}
+      const fresh = buildDefaultState();
+      saveState(fresh);
+      return fresh;
+    }
+
+    function saveState(customState) {
+      const target = customState || state;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(target));
+      } catch (e) {
+        showToast("Storage full—try a smaller passport image.");
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2800);
+    }
+
+    function updateClockAndDate() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      document.getElementById("liveDate").textContent = now.toLocaleDateString(undefined, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+
+    function renderQuote() {
+      document.getElementById("dailyQuoteText").textContent = BROTHERHOOD_QUOTES[quoteIndex];
+    }
+
+    function cycleQuote() {
+      quoteIndex = (quoteIndex + 1) % BROTHERHOOD_QUOTES.length;
+      renderQuote();
+    }
+
+    function renderCycleCalendar() {
+      const strip = document.getElementById("cycleCalendarStrip");
+      strip.innerHTML = CYCLES.map(c => `
+        <button class="cycle-chip ${c.id === selectedCycleId ? "active" : ""}" type="button" onclick="syncCycleSelection('${c.id}')">
+          ${c.label}
+        </button>
+      `).join("");
+
+      const active = CYCLES.find(c => c.id === selectedCycleId) || CYCLES[0];
+      document.getElementById("activeCycleNote").textContent = `${active.label} · ${active.deadline}`;
+      const sel = document.getElementById("overviewCycleSelect");
+      if (sel) sel.value = selectedCycleId;
+    }
+
+    function syncCycleSelection(cycleId) {
+      selectedCycleId = cycleId;
+      renderCycleCalendar();
+      renderOverview();
+    }
+
+    function populateDropdowns() {
+      filterLoginMembers();
+      document.getElementById("offMember").innerHTML = state.members
+        .map(m => `<option value="${m.no}">${m.no}. ${m.name}</option>`)
+        .join("");
+
+      const cycleOpts = CYCLES.map(c => `<option value="${c.id}">${c.label}</option>`).join("");
+      document.getElementById("offCycle").innerHTML = cycleOpts;
+      document.getElementById("overviewCycleSelect").innerHTML = cycleOpts;
+    }
+
+    function filterLoginMembers() {
+      const q = (document.getElementById("loginSearch").value || "").toLowerCase().trim();
+      const sel = document.getElementById("loginMemberSelect");
+      const matches = state.members.filter(m =>
+        m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q)
+      );
+      sel.innerHTML = matches.map(m =>
+        `<option value="${m.no}">${m.no}. ${m.name} (${m.phone})</option>`
+      ).join("");
+    }
+
+    function quickOfficial(name) {
+      const found = state.members.find(m => m.name === name);
+      if (!found) return;
+      document.getElementById("loginMemberSelect").value = found.no;
+      document.getElementById("loginPin").value = "2020";
+      handleLogin();
+    }
+
+    function handleLogin() {
+      const no = Number(document.getElementById("loginMemberSelect").value);
+      const pin = document.getElementById("loginPin").value.trim();
+      const member = state.members.find(m => m.no === no);
+      if (!member) return;
+
+      if (pin === "2020") {
+        if (!OFFICIALS.includes(member.name)) {
+          showToast("PIN 2020 is only for the 3 officials.");
+          return;
+        }
+        currentUser = member;
+        isOfficialSession = true;
+      } else if (pin === member.pin) {
+        currentUser = member;
+        isOfficialSession = false;
+      } else {
+        showToast("Invalid PIN. Use 2026 (member) or 2020 (official).");
+        return;
+      }
+
+      document.getElementById("loginPin").value = "";
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      renderProfile();
+      renderOfficialsPanel();
+      showSection("profile");
+      showToast(`Signed in as ${member.name}`);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      isOfficialSession = false;
+      document.getElementById("logoutBtn").classList.add("hidden");
+      renderOfficialsPanel();
+      showSection("login");
+      showToast("Signed out.");
+    }
+
+    function showSection(name) {
+      ["login", "profile", "overview", "officials"].forEach(sec => {
+        document.getElementById("sec-" + sec).classList.toggle("hidden", sec !== name);
+        document.getElementById("tab-" + sec).classList.toggle("active", sec === name);
+      });
+      if (name === "profile") renderProfile();
+      if (name === "overview") renderOverview();
+      if (name === "officials") renderOfficialsPanel();
+    }
+
+    function getActiveProfileMember() {
+      return currentUser || state.members[1]; // Default preview: Isoe Wicliffe
+    }
+
+    function renderProfile() {
+      const member = getActiveProfileMember();
+      const freshMember = state.members.find(m => m.no === member.no) || member;
+
+      document.getElementById("profileDisplayTitle").textContent =
+        `${freshMember.no}. ${freshMember.name}` + (isOfficialSession ? " · Official" : "");
+      document.getElementById("profileDisplaySub").textContent =
+        `${freshMember.phone} · ${freshMember.location || "Mabera"} · 13 Cycles (Oct 2026 – Oct 2027)`;
+
+      const preview = document.getElementById("passportPreview");
+      if (freshMember.passportPhoto) {
+        preview.innerHTML = `<img src="${freshMember.passportPhoto}" alt="${freshMember.name} passport photo" />`;
+      } else {
+        preview.textContent = "No Passport Photo";
+      }
+
+      document.getElementById("editName").value = freshMember.name || "";
+      document.getElementById("editPhone").value = freshMember.phone || "";
+      document.getElementById("editLocation").value = freshMember.location || "";
+      document.getElementById("editBeneficiary").value = freshMember.beneficiary || "";
+      document.getElementById("editPin").value = freshMember.pin || "2026";
+
+      let sharesPaid = 0;
+      let welfarePaid = 0;
+      const tbody = document.getElementById("profileLedgerBody");
+      tbody.innerHTML = "";
+
+      CYCLES.forEach(c => {
+        const rec = (state.records[freshMember.no] && state.records[freshMember.no][c.id]) || {
+          shares: 0,
+          welfare: 0,
+          note: ""
+        };
+        sharesPaid += Number(rec.shares || 0);
+        welfarePaid += Number(rec.welfare || 0);
+
+        const sBadge = rec.shares >= SHARES_TARGET
+          ? `<span class="badge b-ok">Cleared</span>`
+          : rec.shares > 0
+            ? `<span class="badge b-mid">Partial</span>`
+            : `<span class="badge b-due">Pending</span>`;
+
+        const wBadge = rec.welfare >= WELFARE_TARGET
+          ? `<span class="badge b-ok">Cleared</span>`
+          : rec.welfare > 0
+            ? `<span class="badge b-mid">Partial</span>`
+            : `<span class="badge b-due">Pending</span>`;
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${c.label}</strong></td>
+            <td>KES ${Number(rec.shares || 0).toLocaleString()}</td>
+            <td>${sBadge}</td>
+            <td>KES ${Number(rec.welfare || 0).toLocaleString()}</td>
+            <td>${wBadge}</td>
+            <td>${rec.note || "-"}</td>
+          </tr>
+        `;
+      });
+
+      const totalTarget = CYCLES.length * (SHARES_TARGET + WELFARE_TARGET);
+      const balanceDue = Math.max(0, totalTarget - (sharesPaid + welfarePaid));
+
+      document.getElementById("statTargetAll").textContent = `KES ${totalTarget.toLocaleString()}`;
+      document.getElementById("statSharesPaid").textContent = `KES ${sharesPaid.toLocaleString()}`;
+      document.getElementById("statWelfarePaid").textContent = `KES ${welfarePaid.toLocaleString()}`;
+      document.getElementById("statBalanceDue").textContent = `KES ${balanceDue.toLocaleString()}`;
+    }
+
+    function handlePassportUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 360;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          const active = getActiveProfileMember();
+          const target = state.members.find(m => m.no === active.no);
+          if (target) {
+            target.passportPhoto = dataUrl;
+            if (currentUser && currentUser.no === target.no) {
+              currentUser.passportPhoto = dataUrl;
+            }
+            saveState();
+            renderProfile();
+            showToast("Passport photo saved!");
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveMemberProfile() {
+      const active = getActiveProfileMember();
+      const target = state.members.find(m => m.no === active.no);
+      if (!target) return;
+
+      const updatedName = document.getElementById("editName").value.trim();
+      const updatedPhone = document.getElementById("editPhone").value.trim();
+      const updatedLocation = document.getElementById("editLocation").value.trim();
+      const updatedBeneficiary = document.getElementById("editBeneficiary").value.trim();
+      const updatedPin = document.getElementById("editPin").value.trim();
+
+      if (!updatedName || !updatedPhone) {
+        showToast("Name and phone number are required.");
+        return;
+      }
+
+      target.name = updatedName;
+      target.phone = updatedPhone;
+      target.location = updatedLocation;
+      target.beneficiary = updatedBeneficiary;
+      if (updatedPin.length >= 4) {
+        target.pin = updatedPin;
+      }
+
+      if (currentUser && currentUser.no === target.no) {
+        currentUser = { ...target };
+      }
+
+      saveState();
+      populateDropdowns();
+      renderProfile();
+      renderOverview();
+      showToast("Profile updated!");
+    }
+
+    function renderOverview() {
+      const tbody = document.getElementById("overviewTableBody");
+      tbody.innerHTML = "";
+
+      state.members.forEach(m => {
+        const rec = (state.records[m.no] && state.records[m.no][selectedCycleId]) || {
+          shares: 0,
+          welfare: 0,
+          note: ""
+        };
+        tbody.innerHTML += `
+          <tr>
+            <td>${m.no}</td>
+            <td><strong>${m.name}</strong></td>
+            <td>${m.phone}</td>
+            <td>KES ${Number(rec.shares || 0).toLocaleString()}</td>
+            <td>KES ${Number(rec.welfare || 0).toLocaleString()} ${rec.note ? `(${rec.note})` : ""}</td>
+            <td><button class="btn btn-soft btn-sm" type="button" onclick="openMemberProfile(${m.no})">Open</button></td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("visitationBody").innerHTML = state.visitation
+        .map(v => `
+          <tr>
+            <td><strong>${v.order}</strong></td>
+            <td>${v.name}</td>
+            <td><span class="badge b-mid">${v.status}</span></td>
+          </tr>
+        `)
+        .join("");
+    }
+
+    function openMemberProfile(no) {
+      const found = state.members.find(m => m.no === no);
+      if (found && !currentUser) {
+        currentUser = found;
+      } else if (found && isOfficialSession) {
+        currentUser = found;
+      }
+      renderProfile();
+      showSection("profile");
+    }
+
+    function renderOfficialsPanel() {
+      document.getElementById("officialsLockedNotice").classList.toggle("hidden", isOfficialSession);
+      document.getElementById("officialsPanel").classList.toggle("hidden", !isOfficialSession);
+    }
+
+    function saveOfficialUpdate() {
+      if (!isOfficialSession) {
+        showToast("Officials sign-in required.");
+        return;
+      }
+      const no = Number(document.getElementById("offMember").value);
+      const cycleId = document.getElementById("offCycle").value;
+      const shares = Math.max(0, Number(document.getElementById("offShares").value || 0));
+      const welfare = Math.max(0, Number(document.getElementById("offWelfare").value || 0));
+      const note = document.getElementById("offNote").value.trim();
+
+      state.records[no][cycleId] = { shares, welfare, note };
+      saveState();
+      renderProfile();
+      renderOverview();
+      showToast("Cycle payment updated!");
+    }
+
+    function resetPortalData() {
+      if (!confirm("Reset all cycle payment figures back to initial Oct/Nov 2026 records?")) return;
+      state = buildDefaultState();
+      saveState();
+      populateDropdowns();
+      renderProfile();
+      renderOverview();
+      showToast("Default records restored.");
+    }
+
+    function copyWhatsAppInvite() {
+      const link = window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://isoewiki-cell.github.io/20-brothers-portal/";
+      const msg =
+        `*20 BROTHERS PORTAL*\n` +
+        `_United in Brotherhood, Growing Together_\n\n` +
+        `Open portal: ${link}\n` +
+        `• Member PIN: *2026*\n` +
+        `• Shares: Paybill *522533*, Acc *8160773* (KES 2,500/cycle)\n` +
+        `• Welfare: Paybill *522533*, Acc *7968216* (KES 1,220/cycle)`;
+      navigator.clipboard?.writeText(msg);
+      showToast("WhatsApp invite copied!");
+    }
+
+    function copyCycleSummary() {
+      const cycleObj = CYCLES.find(c => c.id === selectedCycleId) || CYCLES[0];
+      let sCleared = 0;
+      let wCleared = 0;
+      state.members.forEach(m => {
+        const r = (state.records[m.no] && state.records[m.no][selectedCycleId]) || { shares: 0, welfare: 0 };
+        if (r.shares >= SHARES_TARGET) sCleared++;
+        if (r.welfare >= WELFARE_TARGET) wCleared++;
+      });
+      const text = `*20 BROTHERS – ${cycleObj.label}*\nShares Cleared: ${sCleared}/27\nWelfare Cleared: ${wCleared}/27`;
+      navigator.clipboard?.writeText(text);
+      showToast("Cycle summary copied!");
+    }
+
+    updateClockAndDate();
+    setInterval(updateClockAndDate, 1000);
+    renderQuote();
+    populateDropdowns();
+    renderCycleCalendar();
+    renderProfile();
+    renderOverview();
+    renderOfficialsPanel();
+  </script>
+</body>
+</html>
