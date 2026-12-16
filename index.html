@@ -6,22 +6,31 @@
   <title>20 Brothers – Member & Secretary Portal</title>
   <style>
     :root {
-      --bg-deep: #04132B;
-      --bg-mid: #082452;
-      --surface-solid: #0C2A5E;
-      --ink-light: #F8FAFC;
-      --ink-soft: #BAE6FD;
-      --ink-dark: #0A1F44;
+      --bg-white: #FFFFFF;
+      --bg-soft: #F8FAFC;
+      --surface-card: #FFFFFF;
+      --surface-tint: #F1F5F9;
+      --ink-dark: #0F172A;
+      --ink-body: #334155;
+      --ink-muted: #64748B;
+      --blue-pill: #1D63ED;
+      --blue-pill-hover: #1551C9;
       --blue-bright: #38BDF8;
-      --blue-royal: #2563EB;
-      --gold: #FACC15;
-      --emerald: #34D399;
-      --rose: #FB7185;
-      --border-glow: rgba(37, 99, 235, 0.35);
-      --radius-lg: 24px;
-      --radius-md: 18px;
+      --navy-chip: #0F2347;
+      --gold-pill: #FACC15;
+      --gold-pill-hover: #EAB308;
+      --emerald-bg: #DCFCE7;
+      --emerald-ink: #166534;
+      --amber-bg: #FEF3C7;
+      --amber-ink: #92400E;
+      --rose-bg: #FFE4E6;
+      --rose-ink: #9F1239;
+      --border: #E2E8F0;
+      --radius-lg: 22px;
+      --radius-md: 16px;
       --radius-sm: 12px;
-      --shadow-glow: 0 10px 28px rgba(10, 31, 68, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.06);
+      --shadow-pill: 0 4px 12px rgba(29, 99, 237, 0.22);
     }
 
     * {
@@ -31,8 +40,8 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #FFFFFF;
-      color: var(--ink-light);
+      background: var(--bg-white);
+      color: var(--ink-dark);
       min-height: 100vh;
       line-height: 1.5;
       overflow-x: hidden;
@@ -44,48 +53,32 @@
       padding: 14px 16px 44px;
     }
 
-    /* Top Poster Header */
+    /* Top Header Card on Plain White Page */
     .poster-header {
-      position: relative;
-      background: linear-gradient(135deg, rgba(15, 52, 114, 0.96), rgba(7, 30, 69, 0.98));
-      border: 2px solid var(--border-glow);
+      background: var(--surface-card);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-glow);
-      overflow: hidden;
-    }
-
-    .poster-header::before {
-      content: "";
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      right: -35px;
-      top: -45px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(125, 211, 252, 0.35), rgba(37, 99, 235, 0.05) 70%);
-      pointer-events: none;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
     }
 
     .top-url-pill {
       display: inline-block;
-      background: rgba(2, 132, 199, 0.28);
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      color: var(--ink-soft);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      color: var(--ink-body);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
       word-break: break-all;
     }
 
     .header-main {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .brand-lockup {
@@ -94,17 +87,17 @@
       gap: 14px;
     }
 
-    /* Interactive Logo Container */
+    /* Interactive Logo Slot */
     .logo-slot {
       position: relative;
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       border-radius: 20px;
       overflow: hidden;
       flex-shrink: 0;
-      border: 2.5px solid #BAE6FD;
-      background: linear-gradient(145deg, #60A5FA, #1D4ED8, #0A1F44);
-      box-shadow: 0 8px 20px rgba(2, 8, 23, 0.35);
+      border: 2px solid #BFDBFE;
+      background: linear-gradient(145deg, #2563EB, #0A1F44);
+      box-shadow: 0 6px 16px rgba(15, 35, 71, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -112,7 +105,7 @@
 
     .logo-slot.editable {
       cursor: pointer;
-      border-color: var(--gold);
+      border-color: var(--gold-pill);
     }
 
     .logo-slot img {
@@ -126,8 +119,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(4, 19, 43, 0.85);
-      color: var(--gold);
+      background: rgba(15, 23, 42, 0.88);
+      color: var(--gold-pill);
       font-size: 9px;
       font-weight: 800;
       text-align: center;
@@ -137,75 +130,81 @@
 
     .title-3d {
       margin: 0;
-      font-size: clamp(22px, 4vw, 32px);
+      font-size: clamp(22px, 4vw, 30px);
       font-weight: 900;
-      letter-spacing: 0.4px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 48%, #7DD3FC 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+      letter-spacing: 0.2px;
+      color: var(--ink-dark);
     }
 
     .motto-line {
-      margin: 2px 0 0;
-      font-size: 13px;
+      margin: 4px 0 0;
+      font-size: 14px;
       font-weight: 700;
-      color: var(--gold);
+      color: #D97706;
     }
 
+    /* Reference-Style Blue Pill Navigation Tabs & Buttons */
     .nav-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     .pill-badge {
-      min-height: 42px;
-      padding: 8px 14px;
+      min-height: 44px;
+      padding: 10px 18px;
       border-radius: 999px;
-      border: 1.5px solid rgba(125, 211, 252, 0.55);
-      background: linear-gradient(180deg, rgba(30, 86, 175, 0.88), rgba(11, 37, 84, 0.96));
+      border: none;
+      background: var(--blue-pill);
       color: #FFFFFF;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(2, 8, 23, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow-pill);
+      transition: background 0.15s ease, transform 0.12s ease;
     }
 
     .pill-badge:hover {
-      border-color: #FFFFFF;
+      background: var(--blue-pill-hover);
+    }
+
+    .pill-badge:active {
+      transform: scale(0.98);
     }
 
     .pill-badge.active {
-      background: linear-gradient(180deg, #38BDF8, #1D4ED8);
+      background: var(--navy-chip);
       color: #FFFFFF;
-      border-color: #E0F2FE;
+      box-shadow: 0 4px 12px rgba(15, 35, 71, 0.28);
     }
 
     .pill-gold {
-      background: linear-gradient(180deg, #FDE047, #EAB308);
-      color: #0A1F44;
-      border-color: #FEF08A;
+      background: var(--gold-pill);
+      color: var(--ink-dark);
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25);
+    }
+
+    .pill-gold:hover {
+      background: var(--gold-pill-hover);
     }
 
     .btn {
-      min-height: 48px;
-      padding: 11px 18px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid rgba(125, 211, 252, 0.5);
-      font-weight: 800;
-      font-size: 15px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.12s ease;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
 
     .btn:active {
@@ -213,54 +212,62 @@
     }
 
     .btn-primary {
-      background: linear-gradient(180deg, #38BDF8, #2563EB);
+      background: var(--blue-pill);
       color: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      box-shadow: var(--shadow-pill);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-pill-hover);
     }
 
     .btn-secondary {
-      background: rgba(15, 52, 114, 0.92);
-      color: #E0F2FE;
+      background: var(--surface-tint);
+      color: var(--ink-dark);
+      border: 1px solid var(--border);
     }
 
     .btn-gold {
-      background: linear-gradient(180deg, #FDE047, #F59E0B);
-      color: #0A1F44;
-      border-color: #FEF08A;
+      background: var(--gold-pill);
+      color: var(--ink-dark);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-pill-hover);
     }
 
     .btn-sm {
       min-height: 38px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       font-size: 13px;
-      border-radius: 10px;
     }
 
-    /* Showcase Feature Box */
+    /* Showcase Card on White Canvas */
     .showcase-box {
       margin-top: 16px;
-      background: linear-gradient(145deg, rgba(16, 56, 122, 0.95), rgba(7, 27, 64, 0.98));
-      border: 2px solid var(--border-glow);
+      background: var(--surface-card);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 22px 20px;
-      box-shadow: var(--shadow-glow);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
     }
 
     .feature-chips {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 10px;
-      margin: 14px 0 16px;
+      margin: 16px 0 18px;
     }
 
     .feature-chip {
-      background: rgba(6, 24, 58, 0.85);
-      border: 1px solid rgba(125, 211, 252, 0.4);
+      background: var(--navy-chip);
+      color: #FFFFFF;
       border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px;
+      padding: 9px 18px;
+      font-size: 14px;
       font-weight: 700;
-      color: #E0F2FE;
+      box-shadow: 0 3px 10px rgba(15, 35, 71, 0.16);
     }
 
     /* Framed Cards */
@@ -272,32 +279,32 @@
     }
 
     .framed-card {
-      background: linear-gradient(160deg, rgba(17, 59, 128, 0.95), rgba(6, 23, 56, 0.98));
-      border: 1.5px solid var(--border-glow);
+      background: var(--surface-card);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 16px;
-      box-shadow: 0 8px 22px rgba(10, 31, 68, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      box-shadow: var(--shadow-card);
     }
 
     .clock-digits {
       font-size: 24px;
       font-weight: 900;
-      color: #FFFFFF;
-      letter-spacing: 0.5px;
+      color: var(--ink-dark);
+      letter-spacing: 0.4px;
     }
 
     .clock-sub {
       font-size: 13px;
-      color: var(--ink-soft);
+      color: var(--ink-body);
       font-weight: 600;
       margin-top: 2px;
     }
 
     .quote-copy {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
       font-size: 14px;
       font-style: italic;
-      color: #F0F9FF;
+      color: var(--ink-body);
       font-weight: 600;
     }
 
@@ -312,31 +319,31 @@
 
     .cycle-btn {
       flex: 0 0 auto;
-      min-height: 44px;
+      min-height: 42px;
       padding: 8px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      background: rgba(6, 24, 58, 0.85);
-      color: var(--ink-soft);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-tint);
+      color: var(--ink-body);
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
     }
 
     .cycle-btn.active {
-      background: linear-gradient(180deg, #38BDF8, #2563EB);
+      background: var(--blue-pill);
       color: #FFFFFF;
-      border-color: #FFFFFF;
+      border-color: var(--blue-pill);
     }
 
     /* Content Sections & Form Inputs */
     .section-card {
       margin-top: 16px;
-      background: rgba(9, 31, 70, 0.96);
-      border: 1.5px solid var(--border-glow);
+      background: var(--surface-card);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 20px;
-      box-shadow: var(--shadow-glow);
+      box-shadow: var(--shadow-card);
     }
 
     .field {
@@ -347,7 +354,7 @@
       display: block;
       font-size: 13px;
       font-weight: 700;
-      color: var(--ink-soft);
+      color: var(--ink-body);
       margin-bottom: 5px;
     }
 
@@ -358,9 +365,9 @@
       min-height: 46px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
-      border: 1.5px solid rgba(125, 211, 252, 0.45);
-      background: #06183A;
-      color: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      background: var(--bg-soft);
+      color: var(--ink-dark);
       font-family: inherit;
       font-size: 15px;
     }
@@ -377,8 +384,8 @@
       grid-template-columns: auto 1fr;
       gap: 18px;
       align-items: start;
-      background: rgba(6, 24, 58, 0.8);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 16px;
       margin-bottom: 16px;
@@ -388,8 +395,8 @@
       width: 112px;
       height: 134px;
       border-radius: 14px;
-      border: 2px solid var(--blue-bright);
-      background: #04132B;
+      border: 2px solid var(--blue-pill);
+      background: #FFFFFF;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -398,7 +405,7 @@
       padding: 6px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--ink-soft);
+      color: var(--ink-muted);
     }
 
     .passport-slot img {
@@ -410,7 +417,7 @@
     .beneficiary-panel {
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px dashed rgba(125, 211, 252, 0.35);
+      border-top: 1px dashed #CBD5E1;
     }
 
     .stats-grid {
@@ -421,22 +428,22 @@
     }
 
     .stat-tile {
-      background: rgba(6, 24, 58, 0.85);
-      border: 1px solid rgba(125, 211, 252, 0.38);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px;
     }
 
     .stat-title {
       font-size: 12px;
-      color: var(--ink-soft);
+      color: var(--ink-muted);
       font-weight: 700;
     }
 
     .stat-val {
       font-size: 21px;
       font-weight: 900;
-      color: #FFFFFF;
+      color: var(--ink-dark);
       margin-top: 4px;
     }
 
@@ -444,29 +451,29 @@
     .table-wrap {
       overflow-x: auto;
       border-radius: var(--radius-md);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      border: 1px solid var(--border);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       min-width: 660px;
-      background: #06183A;
-      color: #F8FAFC;
+      background: #FFFFFF;
+      color: var(--ink-dark);
     }
 
     th {
-      background: #0E316E;
-      color: #E0F2FE;
+      background: var(--surface-tint);
+      color: var(--ink-dark);
       text-align: left;
       padding: 12px;
       font-size: 13px;
-      border-bottom: 1px solid rgba(125, 211, 252, 0.3);
+      border-bottom: 1px solid var(--border);
     }
 
     td {
       padding: 11px 12px;
-      border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+      border-bottom: 1px solid #F1F5F9;
       font-size: 14px;
     }
 
@@ -478,25 +485,24 @@
       font-weight: 800;
     }
 
-    .b-ok { background: rgba(52, 211, 153, 0.2); color: var(--emerald); }
-    .b-mid { background: rgba(250, 204, 21, 0.2); color: var(--gold); }
-    .b-due { background: rgba(251, 113, 133, 0.2); color: var(--rose); }
+    .b-ok { background: var(--emerald-bg); color: var(--emerald-ink); }
+    .b-mid { background: var(--amber-bg); color: var(--amber-ink); }
+    .b-due { background: var(--rose-bg); color: var(--rose-ink); }
 
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0284C7;
+      background: var(--navy-chip);
       color: #FFFFFF;
-      border: 1px solid #BAE6FD;
       padding: 12px 20px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 14px;
       z-index: 1000;
       display: none;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
     }
 
     .hidden {
@@ -516,7 +522,7 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Poster Header with Secretary-Editable Logo Slot -->
+    <!-- Top Header Card on White Background -->
     <header class="poster-header">
       <div class="top-url-pill">https://isoewiki-cell.github.io/20-brothers-portal/</div>
       <div class="header-main">
@@ -540,12 +546,12 @@
       </div>
     </header>
 
-    <!-- Showcase Banner -->
+    <!-- Showcase Card -->
     <section class="showcase-box">
-      <h2 style="margin:0 0 6px; font-size:clamp(20px, 3vw, 26px); font-weight:900; color:#FFFFFF;">
+      <h2 style="margin:0 0 8px; font-size:clamp(22px, 3.2vw, 28px); font-weight:900; color:var(--ink-dark); line-height:1.25;">
         20 Brothers Limited – Mabera · 12-Cycle Full Year Portal
       </h2>
-      <p style="margin:0; color:var(--ink-soft); font-size:14px;">
+      <p style="margin:0; color:var(--ink-body); font-size:15px;">
         Complete 1-year tracking from <strong>October 2026 to September 2027 (12 Cycles)</strong>. Update your passport photo and welfare beneficiaries (Self, Wife, Children, Father & Mother).
       </p>
 
@@ -566,7 +572,7 @@
     <!-- Live Date, Time & Daily Brotherhood Quote -->
     <section class="framed-grid" aria-label="Date, Time and Quote of the Day">
       <div class="framed-card">
-        <div style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:var(--blue-bright); text-transform:uppercase;">
+        <div style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:var(--blue-pill); text-transform:uppercase;">
           Live Date & Time
         </div>
         <div id="liveClock" class="clock-digits" style="margin-top:4px;">--:--:--</div>
@@ -575,10 +581,10 @@
 
       <div class="framed-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:var(--gold); text-transform:uppercase;">
+          <span style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:#B45309; text-transform:uppercase;">
             Quote of the Day · Unity in Brotherhood
           </span>
-          <button class="pill-badge" style="min-height:32px; padding:4px 10px; font-size:12px;" type="button" onclick="cycleQuote()">
+          <button class="pill-badge" style="min-height:32px; padding:4px 12px; font-size:12px;" type="button" onclick="cycleQuote()">
             Next Quote
           </button>
         </div>
@@ -589,8 +595,8 @@
     <!-- 12-Cycle Calendar Strip (Oct 2026 – Sep 2027) -->
     <section class="framed-card" style="margin-top:16px;" aria-label="12-Cycle Calendar">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
-        <strong style="color:#FFFFFF;">12-Cycle Calendar (October 2026 – September 2027)</strong>
-        <span id="activeCycleNote" style="font-size:13px; color:var(--gold); font-weight:700;"></span>
+        <strong style="color:var(--ink-dark);">12-Cycle Calendar (October 2026 – September 2027)</strong>
+        <span id="activeCycleNote" style="font-size:13px; color:var(--blue-pill); font-weight:700;"></span>
       </div>
       <div id="cycleCalendarStrip" class="cycle-strip"></div>
     </section>
@@ -598,16 +604,16 @@
     <!-- Official M-Pesa Payment Accounts -->
     <section class="framed-grid" aria-label="Official Payment Accounts">
       <div class="framed-card">
-        <span class="pill-badge" style="min-height:28px; padding:3px 10px; font-size:11px;">Shares Account</span>
-        <h3 style="margin:8px 0 4px; color:#FFFFFF;">Paybill 522533 · Acc 8160773</h3>
-        <p style="margin:0; font-size:13px; color:var(--ink-soft);">
+        <span class="pill-badge" style="min-height:28px; padding:3px 12px; font-size:11px;">Shares Account</span>
+        <h3 style="margin:8px 0 4px; color:var(--ink-dark);">Paybill 522533 · Acc 8160773</h3>
+        <p style="margin:0; font-size:13px; color:var(--ink-body);">
           <strong>MABERA TWENTY BROTHERS LIMITED</strong> · KES 2,500 / cycle · <strong>KES 30,000 / year (12 cycles)</strong>
         </p>
       </div>
       <div class="framed-card">
-        <span class="pill-badge" style="min-height:28px; padding:3px 10px; font-size:11px;">Welfare Account</span>
-        <h3 style="margin:8px 0 4px; color:#FFFFFF;">Paybill 522533 · Acc 7968216</h3>
-        <p style="margin:0; font-size:13px; color:var(--ink-soft);">
+        <span class="pill-badge" style="min-height:28px; padding:3px 12px; font-size:11px;">Welfare Account</span>
+        <h3 style="margin:8px 0 4px; color:var(--ink-dark);">Paybill 522533 · Acc 7968216</h3>
+        <p style="margin:0; font-size:13px; color:var(--ink-body);">
           <strong>MABERA TWENTY BROTHERS WELFARE</strong> · KES 1,220 / cycle · <strong>KES 14,640 / year (12 cycles)</strong>
         </p>
       </div>
@@ -616,8 +622,8 @@
     <!-- LOGIN SECTION -->
     <section id="sec-login" class="section-card">
       <div style="max-width:540px; margin:0 auto;">
-        <h2 style="margin:0 0 4px; color:#FFFFFF;">Member & Secretary Sign In</h2>
-        <p style="margin:0 0 16px; color:var(--ink-soft); font-size:14px;">
+        <h2 style="margin:0 0 4px; color:var(--ink-dark);">Member & Secretary Sign In</h2>
+        <p style="margin:0 0 16px; color:var(--ink-body); font-size:14px;">
           Sign in to manage your profile, passport photo, and welfare beneficiaries. Only the Secretary (<strong>Isoe Wicliffe</strong>) can update cycle records and upload the group logo.
         </p>
 
@@ -640,8 +646,8 @@
           Sign In to Portal
         </button>
 
-        <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(125, 211, 252, 0.25); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-          <span style="font-size:13px; font-weight:700; color:var(--ink-soft);">Secretary Quick Access (PIN: 2020):</span>
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <span style="font-size:13px; font-weight:700; color:var(--ink-body);">Secretary Quick Access (PIN: 2020):</span>
           <button class="pill-badge pill-gold" type="button" onclick="quickSecretary()">Isoe Wicliffe (Secretary)</button>
         </div>
       </div>
@@ -659,8 +665,8 @@
         </div>
 
         <div>
-          <h2 id="profileDisplayTitle" style="margin:0; color:#FFFFFF;">Member Profile</h2>
-          <p id="profileDisplaySub" style="margin:4px 0 12px; font-size:14px; color:var(--ink-soft);"></p>
+          <h2 id="profileDisplayTitle" style="margin:0; color:var(--ink-dark);">Member Profile</h2>
+          <p id="profileDisplaySub" style="margin:4px 0 12px; font-size:14px; color:var(--ink-muted);"></p>
 
           <div class="form-grid-2">
             <div class="field" style="margin:0;">
@@ -683,7 +689,7 @@
 
           <!-- Welfare Beneficiaries Section -->
           <div class="beneficiary-panel">
-            <h3 style="margin:0 0 10px; font-size:16px; color:var(--gold);">
+            <h3 style="margin:0 0 10px; font-size:16px; color:var(--blue-pill);">
               Welfare Beneficiaries (Self, Wife, Kids & Biological Parents)
             </h3>
             <div class="form-grid-2">
@@ -736,7 +742,7 @@
         </div>
       </div>
 
-      <h3 style="margin:0 0 8px; color:#FFFFFF;">12-Cycle Statement (October 2026 – September 2027)</h3>
+      <h3 style="margin:0 0 8px; color:var(--ink-dark);">12-Cycle Statement (October 2026 – September 2027)</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -758,11 +764,11 @@
     <section id="sec-overview" class="section-card hidden">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
         <div>
-          <h2 style="margin:0; color:#FFFFFF;">Group 12-Cycle Ledger & Visitation</h2>
-          <p id="cycleTotalsBanner" style="margin:4px 0 0; font-size:13px; color:var(--gold); font-weight:700;"></p>
+          <h2 style="margin:0; color:var(--ink-dark);">Group 12-Cycle Ledger & Visitation</h2>
+          <p id="cycleTotalsBanner" style="margin:4px 0 0; font-size:13px; color:var(--blue-pill); font-weight:700;"></p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <select id="overviewCycleSelect" onchange="syncCycleSelection(this.value)" style="min-height:42px; padding:6px 12px; border-radius:10px; border:1px solid rgba(125,211,252,0.45); background:#06183A; color:#FFFFFF;"></select>
+          <select id="overviewCycleSelect" onchange="syncCycleSelection(this.value)" style="min-height:42px; padding:6px 12px; border-radius:10px; border:1.5px solid #CBD5E1; background:var(--bg-soft); color:var(--ink-dark);"></select>
           <button class="btn btn-primary btn-sm" type="button" onclick="copyCycleSummary()">Copy Cycle Summary</button>
         </div>
       </div>
@@ -783,7 +789,7 @@
         </table>
       </div>
 
-      <h3 style="margin:0 0 8px; color:#FFFFFF;">Child Bearing Visitation Order</h3>
+      <h3 style="margin:0 0 8px; color:var(--ink-dark);">Child Bearing Visitation Order</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -800,7 +806,7 @@
 
     <!-- SECRETARY-ONLY CONSOLE (ISOE WICLIFFE ONLY) -->
     <section id="sec-secretary" class="section-card hidden">
-      <div id="secretaryLockedNotice" style="background:rgba(251, 113, 133, 0.14); border:1px solid rgba(251, 113, 133, 0.45); color:#FFE4E6; padding:16px; border-radius:var(--radius-md);">
+      <div id="secretaryLockedNotice" style="background:var(--rose-bg); border:1px solid #FECDD3; color:var(--rose-ink); padding:16px; border-radius:var(--radius-md);">
         <h3 style="margin:0 0 6px;">Secretary Access Only (Isoe Wicliffe)</h3>
         <p style="margin:0 0 10px; font-size:14px;">
           Only the Secretary, <strong>Isoe Wicliffe</strong> (Member #2), signed in with Secretary PIN <strong>2020</strong>, is authorized to update cycle shares & welfare payments or upload the <strong>20 Brothers</strong> logo.
@@ -810,7 +816,7 @@
 
       <div id="secretaryPanel" class="hidden">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
-          <h2 style="margin:0; color:#FFFFFF;">Secretary Console · Isoe Wicliffe</h2>
+          <h2 style="margin:0; color:var(--ink-dark);">Secretary Console · Isoe Wicliffe</h2>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button class="btn btn-gold btn-sm" type="button" onclick="triggerLogoUpload()">Upload / Change Group Logo</button>
             <button class="btn btn-secondary btn-sm" type="button" onclick="resetGroupLogo()">Reset Emblem</button>
@@ -866,7 +872,6 @@
       "“Respect in counsel, patience in seasons, and loyalty in action keep brotherhood strong.”"
     ];
 
-    // 12 Complete Cycles: October 2026 to September 2027
     const CYCLES = [
       { id: "2026-10", label: "Cycle 1 · Oct 2026", deadline: "Deadline: Oct 10, 2026" },
       { id: "2026-11", label: "Cycle 2 · Nov 2026", deadline: "Deadline: Dec 10, 2026" },
@@ -921,6 +926,13 @@
       return {
         location: "Mabera",
         passportPhoto: "",
+        beneficiaries: {
+          self: m.name || "",
+          wife: "",
+          kids: "",
+          father: "",
+          mother: ""
+        },
         ...m,
         beneficiaries: {
           self: (m.beneficiaries && m.beneficiaries.self) || m.name || "",
@@ -1019,13 +1031,12 @@
       }, 2800);
     }
 
-    /* Secretary-Only Logo Slot Renderer & Uploader */
     function renderLogoSlot() {
       const slot = document.getElementById("logoSlot");
       slot.classList.toggle("editable", isSecretarySession);
 
       const defaultSvg = `
-        <svg width="64" height="64" viewBox="0 0 72 72" fill="none" aria-label="20 Brothers Emblem">
+        <svg width="68" height="68" viewBox="0 0 72 72" fill="none" aria-label="20 Brothers Emblem">
           <defs>
             <linearGradient id="silverShine" x1="18" y1="14" x2="54" y2="48" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#FFFFFF"/>
@@ -1282,9 +1293,9 @@
         `;
       });
 
-      const totalSharesYear = CYCLES.length * SHARES_TARGET;   // 12 * 2,500 = 30,000
-      const totalWelfareYear = CYCLES.length * WELFARE_TARGET; // 12 * 1,220 = 14,640
-      const totalTarget = totalSharesYear + totalWelfareYear;  // 44,640
+      const totalSharesYear = CYCLES.length * SHARES_TARGET;
+      const totalWelfareYear = CYCLES.length * WELFARE_TARGET;
+      const totalTarget = totalSharesYear + totalWelfareYear;
       const balanceDue = Math.max(0, totalTarget - (sharesPaid + welfarePaid));
 
       document.getElementById("statTargetAll").textContent = `KES ${totalTarget.toLocaleString()}`;
@@ -1390,7 +1401,7 @@
             <td>${m.phone}</td>
             <td>KES ${Number(rec.shares || 0).toLocaleString()}</td>
             <td>KES ${Number(rec.welfare || 0).toLocaleString()} ${rec.note ? `(${rec.note})` : ""}</td>
-            <td><button class="pill-badge" style="min-height:34px; padding:4px 10px; font-size:12px;" type="button" onclick="openMemberProfile(${m.no})">Open</button></td>
+            <td><button class="pill-badge" style="min-height:34px; padding:4px 12px; font-size:12px;" type="button" onclick="openMemberProfile(${m.no})">Open</button></td>
           </tr>
         `;
       });
