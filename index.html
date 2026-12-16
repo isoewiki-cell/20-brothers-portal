@@ -197,6 +197,25 @@
       border-color: #FEF08A;
     }
 
+    .pill-emerald {
+      background: linear-gradient(180deg, #34D399, #059669);
+      color: #04132B;
+      border-color: #A7F3D0;
+    }
+
+    .export-bar {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 24, 58, 0.9);
+      border: 1.5px solid var(--border-glow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .btn {
       min-height: 48px;
       padding: 11px 18px;
@@ -546,7 +565,7 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Poster Header with Secretary-Editable Logo Slot -->
+    <!-- Top Poster Header with Secretary-Editable Logo Slot & Top Export Button -->
     <header class="poster-header">
       <div class="top-url-pill">https://isoewiki-cell.github.io/20-brothers-portal/</div>
       <div class="header-main">
@@ -564,9 +583,25 @@
           <button id="tab-profile" class="pill-badge" type="button" onclick="showSection('profile')">Profile & Beneficiaries</button>
           <button id="tab-overview" class="pill-badge" type="button" onclick="showSection('overview')">12 Cycles & Visitation</button>
           <button id="tab-secretary" class="pill-badge" type="button" onclick="showSection('secretary')">Secretary Console</button>
+          <button id="exportMenuBtn" class="pill-badge pill-emerald" type="button" onclick="toggleExportMenu()">Export Report ▾</button>
           <button class="pill-badge pill-gold" type="button" onclick="copyWhatsAppInvite()">Share Link</button>
           <button id="logoutBtn" class="pill-badge hidden" type="button" onclick="logoutUser()">Log Out</button>
         </nav>
+      </div>
+
+      <!-- Functional Export Drawer (Print / Save as PDF, Word .doc, CSV) -->
+      <div id="exportMenuDrawer" class="export-bar hidden" role="region" aria-label="Export Full Portal Reports">
+        <div>
+          <strong style="color:#FFFFFF; font-size:13px;">Full Portal Report Extractor (Oct 2026 – Sep 2027)</strong>
+          <div style="font-size:12px; color:var(--ink-soft);">
+            Includes all members, 12-cycle shares & welfare totals, balances, beneficiaries & visitation order.
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary btn-sm" type="button" onclick="printFullReportPDF()">Print / Save PDF</button>
+          <button class="btn btn-gold btn-sm" type="button" onclick="downloadFullReportWord()">Download Word (.doc)</button>
+          <button class="btn btn-secondary btn-sm" type="button" onclick="downloadFullReportCSV()">Download CSV (.csv)</button>
+        </div>
       </div>
     </header>
 
@@ -1083,6 +1118,269 @@
       window._toastTimer = setTimeout(() => {
         el.style.display = "none";
       }, 2800);
+    }
+
+    /* Full Report Builder (Print/PDF, Word .doc, CSV) */
+    function toggleExportMenu() {
+      document.getElementById("exportMenuDrawer").classList.toggle("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildFullReportData() {
+      const yearSharesTarget = CYCLES.length * SHARES_TARGET;     // 30,000
+      const yearWelfareTarget = CYCLES.length * WELFARE_TARGET;   // 14,640
+      const yearCombinedTarget = yearSharesTarget + yearWelfareTarget; // 44,640
+
+      let groupSharesPaid = 0;
+      let groupWelfarePaid = 0;
+
+      const memberRows = state.members.map(m => {
+        const ben = normalizeMember(m).beneficiaries;
+        let sPaid = 0;
+        let wPaid = 0;
+
+        const cycleBreakdown = CYCLES.map(c => {
+          const rec = (state.records[m.no] && state.records[m.no][c.id]) || { shares: 0, welfare: 0, note: "" };
+          const s = Number(rec.shares || 0);
+          const w = Number(rec.welfare || 0);
+          sPaid += s;
+          wPaid += w;
+          return {
+            cycle: c,
+            shares: s,
+            welfare: w,
+            combined: s + w,
+            note: rec.note || ""
+          };
+        });
+
+        groupSharesPaid += sPaid;
+        groupWelfarePaid += wPaid;
+        const combinedPaid = sPaid + wPaid;
+        const balance = Math.max(0, yearCombinedTarget - combinedPaid);
+
+        return {
+          member: normalizeMember(m),
+          ben,
+          cycleBreakdown,
+          sPaid,
+          wPaid,
+          combinedPaid,
+          balance
+        };
+      });
+
+      const groupCombinedPaid = groupSharesPaid + groupWelfarePaid;
+      const groupCombinedTarget = state.members.length * yearCombinedTarget;
+      const groupBalance = Math.max(0, groupCombinedTarget - groupCombinedPaid);
+
+      return {
+        generatedAt: new Date().toLocaleString(),
+        yearSharesTarget,
+        yearWelfareTarget,
+        yearCombinedTarget,
+        memberRows,
+        groupSharesPaid,
+        groupWelfarePaid,
+        groupCombinedPaid,
+        groupBalance
+      };
+    }
+
+    function buildReportHtmlDocument(report, autoPrint) {
+      const matrixHeaders = CYCLES.map(c => `<th>${escapeHtml(c.short)}</th>`).join("");
+      const matrixRows = report.memberRows.map(row => {
+        const cells = row.cycleBreakdown
+          .map(cb => `<td>${cb.combined > 0 ? cb.combined.toLocaleString() : "0"}</td>`)
+          .join("");
+        return `
+          <tr>
+            <td>${row.member.no}</td>
+            <td><strong>${escapeHtml(row.member.name)}</strong></td>
+            <td>${escapeHtml(row.member.phone)}</td>
+            ${cells}
+            <td>KES ${row.sPaid.toLocaleString()}</td>
+            <td>KES ${row.wPaid.toLocaleString()}</td>
+            <td><strong>KES ${row.combinedPaid.toLocaleString()}</strong></td>
+            <td>KES ${row.balance.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const beneficiaryRows = report.memberRows.map(row => `
+        <tr>
+          <td>${row.member.no}</td>
+          <td><strong>${escapeHtml(row.member.name)}</strong></td>
+          <td>${escapeHtml(row.ben.self || row.member.name)}</td>
+          <td>${escapeHtml(row.ben.wife || "-")}</td>
+          <td>${escapeHtml(row.ben.kids || "-")}</td>
+          <td>${escapeHtml(row.ben.father || "-")}</td>
+          <td>${escapeHtml(row.ben.mother || "-")}</td>
+        </tr>
+      `).join("");
+
+      const visitationRows = state.visitation.map(v => `
+        <tr>
+          <td>${v.order}</td>
+          <td>${escapeHtml(v.name)}</td>
+          <td>${escapeHtml(v.status)}</td>
+        </tr>
+      `).join("");
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>20 Brothers Limited – Mabera Full 12-Cycle Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #0F172A; margin: 24px; line-height: 1.45; }
+    h1 { margin: 0 0 4px; font-size: 22px; color: #0A1F44; }
+    h2 { margin: 22px 0 8px; font-size: 16px; color: #0A1F44; border-bottom: 1.5px solid #CBD5E1; padding-bottom: 4px; }
+    .meta { font-size: 12px; color: #334155; margin-bottom: 14px; }
+    .summary-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .sum-box { border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; min-width: 170px; background: #F8FAFC; }
+    .sum-lbl { font-size: 11px; color: #475569; font-weight: 700; }
+    .sum-num { font-size: 16px; font-weight: 900; color: #0F172A; margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
+    th, td { border: 1px solid #CBD5E1; padding: 5px 6px; text-align: left; }
+    th { background: #E2E8F0; color: #0F172A; font-weight: 800; }
+    .toolbar { margin-bottom: 14px; display: flex; gap: 8px; }
+    .toolbar button { padding: 8px 14px; font-weight: 700; cursor: pointer; border-radius: 6px; border: 1px solid #0F172A; background: #0F172A; color: #FFFFFF; }
+    @media print { .toolbar { display: none; } body { margin: 10px; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <h1>20 Brothers Limited – Mabera · Full 12-Cycle Report</h1>
+  <div class="meta">
+    Period: <strong>October 2026 – September 2027 (12 Cycles)</strong> · Generated: <strong>${escapeHtml(report.generatedAt)}</strong><br/>
+    Targets/Member/Year: Shares KES 30,000 (2,500 × 12) · Welfare KES 14,640 (1,220 × 12) · Combined KES 44,640<br/>
+    Accounts: Shares Paybill 522533 Acc 8160773 · Welfare Paybill 522533 Acc 7968216
+  </div>
+
+  <div class="summary-grid">
+    <div class="sum-box"><div class="sum-lbl">Registered Members</div><div class="sum-num">${state.members.length}</div></div>
+    <div class="sum-box"><div class="sum-lbl">Group Shares Paid</div><div class="sum-num">KES ${report.groupSharesPaid.toLocaleString()}</div></div>
+    <div class="sum-box"><div class="sum-lbl">Group Welfare Paid</div><div class="sum-num">KES ${report.groupWelfarePaid.toLocaleString()}</div></div>
+    <div class="sum-box"><div class="sum-lbl">Group Combined Paid</div><div class="sum-num">KES ${report.groupCombinedPaid.toLocaleString()}</div></div>
+    <div class="sum-box"><div class="sum-lbl">Group Remaining Balance</div><div class="sum-num">KES ${report.groupBalance.toLocaleString()}</div></div>
+  </div>
+
+  <h2>1. All Members Across All 12 Cycles (Combined Paid per Cycle)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Member</th><th>Phone</th>${matrixHeaders}<th>Shares Paid</th><th>Welfare Paid</th><th>Total Paid</th><th>Balance</th>
+      </tr>
+    </thead>
+    <tbody>${matrixRows}</tbody>
+  </table>
+
+  <h2>2. Welfare Beneficiaries Register</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Member</th><th>Self</th><th>Wife / Spouse</th><th>Children</th><th>Father</th><th>Mother</th>
+      </tr>
+    </thead>
+    <tbody>${beneficiaryRows}</tbody>
+  </table>
+
+  <h2>3. Child Bearing Visitation Order</h2>
+  <table>
+    <thead>
+      <tr><th>Order</th><th>Brother</th><th>Status</th></tr>
+    </thead>
+    <tbody>${visitationRows}</tbody>
+  </table>
+  ${autoPrint ? "<script>window.onload = function(){ setTimeout(function(){ window.print(); }, 200); };<\/script>" : ""}
+</body>
+</html>`;
+    }
+
+    function printFullReportPDF() {
+      const report = buildFullReportData();
+      const win = window.open("", "_blank");
+      if (!win) {
+        showToast("Allow pop-ups to open the printable PDF report.");
+        return;
+      }
+      win.document.write(buildReportHtmlDocument(report, true));
+      win.document.close();
+      win.focus();
+      showToast("Printable / PDF report opened!");
+    }
+
+    function downloadFullReportWord() {
+      const report = buildFullReportData();
+      const docHtml = buildReportHtmlDocument(report, false);
+      const blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "20-brothers-12-cycle-full-report.doc";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Word report (.doc) downloaded!");
+    }
+
+    function downloadFullReportCSV() {
+      const report = buildFullReportData();
+      const headers = [
+        "No", "Member", "Phone", "Location",
+        ...CYCLES.map(c => `${c.label} Shares`),
+        ...CYCLES.map(c => `${c.label} Welfare`),
+        "12-Cycle Shares Paid", "12-Cycle Welfare Paid", "12-Cycle Combined Paid", "12-Cycle Balance",
+        "Beneficiary Self", "Wife", "Children", "Father", "Mother"
+      ];
+      const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+
+      const lines = [
+        headers.map(csvCell).join(","),
+        ...report.memberRows.map(row => {
+          const sVals = row.cycleBreakdown.map(cb => cb.shares);
+          const wVals = row.cycleBreakdown.map(cb => cb.welfare);
+          return [
+            row.member.no,
+            row.member.name,
+            row.member.phone,
+            row.member.location,
+            ...sVals,
+            ...wVals,
+            row.sPaid,
+            row.wPaid,
+            row.combinedPaid,
+            row.balance,
+            row.ben.self,
+            row.ben.wife,
+            row.ben.kids,
+            row.ben.father,
+            row.ben.mother
+          ].map(csvCell).join(",");
+        })
+      ];
+
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "20-brothers-12-cycle-full-report.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV report (.csv) downloaded!");
     }
 
     function renderLogoSlot() {
