@@ -7,18 +7,30 @@
   <style>
     :root {
       --bg-white: #FFFFFF;
+      --bg-soft: #F8FAFC;
+      --surface-card: #FFFFFF;
+      --surface-tint: #F1F5F9;
       --ink-dark: #0F172A;
-      --ink-body: #1E293B;
-      --ink-muted: #475569;
-      --blue-btn: #1D63ED;
-      --blue-btn-hover: #1551C9;
-      --blue-btn-active: #0F2347;
-      --gold-btn: #FACC15;
-      --gold-btn-hover: #EAB308;
-      --border: #CBD5E1;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --ink-body: #334155;
+      --ink-muted: #64748B;
+      --blue-pill: #1D63ED;
+      --blue-pill-hover: #1551C9;
+      --blue-bright: #38BDF8;
+      --navy-chip: #0F2347;
+      --gold-pill: #FACC15;
+      --gold-pill-hover: #EAB308;
+      --emerald-bg: #DCFCE7;
+      --emerald-ink: #166534;
+      --amber-bg: #FEF3C7;
+      --amber-ink: #92400E;
+      --rose-bg: #FFE4E6;
+      --rose-ink: #9F1239;
+      --border: #E2E8F0;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.06);
+      --shadow-pill: 0 4px 12px rgba(29, 99, 237, 0.22);
     }
 
     * {
@@ -28,7 +40,7 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #FFFFFF;
+      background: var(--bg-white);
       color: var(--ink-dark);
       min-height: 100vh;
       line-height: 1.5;
@@ -39,38 +51,20 @@
       max-width: 1080px;
       margin: 0 auto;
       padding: 14px 16px 44px;
-      background: #FFFFFF;
     }
 
-    /* All Containers & Cards Pure White */
-    .poster-header,
-    .showcase-box,
-    .framed-card,
-    .section-card,
-    .profile-box,
-    .stat-tile {
-      background: #FFFFFF;
+    /* Top Header Card on Plain White Page */
+    .poster-header {
+      background: var(--surface-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 18px;
-    }
-
-    .framed-card,
-    .profile-box,
-    .stat-tile {
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .showcase-box,
-    .section-card,
-    .framed-grid {
-      margin-top: 16px;
+      box-shadow: var(--shadow-card);
     }
 
     .top-url-pill {
       display: inline-block;
-      background: #FFFFFF;
+      background: var(--surface-tint);
       border: 1px solid var(--border);
       color: var(--ink-body);
       font-size: 13px;
@@ -101,8 +95,9 @@
       border-radius: 20px;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
+      border: 2px solid #BFDBFE;
+      background: linear-gradient(145deg, #2563EB, #0A1F44);
+      box-shadow: 0 6px 16px rgba(15, 35, 71, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -110,7 +105,7 @@
 
     .logo-slot.editable {
       cursor: pointer;
-      border: 2px solid var(--blue-btn);
+      border-color: var(--gold-pill);
     }
 
     .logo-slot img {
@@ -124,9 +119,8 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #FFFFFF;
-      border-top: 1px solid var(--border);
-      color: var(--ink-dark);
+      background: rgba(15, 23, 42, 0.88);
+      color: var(--gold-pill);
       font-size: 9px;
       font-weight: 800;
       text-align: center;
@@ -146,10 +140,10 @@
       margin: 4px 0 0;
       font-size: 14px;
       font-weight: 700;
-      color: var(--ink-body);
+      color: #D97706;
     }
 
-    /* Pressing Buttons Only Keep Color */
+    /* Reference-Style Blue Pill Navigation Tabs & Buttons */
     .nav-pills {
       display: flex;
       flex-wrap: wrap;
@@ -161,7 +155,7 @@
       padding: 10px 18px;
       border-radius: 999px;
       border: none;
-      background: var(--blue-btn);
+      background: var(--blue-pill);
       color: #FFFFFF;
       font-weight: 700;
       font-size: 14px;
@@ -170,11 +164,12 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      box-shadow: var(--shadow-pill);
       transition: background 0.15s ease, transform 0.12s ease;
     }
 
     .pill-badge:hover {
-      background: var(--blue-btn-hover);
+      background: var(--blue-pill-hover);
     }
 
     .pill-badge:active {
@@ -182,17 +177,19 @@
     }
 
     .pill-badge.active {
-      background: var(--blue-btn-active);
+      background: var(--navy-chip);
       color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 35, 71, 0.28);
     }
 
     .pill-gold {
-      background: var(--gold-btn);
+      background: var(--gold-pill);
       color: var(--ink-dark);
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25);
     }
 
     .pill-gold:hover {
-      background: var(--gold-btn-hover);
+      background: var(--gold-pill-hover);
     }
 
     .btn {
@@ -215,30 +212,28 @@
     }
 
     .btn-primary {
-      background: var(--blue-btn);
+      background: var(--blue-pill);
       color: #FFFFFF;
+      box-shadow: var(--shadow-pill);
     }
 
     .btn-primary:hover {
-      background: var(--blue-btn-hover);
+      background: var(--blue-pill-hover);
     }
 
     .btn-secondary {
-      background: var(--blue-btn);
-      color: #FFFFFF;
-    }
-
-    .btn-secondary:hover {
-      background: var(--blue-btn-hover);
+      background: var(--surface-tint);
+      color: var(--ink-dark);
+      border: 1px solid var(--border);
     }
 
     .btn-gold {
-      background: var(--gold-btn);
+      background: var(--gold-pill);
       color: var(--ink-dark);
     }
 
     .btn-gold:hover {
-      background: var(--gold-btn-hover);
+      background: var(--gold-pill-hover);
     }
 
     .btn-sm {
@@ -247,40 +242,48 @@
       font-size: 13px;
     }
 
-    /* Non-Button Badges & Chips Pure White */
+    /* Showcase Card on White Canvas */
+    .showcase-box {
+      margin-top: 16px;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
     .feature-chips {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
       margin: 16px 0 18px;
     }
 
     .feature-chip {
-      background: #FFFFFF;
-      color: var(--ink-dark);
-      border: 1px solid var(--border);
+      background: var(--navy-chip);
+      color: #FFFFFF;
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 9px 18px;
       font-size: 14px;
       font-weight: 700;
+      box-shadow: 0 3px 10px rgba(15, 35, 71, 0.16);
     }
 
-    .static-tag {
-      display: inline-block;
-      background: #FFFFFF;
-      color: var(--ink-dark);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
+    /* Framed Cards */
     .framed-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
+      margin-top: 16px;
+    }
+
+    .framed-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
     }
 
     .clock-digits {
@@ -305,7 +308,7 @@
       font-weight: 600;
     }
 
-    /* Cycle Calendar Pressing Buttons */
+    /* Cycle Calendar Strip */
     .cycle-strip {
       display: flex;
       gap: 8px;
@@ -319,20 +322,30 @@
       min-height: 42px;
       padding: 8px 14px;
       border-radius: 999px;
-      border: none;
-      background: var(--blue-btn);
-      color: #FFFFFF;
+      border: 1px solid var(--border);
+      background: var(--surface-tint);
+      color: var(--ink-body);
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
     }
 
     .cycle-btn.active {
-      background: var(--blue-btn-active);
+      background: var(--blue-pill);
       color: #FFFFFF;
+      border-color: var(--blue-pill);
     }
 
-    /* Form Inputs Pure White */
+    /* Content Sections & Form Inputs */
+    .section-card {
+      margin-top: 16px;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
     .field {
       margin-bottom: 14px;
     }
@@ -352,8 +365,8 @@
       min-height: 46px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      background: var(--bg-soft);
       color: var(--ink-dark);
       font-family: inherit;
       font-size: 15px;
@@ -371,6 +384,10 @@
       grid-template-columns: auto 1fr;
       gap: 18px;
       align-items: start;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
       margin-bottom: 16px;
     }
 
@@ -378,7 +395,7 @@
       width: 112px;
       height: 134px;
       border-radius: 14px;
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--blue-pill);
       background: #FFFFFF;
       overflow: hidden;
       display: flex;
@@ -400,7 +417,7 @@
     .beneficiary-panel {
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px dashed #CBD5E1;
     }
 
     .stats-grid {
@@ -408,6 +425,13 @@
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
       margin: 14px 0 18px;
+    }
+
+    .stat-tile {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
     }
 
     .stat-title {
@@ -423,12 +447,11 @@
       margin-top: 4px;
     }
 
-    /* Tables Pure White */
+    /* Tables */
     .table-wrap {
       overflow-x: auto;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      background: #FFFFFF;
     }
 
     table {
@@ -440,18 +463,17 @@
     }
 
     th {
-      background: #FFFFFF;
+      background: var(--surface-tint);
       color: var(--ink-dark);
       text-align: left;
       padding: 12px;
       font-size: 13px;
-      border-bottom: 1.5px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     td {
       padding: 11px 12px;
-      border-bottom: 1px solid #E2E8F0;
-      background: #FFFFFF;
+      border-bottom: 1px solid #F1F5F9;
       font-size: 14px;
     }
 
@@ -461,33 +483,26 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      color: var(--ink-dark);
     }
 
-    .notice-box {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      color: var(--ink-dark);
-      padding: 16px;
-      border-radius: var(--radius-md);
-    }
+    .b-ok { background: var(--emerald-bg); color: var(--emerald-ink); }
+    .b-mid { background: var(--amber-bg); color: var(--amber-ink); }
+    .b-due { background: var(--rose-bg); color: var(--rose-ink); }
 
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #FFFFFF;
-      color: var(--ink-dark);
-      border: 1.5px solid var(--ink-dark);
+      background: var(--navy-chip);
+      color: #FFFFFF;
       padding: 12px 20px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 14px;
       z-index: 1000;
       display: none;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
     }
 
     .hidden {
@@ -507,7 +522,7 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Header Card on Pure White Background -->
+    <!-- Top Header Card on White Background -->
     <header class="poster-header">
       <div class="top-url-pill">https://isoewiki-cell.github.io/20-brothers-portal/</div>
       <div class="header-main">
@@ -557,7 +572,7 @@
     <!-- Live Date, Time & Daily Brotherhood Quote -->
     <section class="framed-grid" aria-label="Date, Time and Quote of the Day">
       <div class="framed-card">
-        <div style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:var(--ink-muted); text-transform:uppercase;">
+        <div style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:var(--blue-pill); text-transform:uppercase;">
           Live Date & Time
         </div>
         <div id="liveClock" class="clock-digits" style="margin-top:4px;">--:--:--</div>
@@ -566,7 +581,7 @@
 
       <div class="framed-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:var(--ink-muted); text-transform:uppercase;">
+          <span style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:#B45309; text-transform:uppercase;">
             Quote of the Day · Unity in Brotherhood
           </span>
           <button class="pill-badge" style="min-height:32px; padding:4px 12px; font-size:12px;" type="button" onclick="cycleQuote()">
@@ -581,7 +596,7 @@
     <section class="framed-card" style="margin-top:16px;" aria-label="12-Cycle Calendar">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
         <strong style="color:var(--ink-dark);">12-Cycle Calendar (October 2026 – September 2027)</strong>
-        <span id="activeCycleNote" style="font-size:13px; color:var(--ink-body); font-weight:700;"></span>
+        <span id="activeCycleNote" style="font-size:13px; color:var(--blue-pill); font-weight:700;"></span>
       </div>
       <div id="cycleCalendarStrip" class="cycle-strip"></div>
     </section>
@@ -589,14 +604,14 @@
     <!-- Official M-Pesa Payment Accounts -->
     <section class="framed-grid" aria-label="Official Payment Accounts">
       <div class="framed-card">
-        <span class="static-tag">Shares Account</span>
+        <span class="pill-badge" style="min-height:28px; padding:3px 12px; font-size:11px;">Shares Account</span>
         <h3 style="margin:8px 0 4px; color:var(--ink-dark);">Paybill 522533 · Acc 8160773</h3>
         <p style="margin:0; font-size:13px; color:var(--ink-body);">
           <strong>MABERA TWENTY BROTHERS LIMITED</strong> · KES 2,500 / cycle · <strong>KES 30,000 / year (12 cycles)</strong>
         </p>
       </div>
       <div class="framed-card">
-        <span class="static-tag">Welfare Account</span>
+        <span class="pill-badge" style="min-height:28px; padding:3px 12px; font-size:11px;">Welfare Account</span>
         <h3 style="margin:8px 0 4px; color:var(--ink-dark);">Paybill 522533 · Acc 7968216</h3>
         <p style="margin:0; font-size:13px; color:var(--ink-body);">
           <strong>MABERA TWENTY BROTHERS WELFARE</strong> · KES 1,220 / cycle · <strong>KES 14,640 / year (12 cycles)</strong>
@@ -674,7 +689,7 @@
 
           <!-- Welfare Beneficiaries Section -->
           <div class="beneficiary-panel">
-            <h3 style="margin:0 0 10px; font-size:16px; color:var(--ink-dark);">
+            <h3 style="margin:0 0 10px; font-size:16px; color:var(--blue-pill);">
               Welfare Beneficiaries (Self, Wife, Kids & Biological Parents)
             </h3>
             <div class="form-grid-2">
@@ -750,10 +765,10 @@
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
         <div>
           <h2 style="margin:0; color:var(--ink-dark);">Group 12-Cycle Ledger & Visitation</h2>
-          <p id="cycleTotalsBanner" style="margin:4px 0 0; font-size:13px; color:var(--ink-body); font-weight:700;"></p>
+          <p id="cycleTotalsBanner" style="margin:4px 0 0; font-size:13px; color:var(--blue-pill); font-weight:700;"></p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <select id="overviewCycleSelect" onchange="syncCycleSelection(this.value)" style="min-height:42px; padding:6px 12px; border-radius:10px; border:1.5px solid var(--border); background:#FFFFFF; color:var(--ink-dark);"></select>
+          <select id="overviewCycleSelect" onchange="syncCycleSelection(this.value)" style="min-height:42px; padding:6px 12px; border-radius:10px; border:1.5px solid #CBD5E1; background:var(--bg-soft); color:var(--ink-dark);"></select>
           <button class="btn btn-primary btn-sm" type="button" onclick="copyCycleSummary()">Copy Cycle Summary</button>
         </div>
       </div>
@@ -791,7 +806,7 @@
 
     <!-- SECRETARY-ONLY CONSOLE (ISOE WICLIFFE ONLY) -->
     <section id="sec-secretary" class="section-card hidden">
-      <div id="secretaryLockedNotice" class="notice-box">
+      <div id="secretaryLockedNotice" style="background:var(--rose-bg); border:1px solid #FECDD3; color:var(--rose-ink); padding:16px; border-radius:var(--radius-md);">
         <h3 style="margin:0 0 6px;">Secretary Access Only (Isoe Wicliffe)</h3>
         <p style="margin:0 0 10px; font-size:14px;">
           Only the Secretary, <strong>Isoe Wicliffe</strong> (Member #2), signed in with Secretary PIN <strong>2020</strong>, is authorized to update cycle shares & welfare payments or upload the <strong>20 Brothers</strong> logo.
@@ -844,7 +859,7 @@
 
   <script>
     const STORAGE_KEY = "mabera_20_brothers_v4_12cycles";
-    const SECRETARY_MEMBER_NO = 2;
+    const SECRETARY_MEMBER_NO = 2; // Isoe Wicliffe ONLY
     const SECRETARY_PIN = "2020";
     const SHARES_TARGET = 2500;
     const WELFARE_TARGET = 1220;
@@ -911,6 +926,13 @@
       return {
         location: "Mabera",
         passportPhoto: "",
+        beneficiaries: {
+          self: m.name || "",
+          wife: "",
+          kids: "",
+          father: "",
+          mother: ""
+        },
         ...m,
         beneficiaries: {
           self: (m.beneficiaries && m.beneficiaries.self) || m.name || "",
@@ -1015,9 +1037,16 @@
 
       const defaultSvg = `
         <svg width="68" height="68" viewBox="0 0 72 72" fill="none" aria-label="20 Brothers Emblem">
-          <circle cx="36" cy="36" r="28" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="36" y="40" text-anchor="middle" fill="#0F172A" font-family="system-ui, sans-serif" font-size="25" font-weight="900">20</text>
-          <text x="36" y="54" text-anchor="middle" fill="#0F172A" font-family="system-ui, sans-serif" font-size="8" font-weight="900" letter-spacing="1">BROTHERS</text>
+          <defs>
+            <linearGradient id="silverShine" x1="18" y1="14" x2="54" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="55%" stop-color="#BAE6FD"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+          <circle cx="36" cy="36" r="27" stroke="#E0F2FE" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7"/>
+          <text x="36" y="40" text-anchor="middle" fill="url(#silverShine)" font-family="system-ui, sans-serif" font-size="25" font-weight="900">20</text>
+          <text x="36" y="54" text-anchor="middle" fill="#FDE047" font-family="system-ui, sans-serif" font-size="8" font-weight="900" letter-spacing="1">BROTHERS</text>
         </svg>
       `;
 
@@ -1241,16 +1270,16 @@
         welfarePaid += Number(rec.welfare || 0);
 
         const sBadge = rec.shares >= SHARES_TARGET
-          ? `<span class="badge">Cleared</span>`
+          ? `<span class="badge b-ok">Cleared</span>`
           : rec.shares > 0
-            ? `<span class="badge">Partial</span>`
-            : `<span class="badge">Pending</span>`;
+            ? `<span class="badge b-mid">Partial</span>`
+            : `<span class="badge b-due">Pending</span>`;
 
         const wBadge = rec.welfare >= WELFARE_TARGET
-          ? `<span class="badge">Cleared</span>`
+          ? `<span class="badge b-ok">Cleared</span>`
           : rec.welfare > 0
-            ? `<span class="badge">Partial</span>`
-            : `<span class="badge">Pending</span>`;
+            ? `<span class="badge b-mid">Partial</span>`
+            : `<span class="badge b-due">Pending</span>`;
 
         tbody.innerHTML += `
           <tr>
@@ -1386,7 +1415,7 @@
           <tr>
             <td><strong>${v.order}</strong></td>
             <td>${v.name}</td>
-            <td><span class="badge">${v.status}</span></td>
+            <td><span class="badge b-mid">${v.status}</span></td>
           </tr>
         `)
         .join("");
