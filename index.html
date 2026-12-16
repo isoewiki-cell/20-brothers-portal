@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+  <link rel="manifest" href="manifest.json" />
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -2021,5 +2022,9 @@
     syncFromCloud(true);
     setInterval(() => syncFromCloud(true), 30000);
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  } 
 </body>
 </html>
