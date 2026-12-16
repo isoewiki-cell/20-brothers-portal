@@ -43,7 +43,7 @@
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 14px 16px 44px;
     }
@@ -459,19 +459,45 @@
       color: #F8FAFC;
     }
 
+    .matrix-table {
+      min-width: 1120px;
+    }
+
     th {
       background: #0E316E;
       color: #E0F2FE;
       text-align: left;
-      padding: 12px;
-      font-size: 13px;
+      padding: 10px 10px;
+      font-size: 12px;
       border-bottom: 1px solid rgba(125, 211, 252, 0.3);
+      white-space: nowrap;
     }
 
     td {
-      padding: 11px 12px;
+      padding: 10px 10px;
       border-bottom: 1px solid rgba(125, 211, 252, 0.14);
-      font-size: 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    tr.me-row td {
+      background: rgba(56, 189, 248, 0.16);
+      color: #FFFFFF;
+    }
+
+    .cell-ok {
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .cell-mid {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .cell-zero {
+      color: var(--ink-soft);
+      opacity: 0.72;
     }
 
     .badge {
@@ -597,6 +623,34 @@
         <span id="activeCycleNote" style="font-size:13px; color:var(--gold); font-weight:700;"></span>
       </div>
       <div id="cycleCalendarStrip" class="cycle-strip"></div>
+    </section>
+
+    <!-- FULL ALL-MEMBERS ACROSS ALL 12 CYCLES DASHBOARD MATRIX -->
+    <section id="dashboardAllCyclesSection" class="framed-card" style="margin-top:16px;" aria-label="All Members Across All 12 Cycles">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0; font-size:18px; font-weight:900; color:#FFFFFF;">
+            All Members Across All 12 Cycles (Oct 2026 – Sep 2027)
+          </h2>
+          <p id="dashboardMatrixStatus" style="margin:3px 0 0; font-size:12px; color:var(--ink-soft); font-weight:600;">
+            Showing all registered members across Cycles 1–12 · Annual target per member: Shares KES 30,000 · Welfare KES 14,640 · Combined KES 44,640
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button id="btnModeCombined" class="pill-badge active" style="min-height:36px; padding:6px 12px; font-size:12px;" type="button" onclick="setMatrixViewMode('combined')">Combined</button>
+          <button id="btnModeShares" class="pill-badge" style="min-height:36px; padding:6px 12px; font-size:12px;" type="button" onclick="setMatrixViewMode('shares')">Shares (2,500)</button>
+          <button id="btnModeWelfare" class="pill-badge" style="min-height:36px; padding:6px 12px; font-size:12px;" type="button" onclick="setMatrixViewMode('welfare')">Welfare (1,220)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr id="all12MatrixHead"></tr>
+          </thead>
+          <tbody id="all12MatrixBody"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Official M-Pesa Payment Accounts -->
@@ -872,18 +926,18 @@
 
     // 12 Complete Cycles: October 2026 to September 2027
     const CYCLES = [
-      { id: "2026-10", label: "Cycle 1 · Oct 2026", deadline: "Deadline: Oct 10, 2026" },
-      { id: "2026-11", label: "Cycle 2 · Nov 2026", deadline: "Deadline: Dec 10, 2026" },
-      { id: "2026-12", label: "Cycle 3 · Dec 2026", deadline: "Cycle 3 Window" },
-      { id: "2027-01", label: "Cycle 4 · Jan 2027", deadline: "Cycle 4 Window" },
-      { id: "2027-02", label: "Cycle 5 · Feb 2027", deadline: "Cycle 5 Window" },
-      { id: "2027-03", label: "Cycle 6 · Mar 2027", deadline: "Cycle 6 Window" },
-      { id: "2027-04", label: "Cycle 7 · Apr 2027", deadline: "Cycle 7 Window" },
-      { id: "2027-05", label: "Cycle 8 · May 2027", deadline: "Cycle 8 Window" },
-      { id: "2027-06", label: "Cycle 9 · Jun 2027", deadline: "Cycle 9 Window" },
-      { id: "2027-07", label: "Cycle 10 · Jul 2027", deadline: "Cycle 10 Window" },
-      { id: "2027-08", label: "Cycle 11 · Aug 2027", deadline: "Cycle 11 Window" },
-      { id: "2027-09", label: "Cycle 12 · Sep 2027", deadline: "Final Cycle · Sep 2027" }
+      { id: "2026-10", label: "Cycle 1 · Oct 2026", short: "C1 · Oct 26", deadline: "Deadline: Oct 10, 2026" },
+      { id: "2026-11", label: "Cycle 2 · Nov 2026", short: "C2 · Nov 26", deadline: "Deadline: Dec 10, 2026" },
+      { id: "2026-12", label: "Cycle 3 · Dec 2026", short: "C3 · Dec 26", deadline: "Cycle 3 Window" },
+      { id: "2027-01", label: "Cycle 4 · Jan 2027", short: "C4 · Jan 27", deadline: "Cycle 4 Window" },
+      { id: "2027-02", label: "Cycle 5 · Feb 2027", short: "C5 · Feb 27", deadline: "Cycle 5 Window" },
+      { id: "2027-03", label: "Cycle 6 · Mar 2027", short: "C6 · Mar 27", deadline: "Cycle 6 Window" },
+      { id: "2027-04", label: "Cycle 7 · Apr 2027", short: "C7 · Apr 27", deadline: "Cycle 7 Window" },
+      { id: "2027-05", label: "Cycle 8 · May 2027", short: "C8 · May 27", deadline: "Cycle 8 Window" },
+      { id: "2027-06", label: "Cycle 9 · Jun 2027", short: "C9 · Jun 27", deadline: "Cycle 9 Window" },
+      { id: "2027-07", label: "Cycle 10 · Jul 2027", short: "C10 · Jul 27", deadline: "Cycle 10 Window" },
+      { id: "2027-08", label: "Cycle 11 · Aug 2027", short: "C11 · Aug 27", deadline: "Cycle 11 Window" },
+      { id: "2027-09", label: "Cycle 12 · Sep 2027", short: "C12 · Sep 27", deadline: "Final Cycle · Sep 2027" }
     ];
 
     const INITIAL_MEMBERS = [
@@ -995,6 +1049,7 @@
     let currentUser = null;
     let isSecretarySession = false;
     let selectedCycleId = "2026-10";
+    let matrixViewMode = "combined"; // "combined" | "shares" | "welfare"
     let quoteIndex = new Date().getDate() % BROTHERHOOD_QUOTES.length;
 
     function loadState() {
@@ -1030,7 +1085,6 @@
       }, 2800);
     }
 
-    /* Secretary-Only Logo Slot Renderer & Uploader */
     function renderLogoSlot() {
       const slot = document.getElementById("logoSlot");
       slot.classList.toggle("editable", isSecretarySession);
@@ -1145,6 +1199,105 @@
       renderOverview();
     }
 
+    /* All-Members Across-All-12-Cycles Dashboard Matrix */
+    function setMatrixViewMode(mode) {
+      matrixViewMode = mode;
+      document.getElementById("btnModeCombined").classList.toggle("active", mode === "combined");
+      document.getElementById("btnModeShares").classList.toggle("active", mode === "shares");
+      document.getElementById("btnModeWelfare").classList.toggle("active", mode === "welfare");
+      renderAll12CyclesMatrix();
+    }
+
+    function getCycleAmountAndClass(rec) {
+      const s = Number((rec && rec.shares) || 0);
+      const w = Number((rec && rec.welfare) || 0);
+
+      if (matrixViewMode === "shares") {
+        const cls = s >= SHARES_TARGET ? "cell-ok" : s > 0 ? "cell-mid" : "cell-zero";
+        return { amount: s, cls };
+      }
+      if (matrixViewMode === "welfare") {
+        const cls = w >= WELFARE_TARGET ? "cell-ok" : w > 0 ? "cell-mid" : "cell-zero";
+        return { amount: w, cls };
+      }
+
+      const total = s + w;
+      const fullCycle = SHARES_TARGET + WELFARE_TARGET; // 3,720
+      const cls = total >= fullCycle ? "cell-ok" : total > 0 ? "cell-mid" : "cell-zero";
+      return { amount: total, cls };
+    }
+
+    function getMemberTargetForMode() {
+      if (matrixViewMode === "shares") return CYCLES.length * SHARES_TARGET;     // 30,000
+      if (matrixViewMode === "welfare") return CYCLES.length * WELFARE_TARGET;   // 14,640
+      return CYCLES.length * (SHARES_TARGET + WELFARE_TARGET);                 // 44,640
+    }
+
+    function renderAll12CyclesMatrix() {
+      const headEl = document.getElementById("all12MatrixHead");
+      const bodyEl = document.getElementById("all12MatrixBody");
+      const statusEl = document.getElementById("dashboardMatrixStatus");
+      if (!headEl || !bodyEl) return;
+
+      const modeName =
+        matrixViewMode === "shares" ? "Shares (Target 2,500/cycle · 30,000/yr)" :
+        matrixViewMode === "welfare" ? "Welfare (Target 1,220/cycle · 14,640/yr)" :
+        "Combined Shares + Welfare (Target 3,720/cycle · 44,640/yr)";
+
+      if (statusEl) {
+        statusEl.textContent = currentUser
+          ? `Signed in as ${currentUser.no}. ${currentUser.name} (highlighted below) · Mode: ${modeName}`
+          : `All ${state.members.length} registered members across Cycles 1–12 · Mode: ${modeName}`;
+      }
+
+      headEl.innerHTML =
+        `<th>#</th>` +
+        `<th>Member</th>` +
+        CYCLES.map(c => `<th>${c.short}</th>`).join("") +
+        `<th>12-Cycle Paid</th>` +
+        `<th>Balance</th>`;
+
+      const colTotals = CYCLES.map(() => 0);
+      let grandPaid = 0;
+      const yearTarget = getMemberTargetForMode();
+      let grandBalance = 0;
+
+      bodyEl.innerHTML = state.members.map(m => {
+        let memberPaid = 0;
+        const isCurrent = currentUser && currentUser.no === m.no;
+
+        const cells = CYCLES.map((c, idx) => {
+          const rec = (state.records[m.no] && state.records[m.no][c.id]) || { shares: 0, welfare: 0 };
+          const { amount, cls } = getCycleAmountAndClass(rec);
+          memberPaid += amount;
+          colTotals[idx] += amount;
+          return `<td class="${cls}">${amount > 0 ? amount.toLocaleString() : "0"}</td>`;
+        }).join("");
+
+        const bal = Math.max(0, yearTarget - memberPaid);
+        grandPaid += memberPaid;
+        grandBalance += bal;
+
+        return `
+          <tr class="${isCurrent ? "me-row" : ""}">
+            <td>${m.no}</td>
+            <td><strong>${m.name}</strong>${isCurrent ? " ★" : ""}</td>
+            ${cells}
+            <td><strong>KES ${memberPaid.toLocaleString()}</strong></td>
+            <td>KES ${bal.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join("") + `
+        <tr>
+          <td></td>
+          <td><strong>Group Total</strong></td>
+          ${colTotals.map(t => `<td><strong>${t.toLocaleString()}</strong></td>`).join("")}
+          <td><strong>KES ${grandPaid.toLocaleString()}</strong></td>
+          <td><strong>KES ${grandBalance.toLocaleString()}</strong></td>
+        </tr>
+      `;
+    }
+
     function populateDropdowns() {
       filterLoginMembers();
       document.getElementById("offMember").innerHTML = state.members
@@ -1197,6 +1350,7 @@
       document.getElementById("loginPin").value = "";
       document.getElementById("logoutBtn").classList.remove("hidden");
       renderLogoSlot();
+      renderAll12CyclesMatrix();
       renderProfile();
       renderSecretaryPanel();
       showSection("profile");
@@ -1208,6 +1362,7 @@
       isSecretarySession = false;
       document.getElementById("logoutBtn").classList.add("hidden");
       renderLogoSlot();
+      renderAll12CyclesMatrix();
       renderSecretaryPanel();
       showSection("login");
       showToast("Signed out.");
@@ -1374,6 +1529,7 @@
 
       saveState();
       populateDropdowns();
+      renderAll12CyclesMatrix();
       renderProfile();
       renderOverview();
       showToast("Profile and welfare beneficiaries saved!");
@@ -1426,6 +1582,7 @@
       if (found && (!currentUser || isSecretarySession)) {
         currentUser = found;
       }
+      renderAll12CyclesMatrix();
       renderProfile();
       showSection("profile");
     }
@@ -1448,6 +1605,7 @@
 
       state.records[no][cycleId] = { shares, welfare, note };
       saveState();
+      renderAll12CyclesMatrix();
       renderProfile();
       renderOverview();
       showToast("Cycle payment updated by Secretary!");
@@ -1461,6 +1619,7 @@
       state.groupLogo = keptLogo;
       saveState();
       populateDropdowns();
+      renderAll12CyclesMatrix();
       renderProfile();
       renderOverview();
       showToast("Default 12-cycle records restored.");
@@ -1509,6 +1668,7 @@
     renderQuote();
     populateDropdowns();
     renderCycleCalendar();
+    renderAll12CyclesMatrix();
     renderProfile();
     renderOverview();
     renderSecretaryPanel();
