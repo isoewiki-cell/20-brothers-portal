@@ -583,6 +583,7 @@
           <button id="tab-profile" class="pill-badge" type="button" onclick="showSection('profile')">Profile & Beneficiaries</button>
           <button id="tab-overview" class="pill-badge" type="button" onclick="showSection('overview')">12 Cycles & Visitation</button>
           <button id="tab-secretary" class="pill-badge" type="button" onclick="showSection('secretary')">Secretary Console</button>
+          <button id="syncNowBtn" class="pill-badge" type="button" onclick="syncFromCloud(false)">Sync Now</button>
           <button id="exportMenuBtn" class="pill-badge pill-emerald" type="button" onclick="toggleExportMenu()">Export Report ▾</button>
           <button class="pill-badge pill-gold" type="button" onclick="copyWhatsAppInvite()">Share Link</button>
           <button id="logoutBtn" class="pill-badge hidden" type="button" onclick="logoutUser()">Log Out</button>
@@ -946,10 +947,57 @@
 
   <script>
     const STORAGE_KEY = "mabera_20_brothers_v4_12cycles";
+    const CLOUD_SYNC_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE"; // Paste deployed Web App URL here
     const SECRETARY_MEMBER_NO = 2; // Isoe Wicliffe ONLY
     const SECRETARY_PIN = "2020";
     const SHARES_TARGET = 2500;
     const WELFARE_TARGET = 1220;
+
+    async function syncFromCloud(silent = false) {
+      if (!CLOUD_SYNC_URL || CLOUD_SYNC_URL.includes("PASTE_YOUR_")) {
+        if (!silent) showToast("Set CLOUD_SYNC_URL first to pull from cloud.");
+        return;
+      }
+      try {
+        const res = await fetch(`${CLOUD_SYNC_URL}?action=load&t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok && data.state) {
+          state = {
+            ...state,
+            ...data.state,
+            members: (data.state.members || state.members).map(normalizeMember)
+          };
+          if (currentUser) {
+            const refreshedMe = state.members.find(m => m.no === currentUser.no);
+            if (refreshedMe) currentUser = normalizeMember(refreshedMe);
+          }
+          saveState(state);
+          populateDropdowns();
+          renderLogoSlot();
+          renderAll12CyclesMatrix();
+          renderProfile();
+          renderOverview();
+          if (!silent) showToast("Synced latest records from cloud!");
+        }
+      } catch (err) {
+        if (!silent) showToast("Cloud sync offline — showing saved local copy.");
+      }
+    }
+
+    async function pushToCloud(label = "Updated") {
+      if (!CLOUD_SYNC_URL || CLOUD_SYNC_URL.includes("PASTE_YOUR_")) return;
+      try {
+        await fetch(CLOUD_SYNC_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save", updatedAt: new Date().toISOString(), state })
+        });
+        showToast(`${label} & synced to cloud!`);
+      } catch (err) {
+        showToast(`${label} locally (cloud sync pending).`);
+      }
+    }
 
     const BROTHERHOOD_QUOTES = [
       "“Iron sharpens iron, and one brother sharpens another when we stand shoulder to shoulder.”",
@@ -1438,7 +1486,7 @@
           state.groupLogo = canvas.toDataURL("image/png");
           saveState();
           renderLogoSlot();
-          showToast("20 Brothers official logo updated!");
+          pushToCloud("20 Brothers official logo updated");
         };
         img.src = e.target.result;
       };
@@ -1450,7 +1498,7 @@
       state.groupLogo = "";
       saveState();
       renderLogoSlot();
-      showToast("Logo reset to default 20 Brothers emblem.");
+      pushToCloud("Logo reset to default emblem");
     }
 
     function updateClockAndDate() {
@@ -1783,7 +1831,7 @@
             }
             saveState();
             renderProfile();
-            showToast("Passport photo saved!");
+            pushToCloud("Passport photo saved");
           }
         };
         img.src = e.target.result;
@@ -1830,7 +1878,7 @@
       renderAll12CyclesMatrix();
       renderProfile();
       renderOverview();
-      showToast("Profile and welfare beneficiaries saved!");
+      pushToCloud("Profile and welfare beneficiaries saved");
     }
 
     function renderOverview() {
@@ -1906,7 +1954,7 @@
       renderAll12CyclesMatrix();
       renderProfile();
       renderOverview();
-      showToast("Cycle payment updated by Secretary!");
+      pushToCloud("Cycle payment updated by Secretary");
     }
 
     function resetPortalData() {
@@ -1920,7 +1968,7 @@
       renderAll12CyclesMatrix();
       renderProfile();
       renderOverview();
-      showToast("Default 12-cycle records restored.");
+      pushToCloud("Default 12-cycle records restored");
     }
 
     function copyWhatsAppInvite() {
@@ -1970,6 +2018,8 @@
     renderProfile();
     renderOverview();
     renderSecretaryPanel();
+    syncFromCloud(true);
+    setInterval(() => syncFromCloud(true), 30000);
   </script>
 </body>
-</html>
+  </html>
