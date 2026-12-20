@@ -947,7 +947,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "mabera_20_brothers_v6_12cycles";
+    const STORAGE_KEY = "mabera_20_brothers_v5_12cycles";
     const CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbzY3DUXwdtbORORAcFh2xZ5CEpR1uvLzL3eDtccwmjmXMbOSKCb8MbWVwLdO6W7tn6M/exec";
     const SECRETARY_MEMBER_NO = 2; // Isoe Wicliffe ONLY
     const SECRETARY_PIN = "2020";
@@ -1055,9 +1055,9 @@
       { no: 28, name: "Steve Survayor", phone: "+254745076628", pin: "2026", location: "Mabera" }
     ];
 
-    const OCT_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27,28]);
+    const OCT_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27]);
     const NOV_SHARES_PAID = new Set([1,2,5,18]); // Isoe Wicliffe (#2) cleared Cycle 2 shares
-    const OCT_WELFARE_PAID = new Set([1,2,3,4,5,6,8,9,10,11,13,15,16,18,20,23,27,28]);
+    const OCT_WELFARE_PAID = new Set([1,2,3,4,5,6,8,9,10,11,13,15,16,18,20,23,27]);
     const NOV_WELFARE_PAID = new Set([1,2,3,5,8,16,17,18,20]); // Updated Cycle 2 welfare payments
 
     function normalizeMember(m) {
@@ -1099,7 +1099,6 @@
               note = "Half Cleared (BL 720)";
             } else {
               welfare = OCT_WELFARE_PAID.has(m.no) ? 1220 : 0;
-              if (m.no === 28) note = "Cleared C1";
             }
           } else if (c.id === "2026-11") {
             shares = NOV_SHARES_PAID.has(m.no) ? 2500 : 0;
