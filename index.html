@@ -11,7 +11,6 @@
       --bg-mid: #082452;
       --ink-light: #F8FAFC;
       --ink-soft: #BAE6FD;
-      --ink-dark: #0A1F44;
       --blue-bright: #38BDF8;
       --blue-royal: #2563EB;
       --gold: #FACC15;
@@ -65,20 +64,13 @@
       word-break: break-all;
     }
 
-    .header-main {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
+    .header-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
     .brand-lockup { display: flex; align-items: center; gap: 14px; }
 
     .logo-slot {
       position: relative;
-      width: 74px;
-      height: 74px;
+      width: 76px;
+      height: 76px;
       border-radius: 20px;
       overflow: hidden;
       flex-shrink: 0;
@@ -90,14 +82,13 @@
       justify-content: center;
       cursor: pointer;
     }
-
     .logo-slot.editable { border-color: var(--gold); }
     .logo-slot img { width: 100%; height: 100%; object-fit: cover; }
 
     .logo-edit-tag {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      background: rgba(4, 19, 43, 0.88);
+      background: rgba(4, 19, 43, 0.9);
       color: var(--gold);
       font-size: 9px;
       font-weight: 800;
@@ -116,6 +107,17 @@
     }
 
     .motto-line { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--gold); }
+
+    .logo-alert {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #FEF08A;
+      font-size: 12px;
+      font-weight: 700;
+    }
 
     .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -278,7 +280,7 @@
       <div class="top-url-pill">https://isoewiki-cell.github.io/20-brothers-portal/</div>
       <div class="header-main">
         <div class="brand-lockup">
-          <div id="logoSlot" class="logo-slot" title="20 Brothers Logo" onclick="triggerLogoUpload()"></div>
+          <div id="logoSlot" class="logo-slot" title="20 Brothers Protected Logo" onclick="triggerLogoUpload()"></div>
           <input id="logoFileInput" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
           <div>
             <h1 class="title-3d">20 BROTHERS PORTAL</h1>
@@ -298,6 +300,10 @@
         </nav>
       </div>
 
+      <div id="logoAlertBanner" class="logo-alert">
+        ALERT: The 20 Brothers logo is locked to stay. Only Secretary Isoe Wicliffe (#2, PIN 2020) may update it.
+      </div>
+
       <div id="exportMenuDrawer" class="export-bar hidden">
         <div>
           <strong style="color:#FFFFFF; font-size:13px;">Full Portal Report Extractor (Oct 2026 – Sep 2027)</strong>
@@ -310,7 +316,7 @@
         </div>
       </div>
 
-      <div id="syncStatusBar" class="status-line">Local storage active · Member #28 Steve Survayor loaded · Auto-overwrite disabled for safety.</div>
+      <div id="syncStatusBar" class="status-line">Protected local storage active · 28 members loaded · Stale cloud overwrites blocked.</div>
     </header>
 
     <section class="showcase-box">
@@ -318,7 +324,7 @@
         20 Brothers Limited – Mabera · 12-Cycle Full Year Portal
       </h2>
       <p style="margin:0; color:var(--ink-soft); font-size:14px;">
-        Complete 1-year tracking from <strong>October 2026 to September 2027 (12 Cycles)</strong>. Sign in to update your passport photo and welfare beneficiaries.
+        Updated with Cycle 1 & Cycle 2 Shares and Cycle 2 Welfare WhatsApp tables (Oct 2026 – Sep 2027).
       </p>
 
       <div class="feature-chips">
@@ -395,7 +401,7 @@
       <div style="max-width:540px; margin:0 auto;">
         <h2 style="margin:0 0 4px; color:#FFFFFF;">Member & Secretary Sign In</h2>
         <p style="margin:0 0 16px; color:var(--ink-soft); font-size:14px;">
-          Sign in to edit your passport photo and beneficiaries. Secretary <strong>Isoe Wicliffe</strong> (PIN <strong>2020</strong>) can update the logo and cycle payments.
+          Sign in to edit your passport photo and beneficiaries. Secretary <strong>Isoe Wicliffe</strong> (PIN <strong>2020</strong>) alone can update the logo and cycle payments.
         </p>
 
         <div class="field">
@@ -412,7 +418,7 @@
         </div>
         <button class="btn btn-primary" type="button" style="width:100%;" onclick="handleLogin()">Sign In to Portal</button>
 
-        <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(125,211,252,0.25); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(125, 211, 252, 0.25); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
           <span style="font-size:13px; font-weight:700; color:var(--ink-soft);">Secretary Quick Access (PIN: 2020):</span>
           <button class="pill-badge pill-gold" type="button" onclick="quickSecretary()">Isoe Wicliffe (Secretary)</button>
         </div>
@@ -477,6 +483,7 @@
         <div>
           <h2 style="margin:0; color:#FFFFFF;">Group 12-Cycle Ledger & Visitation</h2>
           <p id="cycleTotalsBanner" style="margin:4px 0 0; font-size:13px; color:var(--gold); font-weight:700;"></p>
+          <p id="welfareSummaryBanner" class="status-line" style="margin:2px 0 0;"></p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <select id="overviewCycleSelect" onchange="syncCycleSelection(this.value)" style="min-height:42px; padding:6px 12px; border-radius:10px; border:1px solid rgba(125,211,252,0.45); background:#06183A; color:#FFFFFF;"></select>
@@ -513,7 +520,8 @@
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button class="btn btn-gold btn-sm" type="button" onclick="triggerLogoUpload()">Upload / Change Logo</button>
             <button class="btn btn-secondary btn-sm" type="button" onclick="resetGroupLogo()">Reset Emblem</button>
-            <button class="btn btn-primary btn-sm" type="button" onclick="pushToCloud('Manual cloud push', true)">Push to Cloud</button>
+            <button class="btn btn-primary btn-sm" type="button" onclick="pushToCloud('Manual cloud push', true)">Push Cloud</button>
+            <button class="btn btn-secondary btn-sm" type="button" onclick="syncFromCloud(false, true)">Pull Cloud</button>
             <button class="btn btn-secondary btn-sm" type="button" onclick="unregisterServiceWorkers()">Clear App Cache</button>
           </div>
         </div>
@@ -524,11 +532,11 @@
           <div class="field"><label for="offShares">Shares Paid (KES)</label><input id="offShares" type="number" min="0" step="50" value="2500" /></div>
           <div class="field"><label for="offWelfare">Welfare Paid (KES)</label><input id="offWelfare" type="number" min="0" step="10" value="1220" /></div>
         </div>
-        <div class="field"><label for="offNote">Status / Note</label><input id="offNote" type="text" placeholder="e.g. Cleared, Spillover, BL 100" /></div>
+        <div class="field"><label for="offNote">Status / Note</label><input id="offNote" type="text" placeholder="e.g. Cleared, Spillover 900, B100" /></div>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button class="btn btn-primary" type="button" onclick="saveSecretaryUpdate()">Save Cycle Payment</button>
-          <button class="btn btn-secondary" type="button" onclick="resetPortalData()">Reset Default 28-Member Data</button>
+          <button class="btn btn-secondary" type="button" onclick="resetPortalData()">Reset to WhatsApp Baseline</button>
         </div>
       </div>
     </section>
@@ -537,21 +545,23 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "mabera_20_brothers_v7_28members";
-    const CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbzY3DUXwdtbORORAcFh2xZ5CEpR1uvLzL3eDtccwmjmXMbOSKCb8MbWVwLdO6W7tn6M/exec";
-    const SECRETARY_MEMBER_NO = 2;
-    const SECRETARY_PIN = "2020";
-    const SHARES_TARGET = 2500;
-    const WELFARE_TARGET = 1220;
+    const PORTAL_CONFIG = Object.freeze({
+      STORAGE_KEY: "mabera_20_brothers_v8_whatsapp_locked",
+      CLOUD_SYNC_URL: "https://script.google.com/macros/s/AKfycbzY3DUXwdtbORORAcFh2xZ5CEpR1uvLzL3eDtccwmjmXMbOSKCb8MbWVwLdO6W7tn6M/exec",
+      SECRETARY_MEMBER_NO: 2,
+      SECRETARY_PIN: "2020",
+      SHARES_TARGET: 2500,
+      WELFARE_TARGET: 1220
+    });
 
-    const BROTHERHOOD_QUOTES = [
+    const BROTHERHOOD_QUOTES = Object.freeze([
       "“Iron sharpens iron, and one brother sharpens another when we stand shoulder to shoulder.”",
       "“Alone we move fast; together in brotherhood we build a legacy that lasts generations.”",
       "“True brotherhood is measured not only when the table is full, but when we carry one another’s weight.”",
       "“Shared purpose turns twenty individual steps into one unstoppable stride forward.”"
-    ];
+    ]);
 
-    const CYCLES = [
+    const CYCLES = Object.freeze([
       { id: "2026-10", label: "Cycle 1 · Oct 2026", short: "C1 · Oct 26", deadline: "Deadline: Oct 10, 2026" },
       { id: "2026-11", label: "Cycle 2 · Nov 2026", short: "C2 · Nov 26", deadline: "Deadline: Dec 10, 2026" },
       { id: "2026-12", label: "Cycle 3 · Dec 2026", short: "C3 · Dec 26", deadline: "Cycle 3 Window" },
@@ -564,9 +574,9 @@
       { id: "2027-07", label: "Cycle 10 · Jul 2027", short: "C10 · Jul 27", deadline: "Cycle 10 Window" },
       { id: "2027-08", label: "Cycle 11 · Aug 2027", short: "C11 · Aug 27", deadline: "Cycle 11 Window" },
       { id: "2027-09", label: "Cycle 12 · Sep 2027", short: "C12 · Sep 27", deadline: "Final Cycle · Sep 2027" }
-    ];
+    ]);
 
-    const INITIAL_MEMBERS = [
+    const INITIAL_MEMBERS = Object.freeze([
       { no: 1, name: "Charles Gibiti", phone: "+254705356017", pin: "2026", location: "Mabera" },
       { no: 2, name: "Isoe Wicliffe", phone: "+254723258936", pin: "2026", location: "Mabera, Migori" },
       { no: 3, name: "Chacha Kigera", phone: "+254714119988", pin: "2026", location: "Mabera" },
@@ -593,14 +603,45 @@
       { no: 24, name: "Sheryl John", phone: "+254791172503", pin: "2026", location: "Mabera" },
       { no: 25, name: "Kelvin Marwa", phone: "+254710453454", pin: "2026", location: "Mabera" },
       { no: 26, name: "Charles Rioba", phone: "+254745363999", pin: "2026", location: "Mabera" },
-      { no: 27, name: "David Sasi", phone: "+254740567875", pin: "2026", location: "Mabera" },
-      { no: 28, name: "Steve Survayor", phone: "+254745076628", pin: "2026", location: "Mabera" }
-    ];
+      { no: 27, name: "David Mogesi", phone: "+254740567875", pin: "2026", location: "Mabera" },
+      { no: 28, name: "Steve Surveyor", phone: "+254745076628", pin: "2026", location: "Mabera" }
+    ]);
 
-    const OCT_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27,28]);
-    const NOV_SHARES_PAID = new Set([1,2,5,18]);
-    const OCT_WELFARE_PAID = new Set([1,2,3,4,5,6,8,9,10,11,13,15,16,18,20,23,27,28]);
-    const NOV_WELFARE_PAID = new Set([1,2,3,5,8,16,17,18,20]);
+    // WhatsApp Cycle 1 (Oct 2026) Shares cleared members
+    const C1_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27,28]);
+    // WhatsApp Cycle 2 (Nov 2026) Shares cleared members
+    const C2_SHARES_PAID = new Set([1,2,5,18,21,23]);
+    // WhatsApp Cycle 2 (Nov 2026) Welfare explicit updates
+    const C2_WELFARE_MAP = {
+      1:  { amount: 1220, note: "Cleared ✅" },
+      2:  { amount: 1320, note: "Cleared ✅" },
+      3:  { amount: 1320, note: "Cleared ✅ (900 spillover to C3)" },
+      4:  { amount: 1320, note: "Recorded (pending ✅)" },
+      5:  { amount: 1420, note: "Cleared ✅" },
+      6:  { amount: 1320, note: "Cleared ✅" },
+      7:  { amount: 1320, note: "Recorded (pending ✅)" },
+      8:  { amount: 1420, note: "Cleared ✅" },
+      9:  { amount: 1320, note: "Cleared ✅" },
+      10: { amount: 1320, note: "Recorded (pending ✅)" },
+      11: { amount: 1320, note: "Cleared ✅" },
+      12: { amount: 1320, note: "Recorded (pending ✅)" },
+      13: { amount: 1320, note: "Recorded (pending ✅)" },
+      14: { amount: 1320, note: "Recorded (pending ✅)" },
+      15: { amount: 1320, note: "Recorded (pending ✅)" },
+      16: { amount: 1330, note: "Cleared ✅" },
+      17: { amount: 1260, note: "Cleared ✅" },
+      18: { amount: 1220, note: "Cleared ✅ · B100" },
+      19: { amount: 1320, note: "Recorded (pending ✅)" },
+      20: { amount: 1320, note: "Cleared ✅" },
+      21: { amount: 1320, note: "Recorded (pending ✅)" },
+      22: { amount: 1320, note: "Recorded (pending ✅)" },
+      23: { amount: 1320, note: "Recorded (pending ✅)" },
+      24: { amount: 1320, note: "Recorded (pending ✅)" },
+      25: { amount: 1320, note: "Recorded (pending ✅)" },
+      26: { amount: 1420, note: "Recorded (pending ✅)" },
+      27: { amount: 1320, note: "Recorded (pending ✅)" },
+      28: { amount: 1320, note: "Recorded (pending ✅)" }
+    };
 
     function normalizeMember(m) {
       return {
@@ -618,24 +659,6 @@
       };
     }
 
-    function ensureMember28AndUpdates(targetState) {
-      const members = (targetState.members || []).map(normalizeMember);
-      if (!members.some(m => m.no === 28)) {
-        members.push(normalizeMember({ no: 28, name: "Steve Survayor", phone: "+254745076628", pin: "2026", location: "Mabera" }));
-      }
-      members.sort((a, b) => a.no - b.no);
-      targetState.members = members;
-
-      const records = targetState.records || {};
-      if (!records[28]) records[28] = {};
-      CYCLES.forEach(c => {
-        if (!records[28][c.id]) records[28][c.id] = { shares: 0, welfare: 0, note: "" };
-      });
-      records[28]["2026-10"] = { shares: 2500, welfare: 1220, note: "Cleared C1" };
-      targetState.records = records;
-      return targetState;
-    }
-
     function buildDefaultState() {
       const records = {};
       const members = INITIAL_MEMBERS.map(normalizeMember);
@@ -644,19 +667,17 @@
         CYCLES.forEach(c => {
           let shares = 0, welfare = 0, note = "";
           if (c.id === "2026-10") {
-            shares = OCT_SHARES_PAID.has(m.no) ? 2500 : 0;
-            if (m.no === 7) { welfare = 500; note = "Half Cleared (BL 720)"; }
-            else { welfare = OCT_WELFARE_PAID.has(m.no) ? 1220 : 0; if (m.no === 28) note = "Cleared C1"; }
+            shares = C1_SHARES_PAID.has(m.no) ? PORTAL_CONFIG.SHARES_TARGET : 0;
+            welfare = PORTAL_CONFIG.WELFARE_TARGET;
+            note = (shares > 0 ? "C1 Shares ✅ · " : "") + "C1 Welfare ✅";
           } else if (c.id === "2026-11") {
-            shares = NOV_SHARES_PAID.has(m.no) ? 2500 : 0;
-            if (m.no === 5 || m.no === 8) { welfare = 1420; note = "Paid 1,420"; }
-            else if (m.no === 3) { welfare = 1320; note = "Cleared 1,320 (900 spillover to C3)"; }
-            else if (m.no === 18) { welfare = 1220; note = "BL 100 (late payment)"; }
-            else if (m.no === 2 || m.no === 16 || m.no === 17 || m.no === 20) {
-              welfare = 1320; note = m.no === 2 ? "Cleared 1,320 · Shares Cleared" : "Cleared 1,320";
-            } else { welfare = NOV_WELFARE_PAID.has(m.no) ? 1220 : 0; }
+            shares = C2_SHARES_PAID.has(m.no) ? PORTAL_CONFIG.SHARES_TARGET : 0;
+            const w = C2_WELFARE_MAP[m.no] || { amount: 0, note: "" };
+            welfare = w.amount;
+            note = w.note;
           } else if (c.id === "2026-12" && m.no === 3) {
-            welfare = 900; note = "Spillover from Cycle 2";
+            welfare = 900;
+            note = "Spillover from Cycle 2";
           }
           records[m.no][c.id] = { shares, welfare, note };
         });
@@ -670,9 +691,42 @@
         visitation: [
           { order: 1, name: "Elijah Wambura", status: "Pending Settlement" },
           { order: 2, name: "Peter Nyamohanga", status: "Pending Settlement" },
-          { order: 3, name: "Lucas Kamotho", status: "Pending Settlement" },
+          { order: 3, name: "Lucas Kamotho", status: "Already Done" },
           { order: 4, name: "Sammy Rioba", status: "Pending Settlement" }
         ]
+      };
+    }
+
+    function enforceRosterAndBaseline(targetState) {
+      const base = buildDefaultState();
+      const byNo = new Map((targetState.members || []).map(m => [Number(m.no), normalizeMember(m)]));
+      const members = INITIAL_MEMBERS.map(init => {
+        const existing = byNo.get(init.no);
+        if (!existing) return normalizeMember(init);
+        return normalizeMember({
+          ...init,
+          ...existing,
+          no: init.no
+        });
+      });
+
+      const records = {};
+      members.forEach(m => {
+        records[m.no] = {};
+        CYCLES.forEach(c => {
+          const existingRec = targetState.records && targetState.records[m.no] && targetState.records[m.no][c.id];
+          records[m.no][c.id] = existingRec
+            ? { shares: Number(existingRec.shares || 0), welfare: Number(existingRec.welfare || 0), note: existingRec.note || "" }
+            : base.records[m.no][c.id];
+        });
+      });
+
+      return {
+        updatedAt: targetState.updatedAt || new Date().toISOString(),
+        groupLogo: targetState.groupLogo || "",
+        members,
+        records,
+        visitation: Array.isArray(targetState.visitation) && targetState.visitation.length ? targetState.visitation : base.visitation
       };
     }
 
@@ -685,13 +739,10 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = ensureMember28AndUpdates(JSON.parse(raw));
-          return parsed;
-        }
+        const raw = localStorage.getItem(PORTAL_CONFIG.STORAGE_KEY);
+        if (raw) return enforceRosterAndBaseline(JSON.parse(raw));
       } catch (e) {}
-      const fresh = ensureMember28AndUpdates(buildDefaultState());
+      const fresh = buildDefaultState();
       saveState(fresh);
       return fresh;
     }
@@ -700,10 +751,10 @@
       const target = customState || state;
       target.updatedAt = new Date().toISOString();
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(target));
+        localStorage.setItem(PORTAL_CONFIG.STORAGE_KEY, JSON.stringify(target));
         return true;
       } catch (e) {
-        showToast("Image too large for browser storage—try a smaller photo.");
+        showToast("Storage limit reached—try a smaller image.");
         return false;
       }
     }
@@ -722,53 +773,58 @@
     }
 
     async function syncFromCloud(silent = true, forcePull = false) {
-      if (!CLOUD_SYNC_URL || CLOUD_SYNC_URL.includes("PASTE_YOUR_")) return;
+      if (!PORTAL_CONFIG.CLOUD_SYNC_URL || PORTAL_CONFIG.CLOUD_SYNC_URL.includes("PASTE_YOUR_")) return;
       try {
-        const res = await fetch(`${CLOUD_SYNC_URL}?action=load&t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${PORTAL_CONFIG.CLOUD_SYNC_URL}?action=load&t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
         if (!data || !data.ok || !data.state) return;
 
-        const cloudState = ensureMember28AndUpdates(data.state);
-        const cloudTime = Date.parse(cloudState.updatedAt || 0) || 0;
+        const cloudTime = Date.parse(data.state.updatedAt || 0) || 0;
         const localTime = Date.parse(state.updatedAt || 0) || 0;
-
-        // Prevent stale cloud snapshots from wiping newer local edits unless Secretary explicitly pulls
         if (!forcePull && cloudTime <= localTime) {
-          setSyncStatus(`Local edits are newer (${new Date(state.updatedAt || Date.now()).toLocaleTimeString()}).`);
+          setSyncStatus(`Local records are newer (${new Date(state.updatedAt || Date.now()).toLocaleTimeString()}).`);
           return;
         }
 
-        // Preserve local logo/passports if cloud copy doesn't have them
-        const mergedLogo = cloudState.groupLogo || state.groupLogo || "";
-        const localByNo = Object.fromEntries((state.members || []).map(m => [m.no, m]));
-        cloudState.members = (cloudState.members || []).map(m => {
-          const norm = normalizeMember(m);
-          const loc = localByNo[norm.no];
-          if (!norm.passportPhoto && loc && loc.passportPhoto) norm.passportPhoto = loc.passportPhoto;
-          if (!norm.beneficiaries.wife && loc && loc.beneficiaries.wife) norm.beneficiaries = loc.beneficiaries;
-          return norm;
+        const merged = enforceRosterAndBaseline(data.state);
+        // Preserve local logo, passports, and beneficiaries if cloud lacks them
+        merged.groupLogo = state.groupLogo || merged.groupLogo || "";
+        const localMap = new Map(state.members.map(m => [m.no, m]));
+        merged.members = merged.members.map(m => {
+          const loc = localMap.get(m.no);
+          if (!loc) return m;
+          return {
+            ...m,
+            passportPhoto: loc.passportPhoto || m.passportPhoto || "",
+            beneficiaries: {
+              self: loc.beneficiaries.self || m.beneficiaries.self,
+              wife: loc.beneficiaries.wife || m.beneficiaries.wife,
+              kids: loc.beneficiaries.kids || m.beneficiaries.kids,
+              father: loc.beneficiaries.father || m.beneficiaries.father,
+              mother: loc.beneficiaries.mother || m.beneficiaries.mother
+            }
+          };
         });
-        cloudState.groupLogo = mergedLogo;
 
-        state = ensureMember28AndUpdates(cloudState);
+        state = merged;
         if (currentUser) {
           const refreshed = state.members.find(m => m.no === currentUser.no);
           if (refreshed) currentUser = normalizeMember(refreshed);
         }
         saveState(state);
         refreshAllUI();
-        setSyncStatus(`Pulled cloud records (${new Date().toLocaleTimeString()}).`);
-        if (!silent) showToast("Pulled records from cloud.");
+        setSyncStatus(`Pulled & merged cloud records (${new Date().toLocaleTimeString()}).`);
+        if (!silent) showToast("Pulled cloud records (local media protected).");
       } catch (err) {
-        setSyncStatus("Cloud offline — using saved local records.");
+        setSyncStatus("Cloud offline — using protected local records.");
         if (!silent) showToast("Cloud sync offline.");
       }
     }
 
     async function pushToCloud(label = "Updated", showMsg = false) {
-      if (!CLOUD_SYNC_URL || CLOUD_SYNC_URL.includes("PASTE_YOUR_")) return;
+      if (!PORTAL_CONFIG.CLOUD_SYNC_URL || PORTAL_CONFIG.CLOUD_SYNC_URL.includes("PASTE_YOUR_")) return;
       try {
-        await fetch(CLOUD_SYNC_URL, {
+        await fetch(PORTAL_CONFIG.CLOUD_SYNC_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -822,13 +878,13 @@
           <text x="36" y="54" text-anchor="middle" fill="#FDE047" font-family="system-ui, sans-serif" font-size="8" font-weight="900">BROTHERS</text>
         </svg>`;
       const imgHtml = state.groupLogo ? `<img src="${state.groupLogo}" alt="20 Brothers Logo" />` : defaultSvg;
-      const badgeHtml = isSecretarySession ? `<span class="logo-edit-tag">EDIT LOGO</span>` : "";
+      const badgeHtml = isSecretarySession ? `<span class="logo-edit-tag">EDIT LOGO</span>` : `<span class="logo-edit-tag">LOCKED</span>`;
       slot.innerHTML = imgHtml + badgeHtml;
     }
 
     function triggerLogoUpload() {
       if (!isSecretarySession) {
-        showToast("Sign in as Secretary Isoe Wicliffe (PIN 2020) to change the logo.");
+        showToast("ALERT: 20 Brothers logo is locked. Only Secretary Isoe Wicliffe (PIN 2020) can update it.");
         return;
       }
       document.getElementById("logoFileInput").click();
@@ -842,7 +898,7 @@
         state.groupLogo = dataUrl;
         if (saveState()) {
           renderLogoSlot();
-          showToast("20 Brothers logo updated!");
+          showToast("20 Brothers logo updated & locked!");
           pushToCloud("Logo updated", false);
         }
       });
@@ -854,7 +910,7 @@
       state.groupLogo = "";
       saveState();
       renderLogoSlot();
-      showToast("Logo reset to default.");
+      showToast("Logo reset to default emblem.");
       pushToCloud("Logo reset", false);
     }
 
@@ -890,18 +946,18 @@
     function getCycleAmountAndClass(rec) {
       const s = Number((rec && rec.shares) || 0);
       const w = Number((rec && rec.welfare) || 0);
-      if (matrixViewMode === "shares") return { amount: s, cls: s >= SHARES_TARGET ? "cell-ok" : s > 0 ? "cell-mid" : "cell-zero" };
-      if (matrixViewMode === "welfare") return { amount: w, cls: w >= WELFARE_TARGET ? "cell-ok" : w > 0 ? "cell-mid" : "cell-zero" };
+      if (matrixViewMode === "shares") return { amount: s, cls: s >= PORTAL_CONFIG.SHARES_TARGET ? "cell-ok" : s > 0 ? "cell-mid" : "cell-zero" };
+      if (matrixViewMode === "welfare") return { amount: w, cls: w >= PORTAL_CONFIG.WELFARE_TARGET ? "cell-ok" : w > 0 ? "cell-mid" : "cell-zero" };
       const total = s + w;
-      return { amount: total, cls: total >= (SHARES_TARGET + WELFARE_TARGET) ? "cell-ok" : total > 0 ? "cell-mid" : "cell-zero" };
+      return { amount: total, cls: total >= (PORTAL_CONFIG.SHARES_TARGET + PORTAL_CONFIG.WELFARE_TARGET) ? "cell-ok" : total > 0 ? "cell-mid" : "cell-zero" };
     }
 
     function renderAll12CyclesMatrix() {
       const headEl = document.getElementById("all12MatrixHead");
       const bodyEl = document.getElementById("all12MatrixBody");
-      const yearTarget = matrixViewMode === "shares" ? CYCLES.length * SHARES_TARGET
-        : matrixViewMode === "welfare" ? CYCLES.length * WELFARE_TARGET
-        : CYCLES.length * (SHARES_TARGET + WELFARE_TARGET);
+      const yearTarget = matrixViewMode === "shares" ? CYCLES.length * PORTAL_CONFIG.SHARES_TARGET
+        : matrixViewMode === "welfare" ? CYCLES.length * PORTAL_CONFIG.WELFARE_TARGET
+        : CYCLES.length * (PORTAL_CONFIG.SHARES_TARGET + PORTAL_CONFIG.WELFARE_TARGET);
 
       document.getElementById("dashboardMatrixStatus").textContent = currentUser
         ? `Signed in as ${currentUser.no}. ${currentUser.name} · ${state.members.length} members`
@@ -945,8 +1001,8 @@
     }
 
     function quickSecretary() {
-      document.getElementById("loginMemberSelect").value = SECRETARY_MEMBER_NO;
-      document.getElementById("loginPin").value = SECRETARY_PIN;
+      document.getElementById("loginMemberSelect").value = PORTAL_CONFIG.SECRETARY_MEMBER_NO;
+      document.getElementById("loginPin").value = PORTAL_CONFIG.SECRETARY_PIN;
       handleLogin();
     }
 
@@ -956,8 +1012,11 @@
       const member = state.members.find(m => m.no === no);
       if (!member) return;
 
-      if (pin === SECRETARY_PIN) {
-        if (member.no !== SECRETARY_MEMBER_NO) { showToast("Secretary PIN 2020 is only for Isoe Wicliffe."); return; }
+      if (pin === PORTAL_CONFIG.SECRETARY_PIN) {
+        if (member.no !== PORTAL_CONFIG.SECRETARY_MEMBER_NO) {
+          showToast("Secretary PIN 2020 is strictly restricted to Isoe Wicliffe.");
+          return;
+        }
         currentUser = normalizeMember(member);
         isSecretarySession = true;
       } else if (pin === member.pin) {
@@ -998,7 +1057,7 @@
 
     function renderProfile() {
       const freshMember = normalizeMember(state.members.find(m => m.no === getActiveProfileMember().no) || state.members[1]);
-      document.getElementById("profileDisplayTitle").textContent = `${freshMember.no}. ${freshMember.name}` + (freshMember.no === SECRETARY_MEMBER_NO ? " · Secretary" : "");
+      document.getElementById("profileDisplayTitle").textContent = `${freshMember.no}. ${freshMember.name}` + (freshMember.no === PORTAL_CONFIG.SECRETARY_MEMBER_NO ? " · Secretary" : "");
       document.getElementById("profileDisplaySub").textContent = `${freshMember.phone} · ${freshMember.location || "Mabera"}`;
 
       const preview = document.getElementById("passportPreview");
@@ -1021,12 +1080,12 @@
         const rec = (state.records[freshMember.no] && state.records[freshMember.no][c.id]) || { shares: 0, welfare: 0, note: "" };
         sharesPaid += Number(rec.shares || 0);
         welfarePaid += Number(rec.welfare || 0);
-        const sBadge = rec.shares >= SHARES_TARGET ? `<span class="badge b-ok">Cleared</span>` : rec.shares > 0 ? `<span class="badge b-mid">Partial</span>` : `<span class="badge b-due">Pending</span>`;
-        const wBadge = rec.welfare >= WELFARE_TARGET ? `<span class="badge b-ok">Cleared</span>` : rec.welfare > 0 ? `<span class="badge b-mid">Partial</span>` : `<span class="badge b-due">Pending</span>`;
+        const sBadge = rec.shares >= PORTAL_CONFIG.SHARES_TARGET ? `<span class="badge b-ok">Cleared</span>` : rec.shares > 0 ? `<span class="badge b-mid">Partial</span>` : `<span class="badge b-due">Pending</span>`;
+        const wBadge = rec.welfare >= PORTAL_CONFIG.WELFARE_TARGET ? `<span class="badge b-ok">Cleared</span>` : rec.welfare > 0 ? `<span class="badge b-mid">Partial</span>` : `<span class="badge b-due">Pending</span>`;
         return `<tr><td><strong>${c.label}</strong></td><td>KES ${Number(rec.shares || 0).toLocaleString()}</td><td>${sBadge}</td><td>KES ${Number(rec.welfare || 0).toLocaleString()}</td><td>${wBadge}</td><td>${rec.note || "-"}</td></tr>`;
       }).join("");
 
-      const totalTarget = CYCLES.length * (SHARES_TARGET + WELFARE_TARGET);
+      const totalTarget = CYCLES.length * (PORTAL_CONFIG.SHARES_TARGET + PORTAL_CONFIG.WELFARE_TARGET);
       document.getElementById("statTargetAll").textContent = `KES ${totalTarget.toLocaleString()}`;
       document.getElementById("statSharesPaid").textContent = `KES ${sharesPaid.toLocaleString()}`;
       document.getElementById("statWelfarePaid").textContent = `KES ${welfarePaid.toLocaleString()}`;
@@ -1096,16 +1155,22 @@
     }
 
     function renderOverview() {
-      let sSum = 0, wSum = 0;
+      let sSum = 0, wSum = 0, clearedCount = 0, unclearedCount = 0, halfClearedCount = 0;
       document.getElementById("overviewTableBody").innerHTML = state.members.map(m => {
         const rec = (state.records[m.no] && state.records[m.no][selectedCycleId]) || { shares: 0, welfare: 0, note: "" };
-        sSum += Number(rec.shares || 0);
-        wSum += Number(rec.welfare || 0);
-        return `<tr><td>${m.no}</td><td><strong>${m.name}</strong></td><td>${m.phone}</td><td>KES ${Number(rec.shares || 0).toLocaleString()}</td><td>KES ${Number(rec.welfare || 0).toLocaleString()} ${rec.note ? `(${rec.note})` : ""}</td><td><button class="pill-badge" style="min-height:34px; padding:4px 10px; font-size:12px;" type="button" onclick="openMemberProfile(${m.no})">Open</button></td></tr>`;
+        const s = Number(rec.shares || 0);
+        const w = Number(rec.welfare || 0);
+        sSum += s;
+        wSum += w;
+        if (w >= PORTAL_CONFIG.WELFARE_TARGET) clearedCount++;
+        else if (w > 0) halfClearedCount++;
+        else unclearedCount++;
+        return `<tr><td>${m.no}</td><td><strong>${m.name}</strong></td><td>${m.phone}</td><td>KES ${s.toLocaleString()}</td><td>KES ${w.toLocaleString()} ${rec.note ? `(${rec.note})` : ""}</td><td><button class="pill-badge" style="min-height:34px; padding:4px 10px; font-size:12px;" type="button" onclick="openMemberProfile(${m.no})">Open</button></td></tr>`;
       }).join("");
 
       const cycleObj = CYCLES.find(c => c.id === selectedCycleId) || CYCLES[0];
-      document.getElementById("cycleTotalsBanner").textContent = `${cycleObj.label}: Shares KES ${sSum.toLocaleString()} (Target ${(state.members.length * SHARES_TARGET).toLocaleString()}) · Welfare KES ${wSum.toLocaleString()} (Target ${(state.members.length * WELFARE_TARGET).toLocaleString()})`;
+      document.getElementById("cycleTotalsBanner").textContent = `${cycleObj.label}: Shares KES ${sSum.toLocaleString()} (Target ${(state.members.length * PORTAL_CONFIG.SHARES_TARGET).toLocaleString()}) · Welfare KES ${wSum.toLocaleString()}`;
+      document.getElementById("welfareSummaryBanner").textContent = `Summary (${cycleObj.label} Welfare): Cleared ${clearedCount} · Half Cleared ${halfClearedCount} · Uncleared ${unclearedCount}`;
       document.getElementById("visitationBody").innerHTML = state.visitation.map(v => `<tr><td><strong>${v.order}</strong></td><td>${v.name}</td><td><span class="badge b-mid">${v.status}</span></td></tr>`).join("");
     }
 
@@ -1138,20 +1203,20 @@
 
     function resetPortalData() {
       if (!isSecretarySession) return;
-      if (!confirm("Reset all records to the default 28-member Oct/Nov/Dec 2026 baseline?")) return;
+      if (!confirm("Reset all records to the WhatsApp 28-member baseline?")) return;
       const keptLogo = state.groupLogo;
-      state = ensureMember28AndUpdates(buildDefaultState());
+      state = buildDefaultState();
       state.groupLogo = keptLogo;
       saveState();
       refreshAllUI();
-      showToast("Reset to 28-member default.");
-      pushToCloud("Reset to 28-member baseline", true);
+      showToast("Reset to WhatsApp 28-member baseline.");
+      pushToCloud("Reset to WhatsApp baseline", true);
     }
 
     function toggleExportMenu() { document.getElementById("exportMenuDrawer").classList.toggle("hidden"); }
 
     function buildFullReportData() {
-      const yearTarget = CYCLES.length * (SHARES_TARGET + WELFARE_TARGET);
+      const yearTarget = CYCLES.length * (PORTAL_CONFIG.SHARES_TARGET + PORTAL_CONFIG.WELFARE_TARGET);
       let groupSharesPaid = 0, groupWelfarePaid = 0;
       const memberRows = state.members.map(m => {
         const ben = normalizeMember(m).beneficiaries;
@@ -1199,8 +1264,8 @@
       state.members.forEach(m => {
         const rec = (state.records[m.no] && state.records[m.no][selectedCycleId]) || { shares: 0, welfare: 0 };
         sTotal += Number(rec.shares || 0); wTotal += Number(rec.welfare || 0);
-        if (rec.shares >= SHARES_TARGET) sCleared++;
-        if (rec.welfare >= WELFARE_TARGET) wCleared++;
+        if (rec.shares >= PORTAL_CONFIG.SHARES_TARGET) sCleared++;
+        if (rec.welfare >= PORTAL_CONFIG.WELFARE_TARGET) wCleared++;
       });
       navigator.clipboard?.writeText(`*20 BROTHERS – ${cycleObj.label}*\nShares: ${sCleared}/${state.members.length} (KES ${sTotal.toLocaleString()})\nWelfare: ${wCleared}/${state.members.length} (KES ${wTotal.toLocaleString()})`);
       showToast("Cycle summary copied!");
