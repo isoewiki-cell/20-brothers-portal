@@ -617,7 +617,7 @@
       </p>
 
       <div class="feature-chips">
-        <span class="feature-chip">✓ 27 Registered Brothers</span>
+        <span id="memberCountChip" class="feature-chip">✓ 28 Registered Brothers</span>
         <span class="feature-chip">✓ 12 Cycles: Oct 2026 – Sep 2027</span>
         <span class="feature-chip">✓ Annual Shares: KES 30,000 (2,500 × 12)</span>
         <span class="feature-chip">✓ Annual Welfare: KES 14,640 (1,220 × 12)</span>
@@ -722,7 +722,7 @@
         </div>
 
         <div class="field">
-          <label for="loginMemberSelect">Select Member (27 Registered)</label>
+          <label id="loginMemberLabel" for="loginMemberSelect">Select Member (28 Registered)</label>
           <select id="loginMemberSelect"></select>
         </div>
 
@@ -947,7 +947,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "mabera_20_brothers_v4_12cycles";
+    const STORAGE_KEY = "mabera_20_brothers_v5_12cycles";
     const CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbzY3DUXwdtbORORAcFh2xZ5CEpR1uvLzL3eDtccwmjmXMbOSKCb8MbWVwLdO6W7tn6M/exec";
     const SECRETARY_MEMBER_NO = 2; // Isoe Wicliffe ONLY
     const SECRETARY_PIN = "2020";
@@ -1051,13 +1051,14 @@
       { no: 24, name: "Sheryl John", phone: "+254791172503", pin: "2026", location: "Mabera" },
       { no: 25, name: "Kelvin Marwa", phone: "+254710453454", pin: "2026", location: "Mabera" },
       { no: 26, name: "Charles Rioba", phone: "+254745363999", pin: "2026", location: "Mabera" },
-      { no: 27, name: "David Sasi", phone: "+254740567875", pin: "2026", location: "Mabera" }
+      { no: 27, name: "David Sasi", phone: "+254740567875", pin: "2026", location: "Mabera" },
+      { no: 28, name: "Steve Survayor", phone: "+254745076628", pin: "2026", location: "Mabera" }
     ];
 
     const OCT_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27]);
-    const NOV_SHARES_PAID = new Set([1,5,18]);
+    const NOV_SHARES_PAID = new Set([1,2,5,18]); // Isoe Wicliffe (#2) cleared Cycle 2 shares
     const OCT_WELFARE_PAID = new Set([1,2,3,4,5,6,8,9,10,11,13,15,16,18,20,23,27]);
-    const NOV_WELFARE_PAID = new Set([1,5,8,18]);
+    const NOV_WELFARE_PAID = new Set([1,2,3,5,8,16,17,18,20]); // Updated Cycle 2 welfare payments
 
     function normalizeMember(m) {
       return {
@@ -1104,11 +1105,25 @@
             if (m.no === 5 || m.no === 8) {
               welfare = 1420;
               note = "Paid 1,420";
+            } else if (m.no === 3) {
+              // Chacha Kigera paid 1,320 for Cycle 2 welfare + 900 spillover to Cycle 3
+              welfare = 1320;
+              note = "Cleared 1,320 (900 spillover to C3)";
             } else if (m.no === 18) {
+              // Matiko Hezekiah (Hezze) paid 1,220 for Cycle 2 welfare, BL 100 due to late payments
               welfare = 1220;
-              note = "Late";
+              note = "BL 100 (late payment)";
+            } else if (m.no === 2 || m.no === 16 || m.no === 17 || m.no === 20) {
+              welfare = 1320;
+              note = m.no === 2 ? "Cleared 1,320 · Shares Cleared" : "Cleared 1,320";
             } else {
               welfare = NOV_WELFARE_PAID.has(m.no) ? 1220 : 0;
+            }
+          } else if (c.id === "2026-12") {
+            if (m.no === 3) {
+              // Chacha Kigera 900 spillover from Cycle 2 to Cycle 3 welfare
+              welfare = 900;
+              note = "Spillover from Cycle 2";
             }
           }
 
@@ -1132,7 +1147,7 @@
     let state = loadState();
     let currentUser = null;
     let isSecretarySession = false;
-    let selectedCycleId = "2026-10";
+    let selectedCycleId = "2026-11";
     let matrixViewMode = "combined"; // "combined" | "shares" | "welfare"
     let quoteIndex = new Date().getDate() % BROTHERHOOD_QUOTES.length;
 
@@ -1646,6 +1661,11 @@
     }
 
     function populateDropdowns() {
+      const chip = document.getElementById("memberCountChip");
+      if (chip) chip.textContent = `✓ ${state.members.length} Registered Brothers`;
+      const lbl = document.getElementById("loginMemberLabel");
+      if (lbl) lbl.textContent = `Select Member (${state.members.length} Registered)`;
+
       filterLoginMembers();
       document.getElementById("offMember").innerHTML = state.members
         .map(m => `<option value="${m.no}">${m.no}. ${m.name}</option>`)
@@ -1910,8 +1930,10 @@
       });
 
       const cycleObj = CYCLES.find(c => c.id === selectedCycleId) || CYCLES[0];
+      const sharesTargetGroup = state.members.length * SHARES_TARGET;
+      const welfareTargetGroup = state.members.length * WELFARE_TARGET;
       document.getElementById("cycleTotalsBanner").textContent =
-        `${cycleObj.label} Collected: Shares KES ${cycleSharesSum.toLocaleString()} (Target 67,500) · Welfare KES ${cycleWelfareSum.toLocaleString()} (Target 32,940)`;
+        `${cycleObj.label} Collected: Shares KES ${cycleSharesSum.toLocaleString()} (Target ${sharesTargetGroup.toLocaleString()}) · Welfare KES ${cycleWelfareSum.toLocaleString()} (Target ${welfareTargetGroup.toLocaleString()})`;
 
       document.getElementById("visitationBody").innerHTML = state.visitation
         .map(v => `
@@ -1950,6 +1972,7 @@
       const welfare = Math.max(0, Number(document.getElementById("offWelfare").value || 0));
       const note = document.getElementById("offNote").value.trim();
 
+      if (!state.records[no]) state.records[no] = {};
       state.records[no][cycleId] = { shares, welfare, note };
       saveState();
       renderAll12CyclesMatrix();
@@ -1960,7 +1983,7 @@
 
     function resetPortalData() {
       if (!isSecretarySession) return;
-      if (!confirm("Reset all 12-cycle payment figures back to initial Oct/Nov 2026 records?")) return;
+      if (!confirm("Reset all 12-cycle payment figures back to initial Oct/Nov/Dec 2026 records?")) return;
       const keptLogo = state.groupLogo;
       state = buildDefaultState();
       state.groupLogo = keptLogo;
@@ -2003,8 +2026,8 @@
       });
       const text =
         `*20 BROTHERS – ${cycleObj.label}*\n` +
-        `Shares Cleared: ${sCleared}/27 (KES ${sTotal.toLocaleString()})\n` +
-        `Welfare Cleared: ${wCleared}/27 (KES ${wTotal.toLocaleString()})`;
+        `Shares Cleared: ${sCleared}/${state.members.length} (KES ${sTotal.toLocaleString()})\n` +
+        `Welfare Cleared: ${wCleared}/${state.members.length} (KES ${wTotal.toLocaleString()})`;
       navigator.clipboard?.writeText(text);
       showToast("Cycle summary copied!");
     }
@@ -2023,8 +2046,9 @@
     setInterval(() => syncFromCloud(true), 30000);
   </script>
   <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  } 
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
 </body>
 </html>
