@@ -9,7 +9,6 @@
     :root {
       --bg-deep: #04132B;
       --bg-mid: #082452;
-      --surface-solid: #0C2A5E;
       --ink-light: #F8FAFC;
       --ink-soft: #BAE6FD;
       --ink-dark: #0A1F44;
@@ -25,9 +24,7 @@
       --shadow-glow: 0 14px 36px rgba(2, 132, 199, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -43,13 +40,8 @@
       overflow-x: hidden;
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 14px 16px 44px;
-    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 14px 16px 44px; }
 
-    /* Top Poster Header */
     .poster-header {
       position: relative;
       background: linear-gradient(135deg, rgba(15, 52, 114, 0.94), rgba(7, 30, 69, 0.96));
@@ -58,18 +50,6 @@
       padding: 16px 18px;
       box-shadow: var(--shadow-glow);
       overflow: hidden;
-    }
-
-    .poster-header::before {
-      content: "";
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      right: -35px;
-      top: -45px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(125, 211, 252, 0.35), rgba(37, 99, 235, 0.05) 70%);
-      pointer-events: none;
     }
 
     .top-url-pill {
@@ -93,17 +73,12 @@
       gap: 14px;
     }
 
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand-lockup { display: flex; align-items: center; gap: 14px; }
 
-    /* Interactive Logo Container */
     .logo-slot {
       position: relative;
-      width: 72px;
-      height: 72px;
+      width: 74px;
+      height: 74px;
       border-radius: 20px;
       overflow: hidden;
       flex-shrink: 0;
@@ -113,25 +88,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .logo-slot.editable {
       cursor: pointer;
-      border-color: var(--gold);
     }
 
-    .logo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .logo-slot.editable { border-color: var(--gold); }
+    .logo-slot img { width: 100%; height: 100%; object-fit: cover; }
 
     .logo-edit-tag {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(4, 19, 43, 0.85);
+      bottom: 0; left: 0; right: 0;
+      background: rgba(4, 19, 43, 0.88);
       color: var(--gold);
       font-size: 9px;
       font-weight: 800;
@@ -144,25 +110,14 @@
       margin: 0;
       font-size: clamp(22px, 4vw, 32px);
       font-weight: 900;
-      letter-spacing: 0.4px;
       background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 48%, #7DD3FC 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
     }
 
-    .motto-line {
-      margin: 2px 0 0;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold);
-    }
+    .motto-line { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--gold); }
 
-    .nav-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .pill-badge {
       min-height: 42px;
@@ -178,31 +133,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(2, 8, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
-    .pill-badge:hover {
-      border-color: #FFFFFF;
-    }
-
-    .pill-badge.active {
-      background: linear-gradient(180deg, #38BDF8, #1D4ED8);
-      color: #FFFFFF;
-      border-color: #E0F2FE;
-    }
-
-    .pill-gold {
-      background: linear-gradient(180deg, #FDE047, #EAB308);
-      color: #0A1F44;
-      border-color: #FEF08A;
-    }
-
-    .pill-emerald {
-      background: linear-gradient(180deg, #34D399, #059669);
-      color: #04132B;
-      border-color: #A7F3D0;
-    }
+    .pill-badge.active { background: linear-gradient(180deg, #38BDF8, #1D4ED8); border-color: #E0F2FE; }
+    .pill-gold { background: linear-gradient(180deg, #FDE047, #EAB308); color: #0A1F44; border-color: #FEF08A; }
+    .pill-emerald { background: linear-gradient(180deg, #34D399, #059669); color: #04132B; border-color: #A7F3D0; }
 
     .export-bar {
       margin-top: 12px;
@@ -218,355 +153,127 @@
     }
 
     .btn {
-      min-height: 48px;
-      padding: 11px 18px;
+      min-height: 46px;
+      padding: 10px 16px;
       border-radius: var(--radius-sm);
       border: 1.5px solid rgba(125, 211, 252, 0.5);
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.12s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn-primary { background: linear-gradient(180deg, #38BDF8, #2563EB); color: #FFFFFF; }
+    .btn-secondary { background: rgba(15, 52, 114, 0.85); color: #E0F2FE; }
+    .btn-gold { background: linear-gradient(180deg, #FDE047, #F59E0B); color: #0A1F44; border-color: #FEF08A; }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 13px; border-radius: 10px; }
 
-    .btn-primary {
-      background: linear-gradient(180deg, #38BDF8, #2563EB);
-      color: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
-    }
-
-    .btn-secondary {
-      background: rgba(15, 52, 114, 0.85);
-      color: #E0F2FE;
-    }
-
-    .btn-gold {
-      background: linear-gradient(180deg, #FDE047, #F59E0B);
-      color: #0A1F44;
-      border-color: #FEF08A;
-    }
-
-    .btn-sm {
-      min-height: 38px;
-      padding: 6px 12px;
-      font-size: 13px;
-      border-radius: 10px;
-    }
-
-    /* Showcase Feature Box */
-    .showcase-box {
+    .showcase-box, .section-card {
       margin-top: 16px;
-      background: linear-gradient(145deg, rgba(16, 56, 122, 0.88), rgba(7, 27, 64, 0.94));
+      background: linear-gradient(145deg, rgba(16, 56, 122, 0.9), rgba(7, 27, 64, 0.96));
       border: 2px solid var(--border-glow);
-      border-radius: var(--radius-lg);
-      padding: 22px 20px;
-      box-shadow: var(--shadow-glow);
-    }
-
-    .feature-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 14px 0 16px;
-    }
-
-    .feature-chip {
-      background: rgba(6, 24, 58, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.4);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #E0F2FE;
-    }
-
-    /* Framed Cards */
-    .framed-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .framed-card {
-      background: linear-gradient(160deg, rgba(17, 59, 128, 0.84), rgba(6, 23, 56, 0.92));
-      border: 1.5px solid var(--border-glow);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: 0 10px 24px rgba(2, 8, 23, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    .clock-digits {
-      font-size: 24px;
-      font-weight: 900;
-      color: #FFFFFF;
-      letter-spacing: 0.5px;
-    }
-
-    .clock-sub {
-      font-size: 13px;
-      color: var(--ink-soft);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .quote-copy {
-      margin: 6px 0 0;
-      font-size: 14px;
-      font-style: italic;
-      color: #F0F9FF;
-      font-weight: 600;
-    }
-
-    /* Cycle Calendar Strip */
-    .cycle-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-top: 10px;
-    }
-
-    .cycle-btn {
-      flex: 0 0 auto;
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      background: rgba(6, 24, 58, 0.75);
-      color: var(--ink-soft);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .cycle-btn.active {
-      background: linear-gradient(180deg, #38BDF8, #2563EB);
-      color: #FFFFFF;
-      border-color: #FFFFFF;
-    }
-
-    /* Content Sections & Form Inputs */
-    .section-card {
-      margin-top: 16px;
-      background: rgba(9, 31, 70, 0.9);
-      border: 1.5px solid var(--border-glow);
       border-radius: var(--radius-lg);
       padding: 20px;
       box-shadow: var(--shadow-glow);
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
+    .feature-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 16px; }
+    .feature-chip {
+      background: rgba(6, 24, 58, 0.78);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      border-radius: 999px;
+      padding: 6px 14px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--ink-soft);
-      margin-bottom: 5px;
+      color: #E0F2FE;
     }
 
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid rgba(125, 211, 252, 0.45);
-      background: #06183A;
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 15px;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    /* Passport & Profile Box */
-    .profile-box {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 18px;
-      align-items: start;
-      background: rgba(6, 24, 58, 0.72);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+    .framed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+    .framed-card {
+      background: linear-gradient(160deg, rgba(17, 59, 128, 0.84), rgba(6, 23, 56, 0.92));
+      border: 1.5px solid var(--border-glow);
       border-radius: var(--radius-md);
       padding: 16px;
-      margin-bottom: 16px;
+    }
+
+    .clock-digits { font-size: 24px; font-weight: 900; color: #FFFFFF; }
+    .clock-sub { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+    .quote-copy { margin: 6px 0 0; font-size: 14px; font-style: italic; color: #F0F9FF; }
+
+    .cycle-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-top: 10px; }
+    .cycle-btn {
+      flex: 0 0 auto; min-height: 42px; padding: 8px 14px; border-radius: 12px;
+      border: 1px solid rgba(125, 211, 252, 0.35); background: rgba(6, 24, 58, 0.75);
+      color: var(--ink-soft); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .cycle-btn.active { background: linear-gradient(180deg, #38BDF8, #2563EB); color: #FFFFFF; border-color: #FFFFFF; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; min-height: 46px; padding: 10px 14px; border-radius: var(--radius-sm);
+      border: 1.5px solid rgba(125, 211, 252, 0.45); background: #06183A; color: #FFFFFF; font-size: 15px;
+    }
+
+    .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    .profile-box {
+      display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start;
+      background: rgba(6, 24, 58, 0.72); border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px;
     }
 
     .passport-slot {
-      width: 112px;
-      height: 134px;
-      border-radius: 14px;
-      border: 2px solid var(--blue-bright);
-      background: #04132B;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-soft);
+      width: 116px; height: 138px; border-radius: 14px; border: 2px solid var(--blue-bright);
+      background: #04132B; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 6px; font-size: 12px; font-weight: 700; color: var(--ink-soft);
     }
+    .passport-slot img { width: 100%; height: 100%; object-fit: cover; }
 
-    .passport-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .beneficiary-panel { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(125, 211, 252, 0.35); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+    .stat-tile { background: rgba(6, 24, 58, 0.78); border: 1px solid rgba(125, 211, 252, 0.38); border-radius: var(--radius-md); padding: 14px; }
+    .stat-title { font-size: 12px; color: var(--ink-soft); font-weight: 700; }
+    .stat-val { font-size: 21px; font-weight: 900; color: #FFFFFF; margin-top: 4px; }
 
-    .beneficiary-panel {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(125, 211, 252, 0.35);
-    }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid rgba(125, 211, 252, 0.35); }
+    table { width: 100%; border-collapse: collapse; min-width: 660px; background: #06183A; color: #F8FAFC; }
+    .matrix-table { min-width: 1120px; }
+    th { background: #0E316E; color: #E0F2FE; text-align: left; padding: 10px; font-size: 12px; white-space: nowrap; }
+    td { padding: 10px; border-bottom: 1px solid rgba(125, 211, 252, 0.14); font-size: 13px; white-space: nowrap; }
+    tr.me-row td { background: rgba(56, 189, 248, 0.16); color: #FFFFFF; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin: 14px 0 18px;
-    }
+    .cell-ok { color: var(--emerald); font-weight: 800; }
+    .cell-mid { color: var(--gold); font-weight: 800; }
+    .cell-zero { color: var(--ink-soft); opacity: 0.72; }
 
-    .stat-tile {
-      background: rgba(6, 24, 58, 0.78);
-      border: 1px solid rgba(125, 211, 252, 0.38);
-      border-radius: var(--radius-md);
-      padding: 14px;
-    }
-
-    .stat-title {
-      font-size: 12px;
-      color: var(--ink-soft);
-      font-weight: 700;
-    }
-
-    .stat-val {
-      font-size: 21px;
-      font-weight: 900;
-      color: #FFFFFF;
-      margin-top: 4px;
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 660px;
-      background: #06183A;
-      color: #F8FAFC;
-    }
-
-    .matrix-table {
-      min-width: 1120px;
-    }
-
-    th {
-      background: #0E316E;
-      color: #E0F2FE;
-      text-align: left;
-      padding: 10px 10px;
-      font-size: 12px;
-      border-bottom: 1px solid rgba(125, 211, 252, 0.3);
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 10px 10px;
-      border-bottom: 1px solid rgba(125, 211, 252, 0.14);
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    tr.me-row td {
-      background: rgba(56, 189, 248, 0.16);
-      color: #FFFFFF;
-    }
-
-    .cell-ok {
-      color: var(--emerald);
-      font-weight: 800;
-    }
-
-    .cell-mid {
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    .cell-zero {
-      color: var(--ink-soft);
-      opacity: 0.72;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
     .b-ok { background: rgba(52, 211, 153, 0.2); color: var(--emerald); }
     .b-mid { background: rgba(250, 204, 21, 0.2); color: var(--gold); }
     .b-due { background: rgba(251, 113, 133, 0.2); color: var(--rose); }
 
+    .status-line { margin-top: 10px; font-size: 12px; color: var(--ink-soft); font-weight: 600; }
+
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0284C7;
-      color: #FFFFFF;
-      border: 1px solid #BAE6FD;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 14px;
-      z-index: 1000;
-      display: none;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #0284C7; color: #FFFFFF; border: 1px solid #BAE6FD;
+      padding: 12px 20px; border-radius: 999px; font-weight: 800; font-size: 14px;
+      z-index: 1000; display: none; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     @media (max-width: 640px) {
-      .profile-box {
-        grid-template-columns: 1fr;
-        justify-items: center;
-      }
-      .profile-box > div:last-child {
-        width: 100%;
-      }
+      .profile-box { grid-template-columns: 1fr; justify-items: center; }
+      .profile-box > div:last-child { width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Top Poster Header with Secretary-Editable Logo Slot & Top Export Button -->
     <header class="poster-header">
       <div class="top-url-pill">https://isoewiki-cell.github.io/20-brothers-portal/</div>
       <div class="header-main">
@@ -584,20 +291,17 @@
           <button id="tab-profile" class="pill-badge" type="button" onclick="showSection('profile')">Profile & Beneficiaries</button>
           <button id="tab-overview" class="pill-badge" type="button" onclick="showSection('overview')">12 Cycles & Visitation</button>
           <button id="tab-secretary" class="pill-badge" type="button" onclick="showSection('secretary')">Secretary Console</button>
-          <button id="syncNowBtn" class="pill-badge" type="button" onclick="syncFromCloud(false)">Sync Now</button>
+          <button id="syncNowBtn" class="pill-badge" type="button" onclick="syncFromCloud(false, true)">Pull Cloud</button>
           <button id="exportMenuBtn" class="pill-badge pill-emerald" type="button" onclick="toggleExportMenu()">Export Report ▾</button>
           <button class="pill-badge pill-gold" type="button" onclick="copyWhatsAppInvite()">Share Link</button>
           <button id="logoutBtn" class="pill-badge hidden" type="button" onclick="logoutUser()">Log Out</button>
         </nav>
       </div>
 
-      <!-- Functional Export Drawer (Print / Save as PDF, Word .doc, CSV) -->
-      <div id="exportMenuDrawer" class="export-bar hidden" role="region" aria-label="Export Full Portal Reports">
+      <div id="exportMenuDrawer" class="export-bar hidden">
         <div>
           <strong style="color:#FFFFFF; font-size:13px;">Full Portal Report Extractor (Oct 2026 – Sep 2027)</strong>
-          <div style="font-size:12px; color:var(--ink-soft);">
-            Includes all members, 12-cycle shares & welfare totals, balances, beneficiaries & visitation order.
-          </div>
+          <div style="font-size:12px; color:var(--ink-soft);">Includes all 28 members, 12-cycle totals, balances, beneficiaries & visitation.</div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn btn-primary btn-sm" type="button" onclick="printFullReportPDF()">Print / Save PDF</button>
@@ -605,15 +309,16 @@
           <button class="btn btn-secondary btn-sm" type="button" onclick="downloadFullReportCSV()">Download CSV (.csv)</button>
         </div>
       </div>
+
+      <div id="syncStatusBar" class="status-line">Local storage active · Member #28 Steve Survayor loaded · Auto-overwrite disabled for safety.</div>
     </header>
 
-    <!-- Showcase Banner -->
     <section class="showcase-box">
       <h2 style="margin:0 0 6px; font-size:clamp(20px, 3vw, 26px); font-weight:900; color:#FFFFFF;">
         20 Brothers Limited – Mabera · 12-Cycle Full Year Portal
       </h2>
       <p style="margin:0; color:var(--ink-soft); font-size:14px;">
-        Complete 1-year tracking from <strong>October 2026 to September 2027 (12 Cycles)</strong>. Update your passport photo and welfare beneficiaries (Self, Wife, Children, Father & Mother).
+        Complete 1-year tracking from <strong>October 2026 to September 2027 (12 Cycles)</strong>. Sign in to update your passport photo and welfare beneficiaries.
       </p>
 
       <div class="feature-chips">
@@ -630,31 +335,22 @@
       </div>
     </section>
 
-    <!-- Live Date, Time & Daily Brotherhood Quote -->
-    <section class="framed-grid" aria-label="Date, Time and Quote of the Day">
+    <section class="framed-grid">
       <div class="framed-card">
-        <div style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:var(--blue-bright); text-transform:uppercase;">
-          Live Date & Time
-        </div>
-        <div id="liveClock" class="clock-digits" style="margin-top:4px;">--:--:--</div>
+        <div style="font-size:11px; font-weight:800; color:var(--blue-bright); text-transform:uppercase;">Live Date & Time</div>
+        <div id="liveClock" class="clock-digits">--:--:--</div>
         <div id="liveDate" class="clock-sub">Loading date...</div>
       </div>
-
       <div class="framed-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:var(--gold); text-transform:uppercase;">
-            Quote of the Day · Unity in Brotherhood
-          </span>
-          <button class="pill-badge" style="min-height:32px; padding:4px 10px; font-size:12px;" type="button" onclick="cycleQuote()">
-            Next Quote
-          </button>
+          <span style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase;">Quote of the Day</span>
+          <button class="pill-badge" style="min-height:32px; padding:4px 10px; font-size:12px;" type="button" onclick="cycleQuote()">Next Quote</button>
         </div>
         <p id="dailyQuoteText" class="quote-copy"></p>
       </div>
     </section>
 
-    <!-- 12-Cycle Calendar Strip (Oct 2026 – Sep 2027) -->
-    <section class="framed-card" style="margin-top:16px;" aria-label="12-Cycle Calendar">
+    <section class="framed-card" style="margin-top:16px;">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
         <strong style="color:#FFFFFF;">12-Cycle Calendar (October 2026 – September 2027)</strong>
         <span id="activeCycleNote" style="font-size:13px; color:var(--gold); font-weight:700;"></span>
@@ -662,16 +358,11 @@
       <div id="cycleCalendarStrip" class="cycle-strip"></div>
     </section>
 
-    <!-- FULL ALL-MEMBERS ACROSS ALL 12 CYCLES DASHBOARD MATRIX -->
-    <section id="dashboardAllCyclesSection" class="framed-card" style="margin-top:16px;" aria-label="All Members Across All 12 Cycles">
+    <section class="framed-card" style="margin-top:16px;">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <div>
-          <h2 style="margin:0; font-size:18px; font-weight:900; color:#FFFFFF;">
-            All Members Across All 12 Cycles (Oct 2026 – Sep 2027)
-          </h2>
-          <p id="dashboardMatrixStatus" style="margin:3px 0 0; font-size:12px; color:var(--ink-soft); font-weight:600;">
-            Showing all registered members across Cycles 1–12 · Annual target per member: Shares KES 30,000 · Welfare KES 14,640 · Combined KES 44,640
-          </p>
+          <h2 style="margin:0; font-size:18px; font-weight:900; color:#FFFFFF;">All Members Across All 12 Cycles</h2>
+          <p id="dashboardMatrixStatus" class="status-line" style="margin:3px 0 0;"></p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           <button id="btnModeCombined" class="pill-badge active" style="min-height:36px; padding:6px 12px; font-size:12px;" type="button" onclick="setMatrixViewMode('combined')">Combined</button>
@@ -679,78 +370,62 @@
           <button id="btnModeWelfare" class="pill-badge" style="min-height:36px; padding:6px 12px; font-size:12px;" type="button" onclick="setMatrixViewMode('welfare')">Welfare (1,220)</button>
         </div>
       </div>
-
       <div class="table-wrap">
         <table class="matrix-table">
-          <thead>
-            <tr id="all12MatrixHead"></tr>
-          </thead>
+          <thead><tr id="all12MatrixHead"></tr></thead>
           <tbody id="all12MatrixBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- Official M-Pesa Payment Accounts -->
-    <section class="framed-grid" aria-label="Official Payment Accounts">
+    <section class="framed-grid">
       <div class="framed-card">
         <span class="pill-badge" style="min-height:28px; padding:3px 10px; font-size:11px;">Shares Account</span>
         <h3 style="margin:8px 0 4px; color:#FFFFFF;">Paybill 522533 · Acc 8160773</h3>
-        <p style="margin:0; font-size:13px; color:var(--ink-soft);">
-          <strong>MABERA TWENTY BROTHERS LIMITED</strong> · KES 2,500 / cycle · <strong>KES 30,000 / year (12 cycles)</strong>
-        </p>
+        <p style="margin:0; font-size:13px; color:var(--ink-soft);"><strong>MABERA TWENTY BROTHERS LIMITED</strong> · KES 2,500/cycle · KES 30,000/yr</p>
       </div>
       <div class="framed-card">
         <span class="pill-badge" style="min-height:28px; padding:3px 10px; font-size:11px;">Welfare Account</span>
         <h3 style="margin:8px 0 4px; color:#FFFFFF;">Paybill 522533 · Acc 7968216</h3>
-        <p style="margin:0; font-size:13px; color:var(--ink-soft);">
-          <strong>MABERA TWENTY BROTHERS WELFARE</strong> · KES 1,220 / cycle · <strong>KES 14,640 / year (12 cycles)</strong>
-        </p>
+        <p style="margin:0; font-size:13px; color:var(--ink-soft);"><strong>MABERA TWENTY BROTHERS WELFARE</strong> · KES 1,220/cycle · KES 14,640/yr</p>
       </div>
     </section>
 
-    <!-- LOGIN SECTION -->
     <section id="sec-login" class="section-card">
       <div style="max-width:540px; margin:0 auto;">
         <h2 style="margin:0 0 4px; color:#FFFFFF;">Member & Secretary Sign In</h2>
         <p style="margin:0 0 16px; color:var(--ink-soft); font-size:14px;">
-          Sign in to manage your profile, passport photo, and welfare beneficiaries. Only the Secretary (<strong>Isoe Wicliffe</strong>) can update cycle records and upload the group logo.
+          Sign in to edit your passport photo and beneficiaries. Secretary <strong>Isoe Wicliffe</strong> (PIN <strong>2020</strong>) can update the logo and cycle payments.
         </p>
 
         <div class="field">
           <label for="loginSearch">Search Name or Phone</label>
-          <input id="loginSearch" type="text" placeholder="Type name or phone number..." oninput="filterLoginMembers()" />
+          <input id="loginSearch" type="text" placeholder="Type name or phone..." oninput="filterLoginMembers()" />
         </div>
-
         <div class="field">
           <label id="loginMemberLabel" for="loginMemberSelect">Select Member (28 Registered)</label>
           <select id="loginMemberSelect"></select>
         </div>
-
         <div class="field">
           <label for="loginPin">Access PIN (Member Default: 2026 | Secretary PIN: 2020)</label>
           <input id="loginPin" type="password" inputmode="numeric" placeholder="Enter PIN" />
         </div>
+        <button class="btn btn-primary" type="button" style="width:100%;" onclick="handleLogin()">Sign In to Portal</button>
 
-        <button class="btn btn-primary" type="button" style="width:100%;" onclick="handleLogin()">
-          Sign In to Portal
-        </button>
-
-        <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(125, 211, 252, 0.25); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(125,211,252,0.25); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
           <span style="font-size:13px; font-weight:700; color:var(--ink-soft);">Secretary Quick Access (PIN: 2020):</span>
           <button class="pill-badge pill-gold" type="button" onclick="quickSecretary()">Isoe Wicliffe (Secretary)</button>
         </div>
       </div>
     </section>
 
-    <!-- PROFILE, PASSPORT, BENEFICIARIES & 12-CYCLE LEDGER -->
     <section id="sec-profile" class="section-card hidden">
       <div class="profile-box">
         <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
           <div id="passportPreview" class="passport-slot">No Passport Photo</div>
-          <label class="pill-badge" for="passportInput" style="cursor:pointer;">
-            Upload Passport
-          </label>
+          <label class="pill-badge" for="passportInput" style="cursor:pointer;">Upload Passport</label>
           <input id="passportInput" type="file" accept="image/*" class="hidden" onchange="handlePassportUpload(event)" />
+          <button class="btn btn-secondary btn-sm" type="button" onclick="removePassportPhoto()">Remove Photo</button>
         </div>
 
         <div>
@@ -758,98 +433,45 @@
           <p id="profileDisplaySub" style="margin:4px 0 12px; font-size:14px; color:var(--ink-soft);"></p>
 
           <div class="form-grid-2">
-            <div class="field" style="margin:0;">
-              <label for="editName">Full Name (Self)</label>
-              <input id="editName" type="text" />
-            </div>
-            <div class="field" style="margin:0;">
-              <label for="editPhone">Phone Number</label>
-              <input id="editPhone" type="text" />
-            </div>
-            <div class="field" style="margin:0;">
-              <label for="editLocation">Sub-County / Ward / Residence</label>
-              <input id="editLocation" type="text" placeholder="e.g. Mabera, Migori" />
-            </div>
-            <div class="field" style="margin:0;">
-              <label for="editPin">Personal Login PIN</label>
-              <input id="editPin" type="text" inputmode="numeric" maxlength="8" />
-            </div>
+            <div class="field" style="margin:0;"><label for="editName">Full Name (Self)</label><input id="editName" type="text" /></div>
+            <div class="field" style="margin:0;"><label for="editPhone">Phone Number</label><input id="editPhone" type="text" /></div>
+            <div class="field" style="margin:0;"><label for="editLocation">Location</label><input id="editLocation" type="text" /></div>
+            <div class="field" style="margin:0;"><label for="editPin">Personal Login PIN</label><input id="editPin" type="text" inputmode="numeric" maxlength="8" /></div>
           </div>
 
-          <!-- Welfare Beneficiaries Section -->
           <div class="beneficiary-panel">
-            <h3 style="margin:0 0 10px; font-size:16px; color:var(--gold);">
-              Welfare Beneficiaries (Self, Wife, Kids & Biological Parents)
-            </h3>
+            <h3 style="margin:0 0 10px; font-size:16px; color:var(--gold);">Welfare Beneficiaries</h3>
             <div class="form-grid-2">
-              <div class="field" style="margin:0;">
-                <label for="benSelf">1. Self (Member Full Legal Name)</label>
-                <input id="benSelf" type="text" placeholder="Member's own name" />
-              </div>
-              <div class="field" style="margin:0;">
-                <label for="benWife">2. Wife / Spouse Full Name</label>
-                <input id="benWife" type="text" placeholder="Enter wife's full name" />
-              </div>
-              <div class="field" style="margin:0; grid-column: 1 / -1;">
-                <label for="benKids">3. Children's Full Names (Comma-separated)</label>
-                <input id="benKids" type="text" placeholder="e.g. Child One, Child Two, Child Three" />
-              </div>
-              <div class="field" style="margin:0;">
-                <label for="benFather">4. Biological Father's Full Name</label>
-                <input id="benFather" type="text" placeholder="Enter father's full name" />
-              </div>
-              <div class="field" style="margin:0;">
-                <label for="benMother">5. Biological Mother's Full Name</label>
-                <input id="benMother" type="text" placeholder="Enter mother's full name" />
-              </div>
+              <div class="field" style="margin:0;"><label for="benSelf">1. Self</label><input id="benSelf" type="text" /></div>
+              <div class="field" style="margin:0;"><label for="benWife">2. Wife / Spouse</label><input id="benWife" type="text" /></div>
+              <div class="field" style="margin:0; grid-column:1 / -1;"><label for="benKids">3. Children (comma-separated)</label><input id="benKids" type="text" /></div>
+              <div class="field" style="margin:0;"><label for="benFather">4. Biological Father</label><input id="benFather" type="text" /></div>
+              <div class="field" style="margin:0;"><label for="benMother">5. Biological Mother</label><input id="benMother" type="text" /></div>
             </div>
           </div>
 
-          <div style="margin-top:14px;">
+          <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;">
             <button class="btn btn-gold btn-sm" type="button" onclick="saveMemberProfile()">Save Profile & Beneficiaries</button>
           </div>
+          <div id="profileSaveStatus" class="status-line"></div>
         </div>
       </div>
 
-      <!-- Recalculated 12-Cycle Stats -->
       <div class="stats-grid">
-        <div class="stat-tile">
-          <div class="stat-title">12-Cycle Combined Target</div>
-          <div id="statTargetAll" class="stat-val">KES 44,640</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-title">Shares Paid (Target: 30,000)</div>
-          <div id="statSharesPaid" class="stat-val">KES 0</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-title">Welfare Paid (Target: 14,640)</div>
-          <div id="statWelfarePaid" class="stat-val">KES 0</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-title">Combined 12-Cycle Balance</div>
-          <div id="statBalanceDue" class="stat-val">KES 0</div>
-        </div>
+        <div class="stat-tile"><div class="stat-title">12-Cycle Combined Target</div><div id="statTargetAll" class="stat-val">KES 44,640</div></div>
+        <div class="stat-tile"><div class="stat-title">Shares Paid (30,000)</div><div id="statSharesPaid" class="stat-val">KES 0</div></div>
+        <div class="stat-tile"><div class="stat-title">Welfare Paid (14,640)</div><div id="statWelfarePaid" class="stat-val">KES 0</div></div>
+        <div class="stat-tile"><div class="stat-title">12-Cycle Balance</div><div id="statBalanceDue" class="stat-val">KES 0</div></div>
       </div>
 
-      <h3 style="margin:0 0 8px; color:#FFFFFF;">12-Cycle Statement (October 2026 – September 2027)</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Cycle</th>
-              <th>Shares (2,500)</th>
-              <th>Status</th>
-              <th>Welfare (1,220)</th>
-              <th>Status</th>
-              <th>Notes</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Cycle</th><th>Shares</th><th>Status</th><th>Welfare</th><th>Status</th><th>Notes</th></tr></thead>
           <tbody id="profileLedgerBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- GROUP 12 CYCLES & VISITATION -->
     <section id="sec-overview" class="section-card hidden">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
         <div>
@@ -858,22 +480,13 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <select id="overviewCycleSelect" onchange="syncCycleSelection(this.value)" style="min-height:42px; padding:6px 12px; border-radius:10px; border:1px solid rgba(125,211,252,0.45); background:#06183A; color:#FFFFFF;"></select>
-          <button class="btn btn-primary btn-sm" type="button" onclick="copyCycleSummary()">Copy Cycle Summary</button>
+          <button class="btn btn-primary btn-sm" type="button" onclick="copyCycleSummary()">Copy Summary</button>
         </div>
       </div>
 
       <div class="table-wrap" style="margin-bottom:18px;">
         <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Member</th>
-              <th>Phone</th>
-              <th>Shares</th>
-              <th>Welfare</th>
-              <th>Profile</th>
-            </tr>
-          </thead>
+          <thead><tr><th>#</th><th>Member</th><th>Phone</th><th>Shares</th><th>Welfare</th><th>Profile</th></tr></thead>
           <tbody id="overviewTableBody"></tbody>
         </table>
       </div>
@@ -881,64 +494,41 @@
       <h3 style="margin:0 0 8px; color:#FFFFFF;">Child Bearing Visitation Order</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Order</th>
-              <th>Brother</th>
-              <th>Status</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Order</th><th>Brother</th><th>Status</th></tr></thead>
           <tbody id="visitationBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- SECRETARY-ONLY CONSOLE (ISOE WICLIFFE ONLY) -->
     <section id="sec-secretary" class="section-card hidden">
       <div id="secretaryLockedNotice" style="background:rgba(251, 113, 133, 0.14); border:1px solid rgba(251, 113, 133, 0.45); color:#FFE4E6; padding:16px; border-radius:var(--radius-md);">
         <h3 style="margin:0 0 6px;">Secretary Access Only (Isoe Wicliffe)</h3>
-        <p style="margin:0 0 10px; font-size:14px;">
-          Only the Secretary, <strong>Isoe Wicliffe</strong> (Member #2), signed in with Secretary PIN <strong>2020</strong>, is authorized to update cycle shares & welfare payments or upload the <strong>20 Brothers</strong> logo.
-        </p>
-        <button class="btn btn-gold btn-sm" type="button" onclick="showSection('login')">Sign In as Secretary</button>
+        <p style="margin:0 0 10px; font-size:14px;">Sign in as <strong>Isoe Wicliffe</strong> (Member #2) with PIN <strong>2020</strong> to update the logo and cycle records.</p>
+        <button class="btn btn-gold btn-sm" type="button" onclick="quickSecretary()">Quick Sign In (PIN 2020)</button>
       </div>
 
       <div id="secretaryPanel" class="hidden">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
           <h2 style="margin:0; color:#FFFFFF;">Secretary Console · Isoe Wicliffe</h2>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn btn-gold btn-sm" type="button" onclick="triggerLogoUpload()">Upload / Change Group Logo</button>
+            <button class="btn btn-gold btn-sm" type="button" onclick="triggerLogoUpload()">Upload / Change Logo</button>
             <button class="btn btn-secondary btn-sm" type="button" onclick="resetGroupLogo()">Reset Emblem</button>
+            <button class="btn btn-primary btn-sm" type="button" onclick="pushToCloud('Manual cloud push', true)">Push to Cloud</button>
+            <button class="btn btn-secondary btn-sm" type="button" onclick="unregisterServiceWorkers()">Clear App Cache</button>
           </div>
         </div>
 
         <div class="form-grid-2">
-          <div class="field">
-            <label for="offMember">Member</label>
-            <select id="offMember"></select>
-          </div>
-          <div class="field">
-            <label for="offCycle">Cycle (12 Cycles: Oct 2026 – Sep 2027)</label>
-            <select id="offCycle"></select>
-          </div>
-          <div class="field">
-            <label for="offShares">Shares Paid (KES · Target 2,500)</label>
-            <input id="offShares" type="number" min="0" step="50" value="2500" />
-          </div>
-          <div class="field">
-            <label for="offWelfare">Welfare Paid (KES · Target 1,220)</label>
-            <input id="offWelfare" type="number" min="0" step="10" value="1220" />
-          </div>
+          <div class="field"><label for="offMember">Member</label><select id="offMember"></select></div>
+          <div class="field"><label for="offCycle">Cycle</label><select id="offCycle"></select></div>
+          <div class="field"><label for="offShares">Shares Paid (KES)</label><input id="offShares" type="number" min="0" step="50" value="2500" /></div>
+          <div class="field"><label for="offWelfare">Welfare Paid (KES)</label><input id="offWelfare" type="number" min="0" step="10" value="1220" /></div>
         </div>
-
-        <div class="field">
-          <label for="offNote">Status / Note</label>
-          <input id="offNote" type="text" placeholder="e.g. Cleared, Partial BL 720, Late" />
-        </div>
+        <div class="field"><label for="offNote">Status / Note</label><input id="offNote" type="text" placeholder="e.g. Cleared, Spillover, BL 100" /></div>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button class="btn btn-primary" type="button" onclick="saveSecretaryUpdate()">Save & Clear Cycle Payment</button>
-          <button class="btn btn-secondary" type="button" onclick="resetPortalData()">Reset Default 12-Cycle Data</button>
+          <button class="btn btn-primary" type="button" onclick="saveSecretaryUpdate()">Save Cycle Payment</button>
+          <button class="btn btn-secondary" type="button" onclick="resetPortalData()">Reset Default 28-Member Data</button>
         </div>
       </div>
     </section>
@@ -947,68 +537,20 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "mabera_20_brothers_v5_12cycles";
+    const STORAGE_KEY = "mabera_20_brothers_v7_28members";
     const CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbzY3DUXwdtbORORAcFh2xZ5CEpR1uvLzL3eDtccwmjmXMbOSKCb8MbWVwLdO6W7tn6M/exec";
-    const SECRETARY_MEMBER_NO = 2; // Isoe Wicliffe ONLY
+    const SECRETARY_MEMBER_NO = 2;
     const SECRETARY_PIN = "2020";
     const SHARES_TARGET = 2500;
     const WELFARE_TARGET = 1220;
-
-    async function syncFromCloud(silent = false) {
-      if (!CLOUD_SYNC_URL || CLOUD_SYNC_URL.includes("PASTE_YOUR_")) {
-        if (!silent) showToast("Set CLOUD_SYNC_URL first to pull from cloud.");
-        return;
-      }
-      try {
-        const res = await fetch(`${CLOUD_SYNC_URL}?action=load&t=${Date.now()}`, { cache: "no-store" });
-        const data = await res.json();
-        if (data && data.ok && data.state) {
-          state = {
-            ...state,
-            ...data.state,
-            members: (data.state.members || state.members).map(normalizeMember)
-          };
-          if (currentUser) {
-            const refreshedMe = state.members.find(m => m.no === currentUser.no);
-            if (refreshedMe) currentUser = normalizeMember(refreshedMe);
-          }
-          saveState(state);
-          populateDropdowns();
-          renderLogoSlot();
-          renderAll12CyclesMatrix();
-          renderProfile();
-          renderOverview();
-          if (!silent) showToast("Synced latest records from cloud!");
-        }
-      } catch (err) {
-        if (!silent) showToast("Cloud sync offline — showing saved local copy.");
-      }
-    }
-
-    async function pushToCloud(label = "Updated") {
-      if (!CLOUD_SYNC_URL || CLOUD_SYNC_URL.includes("PASTE_YOUR_")) return;
-      try {
-        await fetch(CLOUD_SYNC_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "save", updatedAt: new Date().toISOString(), state })
-        });
-        showToast(`${label} & synced to cloud!`);
-      } catch (err) {
-        showToast(`${label} locally (cloud sync pending).`);
-      }
-    }
 
     const BROTHERHOOD_QUOTES = [
       "“Iron sharpens iron, and one brother sharpens another when we stand shoulder to shoulder.”",
       "“Alone we move fast; together in brotherhood we build a legacy that lasts generations.”",
       "“True brotherhood is measured not only when the table is full, but when we carry one another’s weight.”",
-      "“Shared purpose turns twenty individual steps into one unstoppable stride forward.”",
-      "“Respect in counsel, patience in seasons, and loyalty in action keep brotherhood strong.”"
+      "“Shared purpose turns twenty individual steps into one unstoppable stride forward.”"
     ];
 
-    // 12 Complete Cycles: October 2026 to September 2027
     const CYCLES = [
       { id: "2026-10", label: "Cycle 1 · Oct 2026", short: "C1 · Oct 26", deadline: "Deadline: Oct 10, 2026" },
       { id: "2026-11", label: "Cycle 2 · Nov 2026", short: "C2 · Nov 26", deadline: "Deadline: Dec 10, 2026" },
@@ -1055,22 +597,16 @@
       { no: 28, name: "Steve Survayor", phone: "+254745076628", pin: "2026", location: "Mabera" }
     ];
 
-    const OCT_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27]);
-    const NOV_SHARES_PAID = new Set([1,2,5,18]); // Isoe Wicliffe (#2) cleared Cycle 2 shares
-    const OCT_WELFARE_PAID = new Set([1,2,3,4,5,6,8,9,10,11,13,15,16,18,20,23,27]);
-    const NOV_WELFARE_PAID = new Set([1,2,3,5,8,16,17,18,20]); // Updated Cycle 2 welfare payments
+    const OCT_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27,28]);
+    const NOV_SHARES_PAID = new Set([1,2,5,18]);
+    const OCT_WELFARE_PAID = new Set([1,2,3,4,5,6,8,9,10,11,13,15,16,18,20,23,27,28]);
+    const NOV_WELFARE_PAID = new Set([1,2,3,5,8,16,17,18,20]);
 
     function normalizeMember(m) {
       return {
         location: "Mabera",
         passportPhoto: "",
-        beneficiaries: {
-          self: m.name || "",
-          wife: "",
-          kids: "",
-          father: "",
-          mother: ""
-        },
+        beneficiaries: { self: m.name || "", wife: "", kids: "", father: "", mother: "" },
         ...m,
         beneficiaries: {
           self: (m.beneficiaries && m.beneficiaries.self) || m.name || "",
@@ -1082,56 +618,52 @@
       };
     }
 
+    function ensureMember28AndUpdates(targetState) {
+      const members = (targetState.members || []).map(normalizeMember);
+      if (!members.some(m => m.no === 28)) {
+        members.push(normalizeMember({ no: 28, name: "Steve Survayor", phone: "+254745076628", pin: "2026", location: "Mabera" }));
+      }
+      members.sort((a, b) => a.no - b.no);
+      targetState.members = members;
+
+      const records = targetState.records || {};
+      if (!records[28]) records[28] = {};
+      CYCLES.forEach(c => {
+        if (!records[28][c.id]) records[28][c.id] = { shares: 0, welfare: 0, note: "" };
+      });
+      records[28]["2026-10"] = { shares: 2500, welfare: 1220, note: "Cleared C1" };
+      targetState.records = records;
+      return targetState;
+    }
+
     function buildDefaultState() {
       const records = {};
       const members = INITIAL_MEMBERS.map(normalizeMember);
       members.forEach(m => {
         records[m.no] = {};
         CYCLES.forEach(c => {
-          let shares = 0;
-          let welfare = 0;
-          let note = "";
-
+          let shares = 0, welfare = 0, note = "";
           if (c.id === "2026-10") {
             shares = OCT_SHARES_PAID.has(m.no) ? 2500 : 0;
-            if (m.no === 7) {
-              welfare = 500;
-              note = "Half Cleared (BL 720)";
-            } else {
-              welfare = OCT_WELFARE_PAID.has(m.no) ? 1220 : 0;
-            }
+            if (m.no === 7) { welfare = 500; note = "Half Cleared (BL 720)"; }
+            else { welfare = OCT_WELFARE_PAID.has(m.no) ? 1220 : 0; if (m.no === 28) note = "Cleared C1"; }
           } else if (c.id === "2026-11") {
             shares = NOV_SHARES_PAID.has(m.no) ? 2500 : 0;
-            if (m.no === 5 || m.no === 8) {
-              welfare = 1420;
-              note = "Paid 1,420";
-            } else if (m.no === 3) {
-              // Chacha Kigera paid 1,320 for Cycle 2 welfare + 900 spillover to Cycle 3
-              welfare = 1320;
-              note = "Cleared 1,320 (900 spillover to C3)";
-            } else if (m.no === 18) {
-              // Matiko Hezekiah (Hezze) paid 1,220 for Cycle 2 welfare, BL 100 due to late payments
-              welfare = 1220;
-              note = "BL 100 (late payment)";
-            } else if (m.no === 2 || m.no === 16 || m.no === 17 || m.no === 20) {
-              welfare = 1320;
-              note = m.no === 2 ? "Cleared 1,320 · Shares Cleared" : "Cleared 1,320";
-            } else {
-              welfare = NOV_WELFARE_PAID.has(m.no) ? 1220 : 0;
-            }
-          } else if (c.id === "2026-12") {
-            if (m.no === 3) {
-              // Chacha Kigera 900 spillover from Cycle 2 to Cycle 3 welfare
-              welfare = 900;
-              note = "Spillover from Cycle 2";
-            }
+            if (m.no === 5 || m.no === 8) { welfare = 1420; note = "Paid 1,420"; }
+            else if (m.no === 3) { welfare = 1320; note = "Cleared 1,320 (900 spillover to C3)"; }
+            else if (m.no === 18) { welfare = 1220; note = "BL 100 (late payment)"; }
+            else if (m.no === 2 || m.no === 16 || m.no === 17 || m.no === 20) {
+              welfare = 1320; note = m.no === 2 ? "Cleared 1,320 · Shares Cleared" : "Cleared 1,320";
+            } else { welfare = NOV_WELFARE_PAID.has(m.no) ? 1220 : 0; }
+          } else if (c.id === "2026-12" && m.no === 3) {
+            welfare = 900; note = "Spillover from Cycle 2";
           }
-
           records[m.no][c.id] = { shares, welfare, note };
         });
       });
 
       return {
+        updatedAt: new Date().toISOString(),
         groupLogo: "",
         members,
         records,
@@ -1148,29 +680,31 @@
     let currentUser = null;
     let isSecretarySession = false;
     let selectedCycleId = "2026-11";
-    let matrixViewMode = "combined"; // "combined" | "shares" | "welfare"
+    let matrixViewMode = "combined";
     let quoteIndex = new Date().getDate() % BROTHERHOOD_QUOTES.length;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          parsed.members = parsed.members.map(normalizeMember);
+          const parsed = ensureMember28AndUpdates(JSON.parse(raw));
           return parsed;
         }
       } catch (e) {}
-      const fresh = buildDefaultState();
+      const fresh = ensureMember28AndUpdates(buildDefaultState());
       saveState(fresh);
       return fresh;
     }
 
     function saveState(customState) {
       const target = customState || state;
+      target.updatedAt = new Date().toISOString();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(target));
+        return true;
       } catch (e) {
-        showToast("Storage limit reached—use a smaller image.");
+        showToast("Image too large for browser storage—try a smaller photo.");
+        return false;
       }
     }
 
@@ -1179,304 +713,122 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 2800);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3000);
     }
 
-    /* Full Report Builder (Print/PDF, Word .doc, CSV) */
-    function toggleExportMenu() {
-      document.getElementById("exportMenuDrawer").classList.toggle("hidden");
+    function setSyncStatus(msg) {
+      const el = document.getElementById("syncStatusBar");
+      if (el) el.textContent = msg;
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    async function syncFromCloud(silent = true, forcePull = false) {
+      if (!CLOUD_SYNC_URL || CLOUD_SYNC_URL.includes("PASTE_YOUR_")) return;
+      try {
+        const res = await fetch(`${CLOUD_SYNC_URL}?action=load&t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (!data || !data.ok || !data.state) return;
 
-    function buildFullReportData() {
-      const yearSharesTarget = CYCLES.length * SHARES_TARGET;     // 30,000
-      const yearWelfareTarget = CYCLES.length * WELFARE_TARGET;   // 14,640
-      const yearCombinedTarget = yearSharesTarget + yearWelfareTarget; // 44,640
+        const cloudState = ensureMember28AndUpdates(data.state);
+        const cloudTime = Date.parse(cloudState.updatedAt || 0) || 0;
+        const localTime = Date.parse(state.updatedAt || 0) || 0;
 
-      let groupSharesPaid = 0;
-      let groupWelfarePaid = 0;
+        // Prevent stale cloud snapshots from wiping newer local edits unless Secretary explicitly pulls
+        if (!forcePull && cloudTime <= localTime) {
+          setSyncStatus(`Local edits are newer (${new Date(state.updatedAt || Date.now()).toLocaleTimeString()}).`);
+          return;
+        }
 
-      const memberRows = state.members.map(m => {
-        const ben = normalizeMember(m).beneficiaries;
-        let sPaid = 0;
-        let wPaid = 0;
-
-        const cycleBreakdown = CYCLES.map(c => {
-          const rec = (state.records[m.no] && state.records[m.no][c.id]) || { shares: 0, welfare: 0, note: "" };
-          const s = Number(rec.shares || 0);
-          const w = Number(rec.welfare || 0);
-          sPaid += s;
-          wPaid += w;
-          return {
-            cycle: c,
-            shares: s,
-            welfare: w,
-            combined: s + w,
-            note: rec.note || ""
-          };
+        // Preserve local logo/passports if cloud copy doesn't have them
+        const mergedLogo = cloudState.groupLogo || state.groupLogo || "";
+        const localByNo = Object.fromEntries((state.members || []).map(m => [m.no, m]));
+        cloudState.members = (cloudState.members || []).map(m => {
+          const norm = normalizeMember(m);
+          const loc = localByNo[norm.no];
+          if (!norm.passportPhoto && loc && loc.passportPhoto) norm.passportPhoto = loc.passportPhoto;
+          if (!norm.beneficiaries.wife && loc && loc.beneficiaries.wife) norm.beneficiaries = loc.beneficiaries;
+          return norm;
         });
+        cloudState.groupLogo = mergedLogo;
 
-        groupSharesPaid += sPaid;
-        groupWelfarePaid += wPaid;
-        const combinedPaid = sPaid + wPaid;
-        const balance = Math.max(0, yearCombinedTarget - combinedPaid);
-
-        return {
-          member: normalizeMember(m),
-          ben,
-          cycleBreakdown,
-          sPaid,
-          wPaid,
-          combinedPaid,
-          balance
-        };
-      });
-
-      const groupCombinedPaid = groupSharesPaid + groupWelfarePaid;
-      const groupCombinedTarget = state.members.length * yearCombinedTarget;
-      const groupBalance = Math.max(0, groupCombinedTarget - groupCombinedPaid);
-
-      return {
-        generatedAt: new Date().toLocaleString(),
-        yearSharesTarget,
-        yearWelfareTarget,
-        yearCombinedTarget,
-        memberRows,
-        groupSharesPaid,
-        groupWelfarePaid,
-        groupCombinedPaid,
-        groupBalance
-      };
-    }
-
-    function buildReportHtmlDocument(report, autoPrint) {
-      const matrixHeaders = CYCLES.map(c => `<th>${escapeHtml(c.short)}</th>`).join("");
-      const matrixRows = report.memberRows.map(row => {
-        const cells = row.cycleBreakdown
-          .map(cb => `<td>${cb.combined > 0 ? cb.combined.toLocaleString() : "0"}</td>`)
-          .join("");
-        return `
-          <tr>
-            <td>${row.member.no}</td>
-            <td><strong>${escapeHtml(row.member.name)}</strong></td>
-            <td>${escapeHtml(row.member.phone)}</td>
-            ${cells}
-            <td>KES ${row.sPaid.toLocaleString()}</td>
-            <td>KES ${row.wPaid.toLocaleString()}</td>
-            <td><strong>KES ${row.combinedPaid.toLocaleString()}</strong></td>
-            <td>KES ${row.balance.toLocaleString()}</td>
-          </tr>
-        `;
-      }).join("");
-
-      const beneficiaryRows = report.memberRows.map(row => `
-        <tr>
-          <td>${row.member.no}</td>
-          <td><strong>${escapeHtml(row.member.name)}</strong></td>
-          <td>${escapeHtml(row.ben.self || row.member.name)}</td>
-          <td>${escapeHtml(row.ben.wife || "-")}</td>
-          <td>${escapeHtml(row.ben.kids || "-")}</td>
-          <td>${escapeHtml(row.ben.father || "-")}</td>
-          <td>${escapeHtml(row.ben.mother || "-")}</td>
-        </tr>
-      `).join("");
-
-      const visitationRows = state.visitation.map(v => `
-        <tr>
-          <td>${v.order}</td>
-          <td>${escapeHtml(v.name)}</td>
-          <td>${escapeHtml(v.status)}</td>
-        </tr>
-      `).join("");
-
-      return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>20 Brothers Limited – Mabera Full 12-Cycle Report</title>
-  <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #0F172A; margin: 24px; line-height: 1.45; }
-    h1 { margin: 0 0 4px; font-size: 22px; color: #0A1F44; }
-    h2 { margin: 22px 0 8px; font-size: 16px; color: #0A1F44; border-bottom: 1.5px solid #CBD5E1; padding-bottom: 4px; }
-    .meta { font-size: 12px; color: #334155; margin-bottom: 14px; }
-    .summary-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-    .sum-box { border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 14px; min-width: 170px; background: #F8FAFC; }
-    .sum-lbl { font-size: 11px; color: #475569; font-weight: 700; }
-    .sum-num { font-size: 16px; font-weight: 900; color: #0F172A; margin-top: 2px; }
-    table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
-    th, td { border: 1px solid #CBD5E1; padding: 5px 6px; text-align: left; }
-    th { background: #E2E8F0; color: #0F172A; font-weight: 800; }
-    .toolbar { margin-bottom: 14px; display: flex; gap: 8px; }
-    .toolbar button { padding: 8px 14px; font-weight: 700; cursor: pointer; border-radius: 6px; border: 1px solid #0F172A; background: #0F172A; color: #FFFFFF; }
-    @media print { .toolbar { display: none; } body { margin: 10px; } }
-  </style>
-</head>
-<body>
-  <div class="toolbar">
-    <button type="button" onclick="window.print()">Print / Save as PDF</button>
-  </div>
-  <h1>20 Brothers Limited – Mabera · Full 12-Cycle Report</h1>
-  <div class="meta">
-    Period: <strong>October 2026 – September 2027 (12 Cycles)</strong> · Generated: <strong>${escapeHtml(report.generatedAt)}</strong><br/>
-    Targets/Member/Year: Shares KES 30,000 (2,500 × 12) · Welfare KES 14,640 (1,220 × 12) · Combined KES 44,640<br/>
-    Accounts: Shares Paybill 522533 Acc 8160773 · Welfare Paybill 522533 Acc 7968216
-  </div>
-
-  <div class="summary-grid">
-    <div class="sum-box"><div class="sum-lbl">Registered Members</div><div class="sum-num">${state.members.length}</div></div>
-    <div class="sum-box"><div class="sum-lbl">Group Shares Paid</div><div class="sum-num">KES ${report.groupSharesPaid.toLocaleString()}</div></div>
-    <div class="sum-box"><div class="sum-lbl">Group Welfare Paid</div><div class="sum-num">KES ${report.groupWelfarePaid.toLocaleString()}</div></div>
-    <div class="sum-box"><div class="sum-lbl">Group Combined Paid</div><div class="sum-num">KES ${report.groupCombinedPaid.toLocaleString()}</div></div>
-    <div class="sum-box"><div class="sum-lbl">Group Remaining Balance</div><div class="sum-num">KES ${report.groupBalance.toLocaleString()}</div></div>
-  </div>
-
-  <h2>1. All Members Across All 12 Cycles (Combined Paid per Cycle)</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>#</th><th>Member</th><th>Phone</th>${matrixHeaders}<th>Shares Paid</th><th>Welfare Paid</th><th>Total Paid</th><th>Balance</th>
-      </tr>
-    </thead>
-    <tbody>${matrixRows}</tbody>
-  </table>
-
-  <h2>2. Welfare Beneficiaries Register</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>#</th><th>Member</th><th>Self</th><th>Wife / Spouse</th><th>Children</th><th>Father</th><th>Mother</th>
-      </tr>
-    </thead>
-    <tbody>${beneficiaryRows}</tbody>
-  </table>
-
-  <h2>3. Child Bearing Visitation Order</h2>
-  <table>
-    <thead>
-      <tr><th>Order</th><th>Brother</th><th>Status</th></tr>
-    </thead>
-    <tbody>${visitationRows}</tbody>
-  </table>
-  ${autoPrint ? "<script>window.onload = function(){ setTimeout(function(){ window.print(); }, 200); };<\/script>" : ""}
-</body>
-</html>`;
-    }
-
-    function printFullReportPDF() {
-      const report = buildFullReportData();
-      const win = window.open("", "_blank");
-      if (!win) {
-        showToast("Allow pop-ups to open the printable PDF report.");
-        return;
+        state = ensureMember28AndUpdates(cloudState);
+        if (currentUser) {
+          const refreshed = state.members.find(m => m.no === currentUser.no);
+          if (refreshed) currentUser = normalizeMember(refreshed);
+        }
+        saveState(state);
+        refreshAllUI();
+        setSyncStatus(`Pulled cloud records (${new Date().toLocaleTimeString()}).`);
+        if (!silent) showToast("Pulled records from cloud.");
+      } catch (err) {
+        setSyncStatus("Cloud offline — using saved local records.");
+        if (!silent) showToast("Cloud sync offline.");
       }
-      win.document.write(buildReportHtmlDocument(report, true));
-      win.document.close();
-      win.focus();
-      showToast("Printable / PDF report opened!");
     }
 
-    function downloadFullReportWord() {
-      const report = buildFullReportData();
-      const docHtml = buildReportHtmlDocument(report, false);
-      const blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "20-brothers-12-cycle-full-report.doc";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Word report (.doc) downloaded!");
+    async function pushToCloud(label = "Updated", showMsg = false) {
+      if (!CLOUD_SYNC_URL || CLOUD_SYNC_URL.includes("PASTE_YOUR_")) return;
+      try {
+        await fetch(CLOUD_SYNC_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "save", updatedAt: state.updatedAt || new Date().toISOString(), state })
+        });
+        setSyncStatus(`${label} · Pushed to cloud at ${new Date().toLocaleTimeString()}.`);
+        if (showMsg) showToast(`${label} & pushed to cloud!`);
+      } catch (err) {
+        setSyncStatus(`${label} · Saved locally (cloud push pending).`);
+        if (showMsg) showToast(`${label} locally.`);
+      }
     }
 
-    function downloadFullReportCSV() {
-      const report = buildFullReportData();
-      const headers = [
-        "No", "Member", "Phone", "Location",
-        ...CYCLES.map(c => `${c.label} Shares`),
-        ...CYCLES.map(c => `${c.label} Welfare`),
-        "12-Cycle Shares Paid", "12-Cycle Welfare Paid", "12-Cycle Combined Paid", "12-Cycle Balance",
-        "Beneficiary Self", "Wife", "Children", "Father", "Mother"
-      ];
-      const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    async function unregisterServiceWorkers() {
+      if (!("serviceWorker" in navigator)) return;
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+      if (window.caches) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      showToast("Cache cleared. Reloading...");
+      setTimeout(() => location.reload(true), 600);
+    }
 
-      const lines = [
-        headers.map(csvCell).join(","),
-        ...report.memberRows.map(row => {
-          const sVals = row.cycleBreakdown.map(cb => cb.shares);
-          const wVals = row.cycleBreakdown.map(cb => cb.welfare);
-          return [
-            row.member.no,
-            row.member.name,
-            row.member.phone,
-            row.member.location,
-            ...sVals,
-            ...wVals,
-            row.sPaid,
-            row.wPaid,
-            row.combinedPaid,
-            row.balance,
-            row.ben.self,
-            row.ben.wife,
-            row.ben.kids,
-            row.ben.father,
-            row.ben.mother
-          ].map(csvCell).join(",");
-        })
-      ];
-
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "20-brothers-12-cycle-full-report.csv";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("CSV report (.csv) downloaded!");
+    function compressImageToDataUrl(file, maxSide, quality, cb) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     function renderLogoSlot() {
       const slot = document.getElementById("logoSlot");
       slot.classList.toggle("editable", isSecretarySession);
-
       const defaultSvg = `
-        <svg width="64" height="64" viewBox="0 0 72 72" fill="none" aria-label="20 Brothers Emblem">
-          <defs>
-            <linearGradient id="silverShine" x1="18" y1="14" x2="54" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="55%" stop-color="#BAE6FD"/>
-              <stop offset="100%" stop-color="#38BDF8"/>
-            </linearGradient>
-          </defs>
+        <svg width="64" height="64" viewBox="0 0 72 72" fill="none">
           <circle cx="36" cy="36" r="27" stroke="#E0F2FE" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7"/>
-          <text x="36" y="40" text-anchor="middle" fill="url(#silverShine)" font-family="system-ui, sans-serif" font-size="25" font-weight="900">20</text>
-          <text x="36" y="54" text-anchor="middle" fill="#FDE047" font-family="system-ui, sans-serif" font-size="8" font-weight="900" letter-spacing="1">BROTHERS</text>
-        </svg>
-      `;
-
-      const imgHtml = state.groupLogo
-        ? `<img src="${state.groupLogo}" alt="20 Brothers Official Logo" />`
-        : defaultSvg;
-
+          <text x="36" y="40" text-anchor="middle" fill="#BAE6FD" font-family="system-ui, sans-serif" font-size="25" font-weight="900">20</text>
+          <text x="36" y="54" text-anchor="middle" fill="#FDE047" font-family="system-ui, sans-serif" font-size="8" font-weight="900">BROTHERS</text>
+        </svg>`;
+      const imgHtml = state.groupLogo ? `<img src="${state.groupLogo}" alt="20 Brothers Logo" />` : defaultSvg;
       const badgeHtml = isSecretarySession ? `<span class="logo-edit-tag">EDIT LOGO</span>` : "";
       slot.innerHTML = imgHtml + badgeHtml;
     }
 
     function triggerLogoUpload() {
       if (!isSecretarySession) {
-        showToast("Only Secretary Isoe Wicliffe (PIN 2020) can upload the group logo.");
+        showToast("Sign in as Secretary Isoe Wicliffe (PIN 2020) to change the logo.");
         return;
       }
       document.getElementById("logoFileInput").click();
@@ -1486,27 +838,15 @@
       if (!isSecretarySession) return;
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          const maxSide = 320;
-          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          state.groupLogo = canvas.toDataURL("image/png");
-          saveState();
+      compressImageToDataUrl(file, 260, 0.8, dataUrl => {
+        state.groupLogo = dataUrl;
+        if (saveState()) {
           renderLogoSlot();
-          pushToCloud("20 Brothers official logo updated");
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+          showToast("20 Brothers logo updated!");
+          pushToCloud("Logo updated", false);
+        }
+      });
+      event.target.value = "";
     }
 
     function resetGroupLogo() {
@@ -1514,163 +854,85 @@
       state.groupLogo = "";
       saveState();
       renderLogoSlot();
-      pushToCloud("Logo reset to default emblem");
+      showToast("Logo reset to default.");
+      pushToCloud("Logo reset", false);
     }
 
     function updateClockAndDate() {
       const now = new Date();
-      document.getElementById("liveClock").textContent = now.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-      document.getElementById("liveDate").textContent = now.toLocaleDateString(undefined, {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric"
-      });
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      document.getElementById("liveDate").textContent = now.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
     }
 
-    function renderQuote() {
-      document.getElementById("dailyQuoteText").textContent = BROTHERHOOD_QUOTES[quoteIndex];
-    }
-
-    function cycleQuote() {
-      quoteIndex = (quoteIndex + 1) % BROTHERHOOD_QUOTES.length;
-      renderQuote();
-    }
+    function renderQuote() { document.getElementById("dailyQuoteText").textContent = BROTHERHOOD_QUOTES[quoteIndex]; }
+    function cycleQuote() { quoteIndex = (quoteIndex + 1) % BROTHERHOOD_QUOTES.length; renderQuote(); }
 
     function renderCycleCalendar() {
-      const strip = document.getElementById("cycleCalendarStrip");
-      strip.innerHTML = CYCLES.map(c => `
-        <button class="cycle-btn ${c.id === selectedCycleId ? "active" : ""}" type="button" onclick="syncCycleSelection('${c.id}')">
-          ${c.label}
-        </button>
-      `).join("");
-
+      document.getElementById("cycleCalendarStrip").innerHTML = CYCLES.map(c =>
+        `<button class="cycle-btn ${c.id === selectedCycleId ? "active" : ""}" type="button" onclick="syncCycleSelection('${c.id}')">${c.label}</button>`
+      ).join("");
       const active = CYCLES.find(c => c.id === selectedCycleId) || CYCLES[0];
       document.getElementById("activeCycleNote").textContent = `${active.label} · ${active.deadline}`;
       const sel = document.getElementById("overviewCycleSelect");
       if (sel) sel.value = selectedCycleId;
     }
 
-    function syncCycleSelection(cycleId) {
-      selectedCycleId = cycleId;
-      renderCycleCalendar();
-      renderOverview();
-    }
+    function syncCycleSelection(cycleId) { selectedCycleId = cycleId; renderCycleCalendar(); renderOverview(); }
 
-    /* All-Members Across-All-12-Cycles Dashboard Matrix */
     function setMatrixViewMode(mode) {
       matrixViewMode = mode;
-      document.getElementById("btnModeCombined").classList.toggle("active", mode === "combined");
-      document.getElementById("btnModeShares").classList.toggle("active", mode === "shares");
-      document.getElementById("btnModeWelfare").classList.toggle("active", mode === "welfare");
+      ["combined", "shares", "welfare"].forEach(m => {
+        document.getElementById("btnMode" + m[0].toUpperCase() + m.slice(1)).classList.toggle("active", mode === m);
+      });
       renderAll12CyclesMatrix();
     }
 
     function getCycleAmountAndClass(rec) {
       const s = Number((rec && rec.shares) || 0);
       const w = Number((rec && rec.welfare) || 0);
-
-      if (matrixViewMode === "shares") {
-        const cls = s >= SHARES_TARGET ? "cell-ok" : s > 0 ? "cell-mid" : "cell-zero";
-        return { amount: s, cls };
-      }
-      if (matrixViewMode === "welfare") {
-        const cls = w >= WELFARE_TARGET ? "cell-ok" : w > 0 ? "cell-mid" : "cell-zero";
-        return { amount: w, cls };
-      }
-
+      if (matrixViewMode === "shares") return { amount: s, cls: s >= SHARES_TARGET ? "cell-ok" : s > 0 ? "cell-mid" : "cell-zero" };
+      if (matrixViewMode === "welfare") return { amount: w, cls: w >= WELFARE_TARGET ? "cell-ok" : w > 0 ? "cell-mid" : "cell-zero" };
       const total = s + w;
-      const fullCycle = SHARES_TARGET + WELFARE_TARGET; // 3,720
-      const cls = total >= fullCycle ? "cell-ok" : total > 0 ? "cell-mid" : "cell-zero";
-      return { amount: total, cls };
-    }
-
-    function getMemberTargetForMode() {
-      if (matrixViewMode === "shares") return CYCLES.length * SHARES_TARGET;     // 30,000
-      if (matrixViewMode === "welfare") return CYCLES.length * WELFARE_TARGET;   // 14,640
-      return CYCLES.length * (SHARES_TARGET + WELFARE_TARGET);                 // 44,640
+      return { amount: total, cls: total >= (SHARES_TARGET + WELFARE_TARGET) ? "cell-ok" : total > 0 ? "cell-mid" : "cell-zero" };
     }
 
     function renderAll12CyclesMatrix() {
       const headEl = document.getElementById("all12MatrixHead");
       const bodyEl = document.getElementById("all12MatrixBody");
-      const statusEl = document.getElementById("dashboardMatrixStatus");
-      if (!headEl || !bodyEl) return;
+      const yearTarget = matrixViewMode === "shares" ? CYCLES.length * SHARES_TARGET
+        : matrixViewMode === "welfare" ? CYCLES.length * WELFARE_TARGET
+        : CYCLES.length * (SHARES_TARGET + WELFARE_TARGET);
 
-      const modeName =
-        matrixViewMode === "shares" ? "Shares (Target 2,500/cycle · 30,000/yr)" :
-        matrixViewMode === "welfare" ? "Welfare (Target 1,220/cycle · 14,640/yr)" :
-        "Combined Shares + Welfare (Target 3,720/cycle · 44,640/yr)";
+      document.getElementById("dashboardMatrixStatus").textContent = currentUser
+        ? `Signed in as ${currentUser.no}. ${currentUser.name} · ${state.members.length} members`
+        : `All ${state.members.length} registered members across Cycles 1–12`;
 
-      if (statusEl) {
-        statusEl.textContent = currentUser
-          ? `Signed in as ${currentUser.no}. ${currentUser.name} (highlighted below) · Mode: ${modeName}`
-          : `All ${state.members.length} registered members across Cycles 1–12 · Mode: ${modeName}`;
-      }
-
-      headEl.innerHTML =
-        `<th>#</th>` +
-        `<th>Member</th>` +
-        CYCLES.map(c => `<th>${c.short}</th>`).join("") +
-        `<th>12-Cycle Paid</th>` +
-        `<th>Balance</th>`;
-
+      headEl.innerHTML = `<th>#</th><th>Member</th>` + CYCLES.map(c => `<th>${c.short}</th>`).join("") + `<th>12-Cycle Paid</th><th>Balance</th>`;
       const colTotals = CYCLES.map(() => 0);
-      let grandPaid = 0;
-      const yearTarget = getMemberTargetForMode();
-      let grandBalance = 0;
+      let grandPaid = 0, grandBalance = 0;
 
       bodyEl.innerHTML = state.members.map(m => {
         let memberPaid = 0;
         const isCurrent = currentUser && currentUser.no === m.no;
-
         const cells = CYCLES.map((c, idx) => {
           const rec = (state.records[m.no] && state.records[m.no][c.id]) || { shares: 0, welfare: 0 };
           const { amount, cls } = getCycleAmountAndClass(rec);
           memberPaid += amount;
           colTotals[idx] += amount;
-          return `<td class="${cls}">${amount > 0 ? amount.toLocaleString() : "0"}</td>`;
+          return `<td class="${cls}">${amount ? amount.toLocaleString() : "0"}</td>`;
         }).join("");
-
         const bal = Math.max(0, yearTarget - memberPaid);
         grandPaid += memberPaid;
         grandBalance += bal;
-
-        return `
-          <tr class="${isCurrent ? "me-row" : ""}">
-            <td>${m.no}</td>
-            <td><strong>${m.name}</strong>${isCurrent ? " ★" : ""}</td>
-            ${cells}
-            <td><strong>KES ${memberPaid.toLocaleString()}</strong></td>
-            <td>KES ${bal.toLocaleString()}</td>
-          </tr>
-        `;
-      }).join("") + `
-        <tr>
-          <td></td>
-          <td><strong>Group Total</strong></td>
-          ${colTotals.map(t => `<td><strong>${t.toLocaleString()}</strong></td>`).join("")}
-          <td><strong>KES ${grandPaid.toLocaleString()}</strong></td>
-          <td><strong>KES ${grandBalance.toLocaleString()}</strong></td>
-        </tr>
-      `;
+        return `<tr class="${isCurrent ? "me-row" : ""}"><td>${m.no}</td><td><strong>${m.name}</strong>${isCurrent ? " ★" : ""}</td>${cells}<td><strong>KES ${memberPaid.toLocaleString()}</strong></td><td>KES ${bal.toLocaleString()}</td></tr>`;
+      }).join("") + `<tr><td></td><td><strong>Group Total</strong></td>${colTotals.map(t => `<td><strong>${t.toLocaleString()}</strong></td>`).join("")}<td><strong>KES ${grandPaid.toLocaleString()}</strong></td><td><strong>KES ${grandBalance.toLocaleString()}</strong></td></tr>`;
     }
 
     function populateDropdowns() {
-      const chip = document.getElementById("memberCountChip");
-      if (chip) chip.textContent = `✓ ${state.members.length} Registered Brothers`;
-      const lbl = document.getElementById("loginMemberLabel");
-      if (lbl) lbl.textContent = `Select Member (${state.members.length} Registered)`;
-
+      document.getElementById("memberCountChip").textContent = `✓ ${state.members.length} Registered Brothers`;
+      document.getElementById("loginMemberLabel").textContent = `Select Member (${state.members.length} Registered)`;
       filterLoginMembers();
-      document.getElementById("offMember").innerHTML = state.members
-        .map(m => `<option value="${m.no}">${m.no}. ${m.name}</option>`)
-        .join("");
-
+      document.getElementById("offMember").innerHTML = state.members.map(m => `<option value="${m.no}">${m.no}. ${m.name}</option>`).join("");
       const cycleOpts = CYCLES.map(c => `<option value="${c.id}">${c.label}</option>`).join("");
       document.getElementById("offCycle").innerHTML = cycleOpts;
       document.getElementById("overviewCycleSelect").innerHTML = cycleOpts;
@@ -1678,13 +940,8 @@
 
     function filterLoginMembers() {
       const q = (document.getElementById("loginSearch").value || "").toLowerCase().trim();
-      const sel = document.getElementById("loginMemberSelect");
-      const matches = state.members.filter(m =>
-        m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q)
-      );
-      sel.innerHTML = matches.map(m =>
-        `<option value="${m.no}">${m.no}. ${m.name} (${m.phone})</option>`
-      ).join("");
+      const matches = state.members.filter(m => m.name.toLowerCase().includes(q) || m.phone.toLowerCase().includes(q));
+      document.getElementById("loginMemberSelect").innerHTML = matches.map(m => `<option value="${m.no}">${m.no}. ${m.name} (${m.phone})</option>`).join("");
     }
 
     function quickSecretary() {
@@ -1700,37 +957,29 @@
       if (!member) return;
 
       if (pin === SECRETARY_PIN) {
-        if (member.no !== SECRETARY_MEMBER_NO) {
-          showToast("Secretary PIN 2020 is strictly restricted to Isoe Wicliffe.");
-          return;
-        }
-        currentUser = member;
+        if (member.no !== SECRETARY_MEMBER_NO) { showToast("Secretary PIN 2020 is only for Isoe Wicliffe."); return; }
+        currentUser = normalizeMember(member);
         isSecretarySession = true;
       } else if (pin === member.pin) {
-        currentUser = member;
+        currentUser = normalizeMember(member);
         isSecretarySession = false;
       } else {
-        showToast("Invalid PIN. Use your member PIN (default 2026) or Secretary PIN (2020).");
+        showToast("Invalid PIN.");
         return;
       }
 
       document.getElementById("loginPin").value = "";
       document.getElementById("logoutBtn").classList.remove("hidden");
-      renderLogoSlot();
-      renderAll12CyclesMatrix();
-      renderProfile();
-      renderSecretaryPanel();
+      refreshAllUI();
       showSection("profile");
-      showToast(`Welcome, ${member.name}` + (isSecretarySession ? " (Secretary Mode)" : ""));
+      showToast(`Signed in as ${member.name}`);
     }
 
     function logoutUser() {
       currentUser = null;
       isSecretarySession = false;
       document.getElementById("logoutBtn").classList.add("hidden");
-      renderLogoSlot();
-      renderAll12CyclesMatrix();
-      renderSecretaryPanel();
+      refreshAllUI();
       showSection("login");
       showToast("Signed out.");
     }
@@ -1745,119 +994,74 @@
       if (name === "secretary") renderSecretaryPanel();
     }
 
-    function getActiveProfileMember() {
-      return currentUser || state.members[1];
-    }
+    function getActiveProfileMember() { return currentUser || state.members[1]; }
 
     function renderProfile() {
-      const member = getActiveProfileMember();
-      const freshMember = normalizeMember(state.members.find(m => m.no === member.no) || member);
-
-      document.getElementById("profileDisplayTitle").textContent =
-        `${freshMember.no}. ${freshMember.name}` + (freshMember.no === SECRETARY_MEMBER_NO ? " · Secretary" : "");
-      document.getElementById("profileDisplaySub").textContent =
-        `${freshMember.phone} · ${freshMember.location || "Mabera"} · 12 Cycles (Oct 2026 – Sep 2027)`;
+      const freshMember = normalizeMember(state.members.find(m => m.no === getActiveProfileMember().no) || state.members[1]);
+      document.getElementById("profileDisplayTitle").textContent = `${freshMember.no}. ${freshMember.name}` + (freshMember.no === SECRETARY_MEMBER_NO ? " · Secretary" : "");
+      document.getElementById("profileDisplaySub").textContent = `${freshMember.phone} · ${freshMember.location || "Mabera"}`;
 
       const preview = document.getElementById("passportPreview");
-      if (freshMember.passportPhoto) {
-        preview.innerHTML = `<img src="${freshMember.passportPhoto}" alt="${freshMember.name} passport photo" />`;
-      } else {
-        preview.textContent = "No Passport Photo";
-      }
+      preview.innerHTML = freshMember.passportPhoto ? `<img src="${freshMember.passportPhoto}" alt="Passport" />` : "No Passport Photo";
 
-      document.getElementById("editName").value = freshMember.name || "";
-      document.getElementById("editPhone").value = freshMember.phone || "";
+      document.getElementById("editName").value = freshMember.name;
+      document.getElementById("editPhone").value = freshMember.phone;
       document.getElementById("editLocation").value = freshMember.location || "";
       document.getElementById("editPin").value = freshMember.pin || "2026";
 
       const ben = freshMember.beneficiaries;
-      document.getElementById("benSelf").value = ben.self || freshMember.name || "";
+      document.getElementById("benSelf").value = ben.self || freshMember.name;
       document.getElementById("benWife").value = ben.wife || "";
       document.getElementById("benKids").value = ben.kids || "";
       document.getElementById("benFather").value = ben.father || "";
       document.getElementById("benMother").value = ben.mother || "";
 
-      let sharesPaid = 0;
-      let welfarePaid = 0;
-      const tbody = document.getElementById("profileLedgerBody");
-      tbody.innerHTML = "";
-
-      CYCLES.forEach(c => {
-        const rec = (state.records[freshMember.no] && state.records[freshMember.no][c.id]) || {
-          shares: 0,
-          welfare: 0,
-          note: ""
-        };
+      let sharesPaid = 0, welfarePaid = 0;
+      document.getElementById("profileLedgerBody").innerHTML = CYCLES.map(c => {
+        const rec = (state.records[freshMember.no] && state.records[freshMember.no][c.id]) || { shares: 0, welfare: 0, note: "" };
         sharesPaid += Number(rec.shares || 0);
         welfarePaid += Number(rec.welfare || 0);
+        const sBadge = rec.shares >= SHARES_TARGET ? `<span class="badge b-ok">Cleared</span>` : rec.shares > 0 ? `<span class="badge b-mid">Partial</span>` : `<span class="badge b-due">Pending</span>`;
+        const wBadge = rec.welfare >= WELFARE_TARGET ? `<span class="badge b-ok">Cleared</span>` : rec.welfare > 0 ? `<span class="badge b-mid">Partial</span>` : `<span class="badge b-due">Pending</span>`;
+        return `<tr><td><strong>${c.label}</strong></td><td>KES ${Number(rec.shares || 0).toLocaleString()}</td><td>${sBadge}</td><td>KES ${Number(rec.welfare || 0).toLocaleString()}</td><td>${wBadge}</td><td>${rec.note || "-"}</td></tr>`;
+      }).join("");
 
-        const sBadge = rec.shares >= SHARES_TARGET
-          ? `<span class="badge b-ok">Cleared</span>`
-          : rec.shares > 0
-            ? `<span class="badge b-mid">Partial</span>`
-            : `<span class="badge b-due">Pending</span>`;
-
-        const wBadge = rec.welfare >= WELFARE_TARGET
-          ? `<span class="badge b-ok">Cleared</span>`
-          : rec.welfare > 0
-            ? `<span class="badge b-mid">Partial</span>`
-            : `<span class="badge b-due">Pending</span>`;
-
-        tbody.innerHTML += `
-          <tr>
-            <td><strong>${c.label}</strong></td>
-            <td>KES ${Number(rec.shares || 0).toLocaleString()}</td>
-            <td>${sBadge}</td>
-            <td>KES ${Number(rec.welfare || 0).toLocaleString()}</td>
-            <td>${wBadge}</td>
-            <td>${rec.note || "-"}</td>
-          </tr>
-        `;
-      });
-
-      const totalSharesYear = CYCLES.length * SHARES_TARGET;   // 12 * 2,500 = 30,000
-      const totalWelfareYear = CYCLES.length * WELFARE_TARGET; // 12 * 1,220 = 14,640
-      const totalTarget = totalSharesYear + totalWelfareYear;  // 44,640
-      const balanceDue = Math.max(0, totalTarget - (sharesPaid + welfarePaid));
-
+      const totalTarget = CYCLES.length * (SHARES_TARGET + WELFARE_TARGET);
       document.getElementById("statTargetAll").textContent = `KES ${totalTarget.toLocaleString()}`;
       document.getElementById("statSharesPaid").textContent = `KES ${sharesPaid.toLocaleString()}`;
       document.getElementById("statWelfarePaid").textContent = `KES ${welfarePaid.toLocaleString()}`;
-      document.getElementById("statBalanceDue").textContent = `KES ${balanceDue.toLocaleString()}`;
+      document.getElementById("statBalanceDue").textContent = `KES ${Math.max(0, totalTarget - (sharesPaid + welfarePaid)).toLocaleString()}`;
     }
 
     function handlePassportUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
+      const active = getActiveProfileMember();
+      const target = state.members.find(m => m.no === active.no);
+      if (!target) return;
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          const maxW = 360;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      compressImageToDataUrl(file, 240, 0.72, dataUrl => {
+        target.passportPhoto = dataUrl;
+        if (currentUser && currentUser.no === target.no) currentUser.passportPhoto = dataUrl;
+        if (saveState()) {
+          renderProfile();
+          document.getElementById("profileSaveStatus").textContent = `Passport photo saved for ${target.name}.`;
+          showToast("Passport photo saved!");
+          pushToCloud("Passport saved", false);
+        }
+      });
+      event.target.value = "";
+    }
 
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          const active = getActiveProfileMember();
-          const target = state.members.find(m => m.no === active.no);
-          if (target) {
-            target.passportPhoto = dataUrl;
-            if (currentUser && currentUser.no === target.no) {
-              currentUser.passportPhoto = dataUrl;
-            }
-            saveState();
-            renderProfile();
-            pushToCloud("Passport photo saved");
-          }
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+    function removePassportPhoto() {
+      const active = getActiveProfileMember();
+      const target = state.members.find(m => m.no === active.no);
+      if (!target) return;
+      target.passportPhoto = "";
+      if (currentUser && currentUser.no === target.no) currentUser.passportPhoto = "";
+      saveState();
+      renderProfile();
+      showToast("Passport photo removed.");
     }
 
     function saveMemberProfile() {
@@ -1867,20 +1071,13 @@
 
       const updatedName = document.getElementById("editName").value.trim();
       const updatedPhone = document.getElementById("editPhone").value.trim();
-      const updatedLocation = document.getElementById("editLocation").value.trim();
-      const updatedPin = document.getElementById("editPin").value.trim();
-
-      if (!updatedName || !updatedPhone) {
-        showToast("Name and phone number are required.");
-        return;
-      }
+      if (!updatedName || !updatedPhone) { showToast("Name and phone are required."); return; }
 
       target.name = updatedName;
       target.phone = updatedPhone;
-      target.location = updatedLocation;
-      if (updatedPin.length >= 4) {
-        target.pin = updatedPin;
-      }
+      target.location = document.getElementById("editLocation").value.trim();
+      const pin = document.getElementById("editPin").value.trim();
+      if (pin.length >= 4) target.pin = pin;
 
       target.beneficiaries = {
         self: document.getElementById("benSelf").value.trim() || updatedName,
@@ -1890,69 +1087,32 @@
         mother: document.getElementById("benMother").value.trim()
       };
 
-      if (currentUser && currentUser.no === target.no) {
-        currentUser = normalizeMember(target);
-      }
-
+      if (currentUser && currentUser.no === target.no) currentUser = normalizeMember(target);
       saveState();
-      populateDropdowns();
-      renderAll12CyclesMatrix();
-      renderProfile();
-      renderOverview();
-      pushToCloud("Profile and welfare beneficiaries saved");
+      refreshAllUI();
+      document.getElementById("profileSaveStatus").textContent = `Saved profile & beneficiaries for ${target.name} at ${new Date().toLocaleTimeString()}.`;
+      showToast("Profile & beneficiaries saved!");
+      pushToCloud("Beneficiaries saved", false);
     }
 
     function renderOverview() {
-      const tbody = document.getElementById("overviewTableBody");
-      tbody.innerHTML = "";
-      let cycleSharesSum = 0;
-      let cycleWelfareSum = 0;
-
-      state.members.forEach(m => {
-        const rec = (state.records[m.no] && state.records[m.no][selectedCycleId]) || {
-          shares: 0,
-          welfare: 0,
-          note: ""
-        };
-        cycleSharesSum += Number(rec.shares || 0);
-        cycleWelfareSum += Number(rec.welfare || 0);
-
-        tbody.innerHTML += `
-          <tr>
-            <td>${m.no}</td>
-            <td><strong>${m.name}</strong></td>
-            <td>${m.phone}</td>
-            <td>KES ${Number(rec.shares || 0).toLocaleString()}</td>
-            <td>KES ${Number(rec.welfare || 0).toLocaleString()} ${rec.note ? `(${rec.note})` : ""}</td>
-            <td><button class="pill-badge" style="min-height:34px; padding:4px 10px; font-size:12px;" type="button" onclick="openMemberProfile(${m.no})">Open</button></td>
-          </tr>
-        `;
-      });
+      let sSum = 0, wSum = 0;
+      document.getElementById("overviewTableBody").innerHTML = state.members.map(m => {
+        const rec = (state.records[m.no] && state.records[m.no][selectedCycleId]) || { shares: 0, welfare: 0, note: "" };
+        sSum += Number(rec.shares || 0);
+        wSum += Number(rec.welfare || 0);
+        return `<tr><td>${m.no}</td><td><strong>${m.name}</strong></td><td>${m.phone}</td><td>KES ${Number(rec.shares || 0).toLocaleString()}</td><td>KES ${Number(rec.welfare || 0).toLocaleString()} ${rec.note ? `(${rec.note})` : ""}</td><td><button class="pill-badge" style="min-height:34px; padding:4px 10px; font-size:12px;" type="button" onclick="openMemberProfile(${m.no})">Open</button></td></tr>`;
+      }).join("");
 
       const cycleObj = CYCLES.find(c => c.id === selectedCycleId) || CYCLES[0];
-      const sharesTargetGroup = state.members.length * SHARES_TARGET;
-      const welfareTargetGroup = state.members.length * WELFARE_TARGET;
-      document.getElementById("cycleTotalsBanner").textContent =
-        `${cycleObj.label} Collected: Shares KES ${cycleSharesSum.toLocaleString()} (Target ${sharesTargetGroup.toLocaleString()}) · Welfare KES ${cycleWelfareSum.toLocaleString()} (Target ${welfareTargetGroup.toLocaleString()})`;
-
-      document.getElementById("visitationBody").innerHTML = state.visitation
-        .map(v => `
-          <tr>
-            <td><strong>${v.order}</strong></td>
-            <td>${v.name}</td>
-            <td><span class="badge b-mid">${v.status}</span></td>
-          </tr>
-        `)
-        .join("");
+      document.getElementById("cycleTotalsBanner").textContent = `${cycleObj.label}: Shares KES ${sSum.toLocaleString()} (Target ${(state.members.length * SHARES_TARGET).toLocaleString()}) · Welfare KES ${wSum.toLocaleString()} (Target ${(state.members.length * WELFARE_TARGET).toLocaleString()})`;
+      document.getElementById("visitationBody").innerHTML = state.visitation.map(v => `<tr><td><strong>${v.order}</strong></td><td>${v.name}</td><td><span class="badge b-mid">${v.status}</span></td></tr>`).join("");
     }
 
     function openMemberProfile(no) {
       const found = state.members.find(m => m.no === no);
-      if (found && (!currentUser || isSecretarySession)) {
-        currentUser = found;
-      }
-      renderAll12CyclesMatrix();
-      renderProfile();
+      if (found && (!currentUser || isSecretarySession)) currentUser = normalizeMember(found);
+      refreshAllUI();
       showSection("profile");
     }
 
@@ -1962,92 +1122,109 @@
     }
 
     function saveSecretaryUpdate() {
-      if (!isSecretarySession) {
-        showToast("Only Secretary Isoe Wicliffe can update cycle payments.");
-        return;
-      }
+      if (!isSecretarySession) return;
       const no = Number(document.getElementById("offMember").value);
       const cycleId = document.getElementById("offCycle").value;
       const shares = Math.max(0, Number(document.getElementById("offShares").value || 0));
       const welfare = Math.max(0, Number(document.getElementById("offWelfare").value || 0));
       const note = document.getElementById("offNote").value.trim();
-
       if (!state.records[no]) state.records[no] = {};
       state.records[no][cycleId] = { shares, welfare, note };
       saveState();
-      renderAll12CyclesMatrix();
-      renderProfile();
-      renderOverview();
-      pushToCloud("Cycle payment updated by Secretary");
+      refreshAllUI();
+      showToast("Cycle payment saved!");
+      pushToCloud("Payment updated", false);
     }
 
     function resetPortalData() {
       if (!isSecretarySession) return;
-      if (!confirm("Reset all 12-cycle payment figures back to initial Oct/Nov/Dec 2026 records?")) return;
+      if (!confirm("Reset all records to the default 28-member Oct/Nov/Dec 2026 baseline?")) return;
       const keptLogo = state.groupLogo;
-      state = buildDefaultState();
+      state = ensureMember28AndUpdates(buildDefaultState());
       state.groupLogo = keptLogo;
       saveState();
-      populateDropdowns();
-      renderAll12CyclesMatrix();
-      renderProfile();
-      renderOverview();
-      pushToCloud("Default 12-cycle records restored");
+      refreshAllUI();
+      showToast("Reset to 28-member default.");
+      pushToCloud("Reset to 28-member baseline", true);
+    }
+
+    function toggleExportMenu() { document.getElementById("exportMenuDrawer").classList.toggle("hidden"); }
+
+    function buildFullReportData() {
+      const yearTarget = CYCLES.length * (SHARES_TARGET + WELFARE_TARGET);
+      let groupSharesPaid = 0, groupWelfarePaid = 0;
+      const memberRows = state.members.map(m => {
+        const ben = normalizeMember(m).beneficiaries;
+        let sPaid = 0, wPaid = 0;
+        const cycleBreakdown = CYCLES.map(c => {
+          const rec = (state.records[m.no] && state.records[m.no][c.id]) || { shares: 0, welfare: 0 };
+          sPaid += Number(rec.shares || 0); wPaid += Number(rec.welfare || 0);
+          return { cycle: c, shares: Number(rec.shares || 0), welfare: Number(rec.welfare || 0), combined: Number(rec.shares || 0) + Number(rec.welfare || 0) };
+        });
+        groupSharesPaid += sPaid; groupWelfarePaid += wPaid;
+        return { member: normalizeMember(m), ben, cycleBreakdown, sPaid, wPaid, combinedPaid: sPaid + wPaid, balance: Math.max(0, yearTarget - (sPaid + wPaid)) };
+      });
+      return { generatedAt: new Date().toLocaleString(), memberRows, groupSharesPaid, groupWelfarePaid, groupCombinedPaid: groupSharesPaid + groupWelfarePaid, groupBalance: Math.max(0, state.members.length * yearTarget - (groupSharesPaid + groupWelfarePaid)) };
+    }
+
+    function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function buildReportHtmlDocument(report, autoPrint) {
+      const matrixHeaders = CYCLES.map(c => `<th>${escapeHtml(c.short)}</th>`).join("");
+      const matrixRows = report.memberRows.map(r => `<tr><td>${r.member.no}</td><td><strong>${escapeHtml(r.member.name)}</strong></td><td>${escapeHtml(r.member.phone)}</td>${r.cycleBreakdown.map(cb => `<td>${cb.combined}</td>`).join("")}<td>KES ${r.sPaid.toLocaleString()}</td><td>KES ${r.wPaid.toLocaleString()}</td><td><strong>KES ${r.combinedPaid.toLocaleString()}</strong></td><td>KES ${r.balance.toLocaleString()}</td></tr>`).join("");
+      const benRows = report.memberRows.map(r => `<tr><td>${r.member.no}</td><td><strong>${escapeHtml(r.member.name)}</strong></td><td>${escapeHtml(r.ben.self)}</td><td>${escapeHtml(r.ben.wife || "-")}</td><td>${escapeHtml(r.ben.kids || "-")}</td><td>${escapeHtml(r.ben.father || "-")}</td><td>${escapeHtml(r.ben.mother || "-")}</td></tr>`).join("");
+      return `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>20 Brothers Report</title><style>body{font-family:system-ui,sans-serif;margin:20px;color:#0F172A}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}th,td{border:1px solid #CBD5E1;padding:5px;text-align:left}th{background:#E2E8F0}</style></head><body><h1>20 Brothers Limited – Mabera (28 Members)</h1><p>Generated: ${escapeHtml(report.generatedAt)} · Shares: KES ${report.groupSharesPaid.toLocaleString()} · Welfare: KES ${report.groupWelfarePaid.toLocaleString()} · Balance: KES ${report.groupBalance.toLocaleString()}</p><table><thead><tr><th>#</th><th>Member</th><th>Phone</th>${matrixHeaders}<th>Shares</th><th>Welfare</th><th>Total</th><th>Balance</th></tr></thead><tbody>${matrixRows}</tbody></table><h2>Beneficiaries</h2><table><thead><tr><th>#</th><th>Member</th><th>Self</th><th>Wife</th><th>Kids</th><th>Father</th><th>Mother</th></tr></thead><tbody>${benRows}</tbody></table>${autoPrint ? "<script>window.onload=()=>setTimeout(()=>window.print(),200);<\/script>" : ""}</body></html>`;
+    }
+
+    function printFullReportPDF() { const w = window.open("", "_blank"); if (!w) { showToast("Allow pop-ups for PDF."); return; } w.document.write(buildReportHtmlDocument(buildFullReportData(), true)); w.document.close(); }
+    function downloadFullReportWord() { const blob = new Blob(["\ufeff", buildReportHtmlDocument(buildFullReportData(), false)], { type: "application/msword" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "20-brothers-report.doc"; a.click(); }
+    function downloadFullReportCSV() {
+      const r = buildFullReportData();
+      const csvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const headers = ["No", "Member", "Phone", "Shares Paid", "Welfare Paid", "Combined Paid", "Balance", "Self", "Wife", "Kids", "Father", "Mother"];
+      const lines = [headers.map(csvCell).join(","), ...r.memberRows.map(row => [row.member.no, row.member.name, row.member.phone, row.sPaid, row.wPaid, row.combinedPaid, row.balance, row.ben.self, row.ben.wife, row.ben.kids, row.ben.father, row.ben.mother].map(csvCell).join(","))];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "20-brothers-report.csv"; a.click();
     }
 
     function copyWhatsAppInvite() {
-      const link = window.location.href.startsWith("http")
-        ? window.location.href
-        : "https://isoewiki-cell.github.io/20-brothers-portal/";
-      const msg =
-        `*20 BROTHERS PORTAL*\n` +
-        `_United in Brotherhood, Growing Together_\n\n` +
-        `Open portal: ${link}\n` +
-        `• Member PIN: *2026*\n` +
-        `• 12 Cycles (Oct 2026 – Sep 2027)\n` +
-        `• Shares: Paybill *522533*, Acc *8160773* (KES 2,500/cycle · KES 30,000/yr)\n` +
-        `• Welfare: Paybill *522533*, Acc *7968216* (KES 1,220/cycle · KES 14,640/yr)`;
+      const msg = `*20 BROTHERS PORTAL*\nhttps://isoewiki-cell.github.io/20-brothers-portal/\n• Member PIN: *2026*\n• Shares: Paybill *522533*, Acc *8160773*\n• Welfare: Paybill *522533*, Acc *7968216*`;
       navigator.clipboard?.writeText(msg);
       showToast("WhatsApp invite copied!");
     }
 
     function copyCycleSummary() {
       const cycleObj = CYCLES.find(c => c.id === selectedCycleId) || CYCLES[0];
-      let sCleared = 0;
-      let wCleared = 0;
-      let sTotal = 0;
-      let wTotal = 0;
+      let sCleared = 0, wCleared = 0, sTotal = 0, wTotal = 0;
       state.members.forEach(m => {
-        const r = (state.records[m.no] && state.records[m.no][selectedCycleId]) || { shares: 0, welfare: 0 };
-        sTotal += Number(r.shares || 0);
-        wTotal += Number(r.welfare || 0);
-        if (r.shares >= SHARES_TARGET) sCleared++;
-        if (r.welfare >= WELFARE_TARGET) wCleared++;
+        const rec = (state.records[m.no] && state.records[m.no][selectedCycleId]) || { shares: 0, welfare: 0 };
+        sTotal += Number(rec.shares || 0); wTotal += Number(rec.welfare || 0);
+        if (rec.shares >= SHARES_TARGET) sCleared++;
+        if (rec.welfare >= WELFARE_TARGET) wCleared++;
       });
-      const text =
-        `*20 BROTHERS – ${cycleObj.label}*\n` +
-        `Shares Cleared: ${sCleared}/${state.members.length} (KES ${sTotal.toLocaleString()})\n` +
-        `Welfare Cleared: ${wCleared}/${state.members.length} (KES ${wTotal.toLocaleString()})`;
-      navigator.clipboard?.writeText(text);
+      navigator.clipboard?.writeText(`*20 BROTHERS – ${cycleObj.label}*\nShares: ${sCleared}/${state.members.length} (KES ${sTotal.toLocaleString()})\nWelfare: ${wCleared}/${state.members.length} (KES ${wTotal.toLocaleString()})`);
       showToast("Cycle summary copied!");
     }
 
-    renderLogoSlot();
+    function refreshAllUI() {
+      populateDropdowns();
+      renderLogoSlot();
+      renderCycleCalendar();
+      renderAll12CyclesMatrix();
+      renderProfile();
+      renderOverview();
+      renderSecretaryPanel();
+    }
+
     updateClockAndDate();
     setInterval(updateClockAndDate, 1000);
     renderQuote();
-    populateDropdowns();
-    renderCycleCalendar();
-    renderAll12CyclesMatrix();
-    renderProfile();
-    renderOverview();
-    renderSecretaryPanel();
-    syncFromCloud(true);
-    setInterval(() => syncFromCloud(true), 30000);
+    refreshAllUI();
+    syncFromCloud(true, false);
   </script>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
     }
   </script>
 </body>
