@@ -109,17 +109,6 @@
 
     .motto-line { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--gold); }
 
-    .logo-alert {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      color: #FEF08A;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
     .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .pill-badge {
@@ -304,10 +293,6 @@
         </nav>
       </div>
 
-      <div id="logoAlertBanner" class="logo-alert">
-        ALERT: The 20 Brothers logo is locked to stay. Stored in IndexedDB + LocalStorage + Cloud merge guard. Only Secretary Isoe Wicliffe (#2, PIN 2020) may update it.
-      </div>
-
       <div id="exportMenuDrawer" class="export-bar hidden">
         <div>
           <strong style="color:#FFFFFF; font-size:13px;">Full Portal Report Extractor (Oct 2026 – Sep 2027)</strong>
@@ -320,7 +305,7 @@
         </div>
       </div>
 
-      <div id="syncStatusBar" class="status-line">Initializing IndexedDB vault & protected 28-member ledger...</div>
+      <div id="syncStatusBar" class="status-line">Initializing media vault & protected 28-member ledger...</div>
     </header>
 
     <section class="showcase-box">
@@ -556,9 +541,12 @@
 
   <script>
     const PORTAL_CONFIG = Object.freeze({
-      STORAGE_KEY: "mabera_20_brothers_v10_auth_fixed",
+      STORAGE_KEY: "mabera_20_brothers_v11_media_vault",
+      MEDIA_BACKUP_KEY: "mabera_20_brothers_media_backup_v1",
       DB_NAME: "Mabera20BrothersVault",
+      DB_VERSION: 2,
       DB_STORE: "portal_state",
+      DB_MEDIA_STORE: "media_vault",
       DB_KEY: "primary_state",
       CLOUD_SYNC_URL: "https://script.google.com/macros/s/AKfycbzY3DUXwdtbORORAcFh2xZ5CEpR1uvLzL3eDtccwmjmXMbOSKCb8MbWVwLdO6W7tn6M/exec",
       SECRETARY_MEMBER_NO: 2,
@@ -641,12 +629,17 @@
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
+    function isValidDataImage(val) {
+      return typeof val === "string" && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(val.trim());
+    }
+
     function normalizeMember(m) {
       return {
         location: "Mabera",
         passportPhoto: "",
         beneficiaries: { self: m.name || "", wife: "", kids: "", father: "", mother: "" },
         ...m,
+        passportPhoto: isValidDataImage(m.passportPhoto) ? m.passportPhoto : "",
         beneficiaries: {
           self: (m.beneficiaries && m.beneficiaries.self) || m.name || "",
           wife: (m.beneficiaries && m.beneficiaries.wife) || "",
@@ -715,13 +708,9 @@
         });
       });
 
-      const safeLogo = typeof targetState.groupLogo === "string" && (targetState.groupLogo.startsWith("data:image/") || targetState.groupLogo === "")
-        ? targetState.groupLogo
-        : "";
-
       return {
         updatedAt: targetState.updatedAt || new Date().toISOString(),
-        groupLogo: safeLogo,
+        groupLogo: isValidDataImage(targetState.groupLogo) ? targetState.groupLogo : "",
         members,
         records,
         visitation: Array.isArray(targetState.visitation) && targetState.visitation.length ? targetState.visitation : base.visitation
@@ -731,11 +720,14 @@
     function openVaultDB() {
       return new Promise((resolve, reject) => {
         if (!("indexedDB" in window)) return reject(new Error("No IndexedDB"));
-        const req = indexedDB.open(PORTAL_CONFIG.DB_NAME, 1);
+        const req = indexedDB.open(PORTAL_CONFIG.DB_NAME, PORTAL_CONFIG.DB_VERSION);
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains(PORTAL_CONFIG.DB_STORE)) {
             db.createObjectStore(PORTAL_CONFIG.DB_STORE);
+          }
+          if (!db.objectStoreNames.contains(PORTAL_CONFIG.DB_MEDIA_STORE)) {
+            db.createObjectStore(PORTAL_CONFIG.DB_MEDIA_STORE);
           }
         };
         req.onsuccess = () => resolve(req.result);
@@ -767,6 +759,83 @@
       } catch (e) {}
     }
 
+    async function persistMediaVault(targetState) {
+      const backup = { logo: isValidDataImage(targetState.groupLogo) ? targetState.groupLogo : "", passports: {} };
+      (targetState.members || []).forEach(m => {
+        if (isValidDataImage(m.passportPhoto)) backup.passports[m.no] = m.passportPhoto;
+      });
+      try { localStorage.setItem(PORTAL_CONFIG.MEDIA_BACKUP_KEY, JSON.stringify(backup)); } catch (e) {}
+
+      try {
+        const db = await openVaultDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PORTAL_CONFIG.DB_MEDIA_STORE, "readwrite");
+          const store = tx.objectStore(PORTAL_CONFIG.DB_MEDIA_STORE);
+          if (backup.logo) store.put(backup.logo, "logo_primary");
+          Object.entries(backup.passports).forEach(([no, photo]) => {
+            store.put(photo, `passport_${no}`);
+          });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    async function hydrateMediaVault(targetState) {
+      const media = { logo: "", passports: {} };
+      try {
+        const raw = localStorage.getItem(PORTAL_CONFIG.MEDIA_BACKUP_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (isValidDataImage(parsed.logo)) media.logo = parsed.logo;
+          if (parsed.passports && typeof parsed.passports === "object") {
+            Object.entries(parsed.passports).forEach(([no, p]) => {
+              if (isValidDataImage(p)) media.passports[Number(no)] = p;
+            });
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const db = await openVaultDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(PORTAL_CONFIG.DB_MEDIA_STORE, "readonly");
+          const store = tx.objectStore(PORTAL_CONFIG.DB_MEDIA_STORE);
+          const logoReq = store.get("logo_primary");
+          logoReq.onsuccess = () => { if (isValidDataImage(logoReq.result)) media.logo = logoReq.result; };
+          targetState.members.forEach(m => {
+            const pReq = store.get(`passport_${m.no}`);
+            pReq.onsuccess = () => { if (isValidDataImage(pReq.result)) media.passports[m.no] = pReq.result; };
+          });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+
+      const merged = enforceRosterAndBaseline(targetState);
+      if (!merged.groupLogo && media.logo) merged.groupLogo = media.logo;
+      merged.members = merged.members.map(m => ({
+        ...m,
+        passportPhoto: m.passportPhoto || media.passports[m.no] || ""
+      }));
+      return merged;
+    }
+
+    function loadLocalStateSync() {
+      const keys = [
+        PORTAL_CONFIG.STORAGE_KEY,
+        "mabera_20_brothers_v10_auth_fixed",
+        "mabera_20_brothers_v9_vault_hardened"
+      ];
+      for (const key of keys) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) return enforceRosterAndBaseline(JSON.parse(raw));
+        } catch (e) {}
+      }
+      return buildDefaultState();
+    }
+
     let state = loadLocalStateSync();
     let currentUser = null;
     let isSecretarySession = false;
@@ -774,20 +843,13 @@
     let matrixViewMode = "combined";
     let quoteIndex = new Date().getDate() % BROTHERHOOD_QUOTES.length;
 
-    function loadLocalStateSync() {
-      try {
-        const raw = localStorage.getItem(PORTAL_CONFIG.STORAGE_KEY);
-        if (raw) return enforceRosterAndBaseline(JSON.parse(raw));
-      } catch (e) {}
-      return buildDefaultState();
-    }
-
     function saveState(customState) {
       const target = enforceRosterAndBaseline(customState || state);
       target.updatedAt = new Date().toISOString();
       state = target;
       try { localStorage.setItem(PORTAL_CONFIG.STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
       writeVaultIDB(target);
+      persistMediaVault(target);
       return true;
     }
 
@@ -797,20 +859,12 @@
       const locTime = Date.parse(state.updatedAt || 0) || 0;
       if (idbState && idbTime >= locTime) {
         state = enforceRosterAndBaseline(idbState);
-      } else {
-        saveState(state);
       }
+      state = await hydrateMediaVault(state);
+      saveState(state);
       refreshAllUI();
-      setSyncStatus(`IndexedDB + LocalStorage active · ${state.members.length} members · Unpaid = 0.`);
+      setSyncStatus(`Media vault active · ${state.members.length} members · Unpaid = 0.`);
       syncFromCloud(true, false);
-    }
-
-    async function sha256Hex(text) {
-      if (window.crypto && crypto.subtle) {
-        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-      }
-      return "";
     }
 
     function togglePinVisibility() {
@@ -867,7 +921,7 @@
           };
         });
 
-        state = merged;
+        state = await hydrateMediaVault(merged);
         if (currentUser) {
           const refreshed = state.members.find(m => m.no === currentUser.no);
           if (refreshed) currentUser = normalizeMember(refreshed);
@@ -875,9 +929,9 @@
         saveState(state);
         refreshAllUI();
         setSyncStatus(`Pulled & merged cloud records (${new Date().toLocaleTimeString()}).`);
-        if (!silent) showToast("Pulled cloud records (vault media protected).");
+        if (!silent) showToast("Pulled cloud records (photos protected).");
       } catch (err) {
-        setSyncStatus("Cloud offline — using protected IndexedDB vault.");
+        setSyncStatus("Cloud offline — using protected media vault.");
         if (!silent) showToast("Cloud sync offline.");
       }
     }
@@ -894,7 +948,7 @@
         setSyncStatus(`${label} · Pushed to cloud at ${new Date().toLocaleTimeString()}.`);
         if (showMsg) showToast(`${label} & pushed to cloud!`);
       } catch (err) {
-        setSyncStatus(`${label} · Saved in IndexedDB (cloud push pending).`);
+        setSyncStatus(`${label} · Saved in media vault (cloud push pending).`);
         if (showMsg) showToast(`${label} in vault.`);
       }
     }
@@ -917,19 +971,25 @@
       a.href = URL.createObjectURL(blob);
       a.download = `20-brothers-vault-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      showToast("Vault backup exported (.json)!");
+      showToast("Vault backup (with photos) exported!");
     }
 
-    function importVaultBackupJSON(event) {
+    async function importVaultBackupJSON(event) {
       if (!isSecretarySession) return;
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
+      reader.onload = async e => {
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed || !Array.isArray(parsed.members)) throw new Error("Invalid backup");
-          state = enforceRosterAndBaseline(parsed);
+          const merged = enforceRosterAndBaseline(parsed);
+          merged.groupLogo = merged.groupLogo || state.groupLogo || "";
+          merged.members = merged.members.map(m => {
+            const prev = state.members.find(x => x.no === m.no);
+            return { ...m, passportPhoto: m.passportPhoto || (prev && prev.passportPhoto) || "" };
+          });
+          state = await hydrateMediaVault(merged);
           saveState(state);
           refreshAllUI();
           showToast("Vault backup restored!");
@@ -968,14 +1028,14 @@
           <text x="36" y="40" text-anchor="middle" fill="#BAE6FD" font-family="system-ui, sans-serif" font-size="25" font-weight="900">20</text>
           <text x="36" y="54" text-anchor="middle" fill="#FDE047" font-family="system-ui, sans-serif" font-size="8" font-weight="900">BROTHERS</text>
         </svg>`;
-      const imgHtml = state.groupLogo ? `<img src="${escapeHtml(state.groupLogo)}" alt="20 Brothers Logo" />` : defaultSvg;
+      const imgHtml = isValidDataImage(state.groupLogo) ? `<img src="${escapeHtml(state.groupLogo)}" alt="20 Brothers Logo" />` : defaultSvg;
       const badgeHtml = isSecretarySession ? `<span class="logo-edit-tag">EDIT LOGO</span>` : `<span class="logo-edit-tag">LOCKED</span>`;
       slot.innerHTML = imgHtml + badgeHtml;
     }
 
     function triggerLogoUpload() {
       if (!isSecretarySession) {
-        showToast("ALERT: 20 Brothers logo is locked. Only Secretary Isoe Wicliffe (PIN 2020) can update it.");
+        showToast("Only Secretary Isoe Wicliffe (PIN 2020) can update the logo.");
         return;
       }
       document.getElementById("logoFileInput").click();
@@ -989,7 +1049,7 @@
         state.groupLogo = dataUrl;
         saveState(state);
         renderLogoSlot();
-        showToast("20 Brothers logo saved to IndexedDB vault!");
+        showToast("20 Brothers logo saved to media vault!");
         pushToCloud("Logo updated", false);
       });
       event.target.value = "";
@@ -1105,17 +1165,13 @@
       handleLogin();
     }
 
-    async function handleLogin() {
+    function handleLogin() {
       const no = Number(document.getElementById("loginMemberSelect").value);
       const pin = document.getElementById("loginPin").value.trim();
       const member = state.members.find(m => m.no === no);
       if (!member) { showToast("Select a member first."); return; }
 
-      const expectedSecHash = await sha256Hex(PORTAL_CONFIG.SECRETARY_PIN);
-      const enteredHash = await sha256Hex(pin);
-      const isSecretaryPin = pin === PORTAL_CONFIG.SECRETARY_PIN || (expectedSecHash && enteredHash === expectedSecHash);
-
-      if (isSecretaryPin) {
+      if (pin === PORTAL_CONFIG.SECRETARY_PIN) {
         if (member.no !== PORTAL_CONFIG.SECRETARY_MEMBER_NO) {
           showToast("Secretary PIN 2020 is strictly for Isoe Wicliffe (#2).");
           return;
@@ -1164,7 +1220,7 @@
       document.getElementById("profileDisplaySub").textContent = `${freshMember.phone} · ${freshMember.location || "Mabera"}`;
 
       const preview = document.getElementById("passportPreview");
-      preview.innerHTML = freshMember.passportPhoto ? `<img src="${escapeHtml(freshMember.passportPhoto)}" alt="Passport" />` : "No Passport Photo";
+      preview.innerHTML = isValidDataImage(freshMember.passportPhoto) ? `<img src="${escapeHtml(freshMember.passportPhoto)}" alt="Passport" />` : "No Passport Photo";
 
       document.getElementById("editName").value = freshMember.name;
       document.getElementById("editPhone").value = freshMember.phone;
@@ -1207,7 +1263,7 @@
         if (currentUser && currentUser.no === target.no) currentUser.passportPhoto = dataUrl;
         saveState(state);
         renderProfile();
-        document.getElementById("profileSaveStatus").textContent = `Passport photo saved in IndexedDB vault for ${target.name}.`;
+        document.getElementById("profileSaveStatus").textContent = `Passport photo saved in media vault for ${target.name}.`;
         showToast("Passport photo saved!");
         pushToCloud("Passport saved", false);
       });
