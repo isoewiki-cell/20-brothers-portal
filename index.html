@@ -221,6 +221,9 @@
       border: 1.5px solid rgba(125, 211, 252, 0.45); background: #06183A; color: #FFFFFF; font-size: 15px;
     }
 
+    .pin-row { display: flex; gap: 8px; align-items: center; }
+    .pin-row input { flex: 1; }
+
     .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 
     .profile-box {
@@ -415,7 +418,10 @@
         </div>
         <div class="field">
           <label for="loginPin">Access PIN (Member Default: 2026 | Secretary PIN: 2020)</label>
-          <input id="loginPin" type="password" inputmode="numeric" placeholder="Enter PIN" />
+          <div class="pin-row">
+            <input id="loginPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') handleLogin();" />
+            <button id="togglePinBtn" class="btn btn-secondary btn-sm" type="button" onclick="togglePinVisibility()">Show</button>
+          </div>
         </div>
         <button class="btn btn-primary" type="button" style="width:100%;" onclick="handleLogin()">Sign In to Portal</button>
 
@@ -550,13 +556,13 @@
 
   <script>
     const PORTAL_CONFIG = Object.freeze({
-      STORAGE_KEY: "mabera_20_brothers_v9_idb_locked",
+      STORAGE_KEY: "mabera_20_brothers_v10_auth_fixed",
       DB_NAME: "Mabera20BrothersVault",
       DB_STORE: "portal_state",
       DB_KEY: "primary_state",
       CLOUD_SYNC_URL: "https://script.google.com/macros/s/AKfycbzY3DUXwdtbORORAcFh2xZ5CEpR1uvLzL3eDtccwmjmXMbOSKCb8MbWVwLdO6W7tn6M/exec",
       SECRETARY_MEMBER_NO: 2,
-      SECRETARY_PIN_SHA256: "c142a4f50b261529f657e63699b7f4978b2e26259835461b3461e02f36f75031",
+      SECRETARY_PIN: "2020",
       SHARES_TARGET: 2500,
       WELFARE_TARGET: 1220
     });
@@ -614,11 +620,8 @@
       { no: 28, name: "Steve Surveyor", phone: "+254745076628", pin: "2026", location: "Mabera" }
     ]);
 
-    // Cycle 1 (Oct 2026) Shares cleared members
     const C1_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27,28]);
-    // Cycle 2 (Nov 2026) Shares cleared members (Sammy Rioba #21 & Patrick Bogonko #23 EXCLUDED)
     const C2_SHARES_PAID = new Set([1,2,5,18]);
-    // Cycle 2 (Nov 2026) Welfare explicit updates (unpaid members stay 0; #21 & #23 stay 0)
     const C2_WELFARE_MAP = {
       1:  { amount: 1220, note: "Cleared ✅" },
       2:  { amount: 1320, note: "Cleared ✅" },
@@ -725,7 +728,6 @@
       };
     }
 
-    /* IndexedDB Vault */
     function openVaultDB() {
       return new Promise((resolve, reject) => {
         if (!("indexedDB" in window)) return reject(new Error("No IndexedDB"));
@@ -750,9 +752,7 @@
           req.onsuccess = () => resolve(req.result || null);
           req.onerror = () => reject(req.error);
         });
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     async function writeVaultIDB(payload) {
@@ -786,9 +786,7 @@
       const target = enforceRosterAndBaseline(customState || state);
       target.updatedAt = new Date().toISOString();
       state = target;
-      try {
-        localStorage.setItem(PORTAL_CONFIG.STORAGE_KEY, JSON.stringify(target));
-      } catch (e) {}
+      try { localStorage.setItem(PORTAL_CONFIG.STORAGE_KEY, JSON.stringify(target)); } catch (e) {}
       writeVaultIDB(target);
       return true;
     }
@@ -813,6 +811,14 @@
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
       }
       return "";
+    }
+
+    function togglePinVisibility() {
+      const inp = document.getElementById("loginPin");
+      const btn = document.getElementById("togglePinBtn");
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
     }
 
     function showToast(msg) {
@@ -843,7 +849,6 @@
         }
 
         const merged = enforceRosterAndBaseline(data.state);
-        // Never let stale cloud wipe local group logo, passports, or beneficiaries
         merged.groupLogo = state.groupLogo || merged.groupLogo || "";
         const localMap = new Map(state.members.map(m => [m.no, m]));
         merged.members = merged.members.map(m => {
@@ -929,9 +934,7 @@
           refreshAllUI();
           showToast("Vault backup restored!");
           pushToCloud("Vault restored", false);
-        } catch (err) {
-          showToast("Invalid vault backup file.");
-        }
+        } catch (err) { showToast("Invalid vault backup file."); }
       };
       reader.readAsText(file);
       event.target.value = "";
@@ -1095,8 +1098,10 @@
     }
 
     function quickSecretary() {
-      document.getElementById("loginMemberSelect").value = PORTAL_CONFIG.SECRETARY_MEMBER_NO;
-      document.getElementById("loginPin").value = "2020";
+      document.getElementById("loginSearch").value = "";
+      filterLoginMembers();
+      document.getElementById("loginMemberSelect").value = String(PORTAL_CONFIG.SECRETARY_MEMBER_NO);
+      document.getElementById("loginPin").value = PORTAL_CONFIG.SECRETARY_PIN;
       handleLogin();
     }
 
@@ -1104,17 +1109,20 @@
       const no = Number(document.getElementById("loginMemberSelect").value);
       const pin = document.getElementById("loginPin").value.trim();
       const member = state.members.find(m => m.no === no);
-      if (!member) return;
+      if (!member) { showToast("Select a member first."); return; }
 
-      const hash = await sha256Hex(pin);
-      if (hash && hash === PORTAL_CONFIG.SECRETARY_PIN_SHA256) {
+      const expectedSecHash = await sha256Hex(PORTAL_CONFIG.SECRETARY_PIN);
+      const enteredHash = await sha256Hex(pin);
+      const isSecretaryPin = pin === PORTAL_CONFIG.SECRETARY_PIN || (expectedSecHash && enteredHash === expectedSecHash);
+
+      if (isSecretaryPin) {
         if (member.no !== PORTAL_CONFIG.SECRETARY_MEMBER_NO) {
-          showToast("Secretary PIN 2020 is strictly restricted to Isoe Wicliffe.");
+          showToast("Secretary PIN 2020 is strictly for Isoe Wicliffe (#2).");
           return;
         }
         currentUser = normalizeMember(member);
         isSecretarySession = true;
-      } else if (pin === member.pin) {
+      } else if (pin === String(member.pin || "2026").trim()) {
         currentUser = normalizeMember(member);
         isSecretarySession = false;
       } else {
@@ -1125,8 +1133,8 @@
       document.getElementById("loginPin").value = "";
       document.getElementById("logoutBtn").classList.remove("hidden");
       refreshAllUI();
-      showSection("profile");
-      showToast(`Signed in as ${member.name}`);
+      showSection(isSecretarySession ? "secretary" : "profile");
+      showToast(isSecretarySession ? "Signed in as Secretary Isoe Wicliffe" : `Signed in as ${member.name}`);
     }
 
     function logoutUser() {
