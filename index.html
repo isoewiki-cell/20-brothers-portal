@@ -541,7 +541,7 @@
 
   <script>
     const PORTAL_CONFIG = Object.freeze({
-      STORAGE_KEY: "mabera_20_brothers_v11_media_vault",
+      STORAGE_KEY: "mabera_20_brothers_v12_c2_updates",
       MEDIA_BACKUP_KEY: "mabera_20_brothers_media_backup_v1",
       DB_NAME: "Mabera20BrothersVault",
       DB_VERSION: 2,
@@ -609,7 +609,15 @@
     ]);
 
     const C1_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27,28]);
-    const C2_SHARES_PAID = new Set([1,2,5,18]);
+    const C2_SHARES_MAP = {
+      1:  { amount: 2500, note: "C2 Shares ✅" },
+      2:  { amount: 2500, note: "C2 Shares ✅" },
+      5:  { amount: 2500, note: "C2 Shares ✅" },
+      13: { amount: 2500, note: "C2 Shares ✅ · Bal 250 (Fine 250, total 2750)" },
+      18: { amount: 2500, note: "C2 Shares ✅" },
+      23: { amount: 2750, note: "C2 Shares ✅ (incl. 250)" },
+      27: { amount: 2500, note: "C2 Shares ✅" }
+    };
     const C2_WELFARE_MAP = {
       1:  { amount: 1220, note: "Cleared ✅" },
       2:  { amount: 1320, note: "Cleared ✅" },
@@ -662,10 +670,14 @@
             welfare = PORTAL_CONFIG.WELFARE_TARGET;
             note = (shares > 0 ? "C1 Shares ✅ · " : "") + "C1 Welfare ✅";
           } else if (c.id === "2026-11") {
-            shares = C2_SHARES_PAID.has(m.no) ? PORTAL_CONFIG.SHARES_TARGET : 0;
+            const sObj = C2_SHARES_MAP[m.no];
+            shares = sObj ? sObj.amount : 0;
             const w = C2_WELFARE_MAP[m.no];
             welfare = w ? w.amount : 0;
-            note = w ? w.note : "";
+            const notes = [];
+            if (sObj && sObj.note) notes.push(sObj.note);
+            if (w && w.note) notes.push(w.note);
+            note = notes.join(" · ");
           } else if (c.id === "2026-12" && m.no === 3) {
             welfare = 900;
             note = "Spillover from Cycle 2";
@@ -824,13 +836,31 @@
     function loadLocalStateSync() {
       const keys = [
         PORTAL_CONFIG.STORAGE_KEY,
+        "mabera_20_brothers_v11_media_vault",
         "mabera_20_brothers_v10_auth_fixed",
         "mabera_20_brothers_v9_vault_hardened"
       ];
       for (const key of keys) {
         try {
           const raw = localStorage.getItem(key);
-          if (raw) return enforceRosterAndBaseline(JSON.parse(raw));
+          if (raw) {
+            const parsed = enforceRosterAndBaseline(JSON.parse(raw));
+            if (key !== PORTAL_CONFIG.STORAGE_KEY) {
+              const base = buildDefaultState();
+              [13, 23, 27].forEach(no => {
+                const cur = parsed.records[no] && parsed.records[no]["2026-11"];
+                const def = base.records[no]["2026-11"];
+                if (!cur || Number(cur.shares || 0) === 0) {
+                  parsed.records[no]["2026-11"] = {
+                    shares: def.shares,
+                    welfare: cur ? cur.welfare : def.welfare,
+                    note: cur && cur.note ? `${cur.note} · ${def.note}` : def.note
+                  };
+                }
+              });
+            }
+            return parsed;
+          }
         } catch (e) {}
       }
       return buildDefaultState();
