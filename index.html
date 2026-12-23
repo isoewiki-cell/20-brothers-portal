@@ -313,7 +313,7 @@
         20 Brothers Limited – Mabera · 12-Cycle Full Year Portal
       </h2>
       <p style="margin:0; color:var(--ink-soft); font-size:14px;">
-        Unpaid items display <strong>0</strong> (neutral slate, never yellow/orange). Sammy Rioba (#21) & Patrick Bogonko (#23) Cycle 2 cleared flags removed.
+        Cycle 2 Shares updated: <strong>#13 David Robi</strong> (2,500 paid · 250 fine/bal of 2,750), <strong>#23 Patrick Bogonko</strong> (2,750 cleared/clean), <strong>#27 David Sasi</strong> (2,500 paid · 250 fine/bal of 2,750).
       </p>
 
       <div class="feature-chips">
@@ -485,7 +485,7 @@
 
       <div class="table-wrap" style="margin-bottom:18px;">
         <table>
-          <thead><tr><th>#</th><th>Member</th><th>Phone</th><th>Shares</th><th>Welfare</th><th>Profile</th></tr></thead>
+          <thead><tr><th>#</th><th>Member</th><th>Phone</th><th>Shares</th><th>Shares Fine / Bal</th><th>Welfare</th><th>Profile</th></tr></thead>
           <tbody id="overviewTableBody"></tbody>
         </table>
       </div>
@@ -512,6 +512,7 @@
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button class="btn btn-gold btn-sm" type="button" onclick="triggerLogoUpload()">Upload / Change Logo</button>
             <button class="btn btn-secondary btn-sm" type="button" onclick="resetGroupLogo()">Reset Emblem</button>
+            <button class="btn btn-gold btn-sm" type="button" onclick="reapplyCycle2PatchManual()">Re-apply C2 Patch</button>
             <button class="btn btn-primary btn-sm" type="button" onclick="pushToCloud('Manual cloud push', true)">Push Cloud</button>
             <button class="btn btn-secondary btn-sm" type="button" onclick="syncFromCloud(false, true)">Pull Cloud</button>
             <button class="btn btn-emerald btn-sm pill-emerald" type="button" onclick="exportVaultBackupJSON()">Export Vault (.json)</button>
@@ -527,7 +528,7 @@
           <div class="field"><label for="offShares">Shares Paid (KES)</label><input id="offShares" type="number" min="0" step="50" value="2500" /></div>
           <div class="field"><label for="offWelfare">Welfare Paid (KES)</label><input id="offWelfare" type="number" min="0" step="10" value="1220" /></div>
         </div>
-        <div class="field"><label for="offNote">Status / Note</label><input id="offNote" type="text" placeholder="e.g. Cleared, Spillover 900, B100" /></div>
+        <div class="field"><label for="offNote">Status / Note</label><input id="offNote" type="text" placeholder="e.g. Cleared, Fine 250 bal, Spillover 900" /></div>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button class="btn btn-primary" type="button" onclick="saveSecretaryUpdate()">Save Cycle Payment</button>
@@ -540,8 +541,10 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    const PATCH_ID = "c2_shares_13_23_27_v13";
+
     const PORTAL_CONFIG = Object.freeze({
-      STORAGE_KEY: "mabera_20_brothers_v12_c2_updates",
+      STORAGE_KEY: "mabera_20_brothers_v13_c2_authoritative",
       MEDIA_BACKUP_KEY: "mabera_20_brothers_media_backup_v1",
       DB_NAME: "Mabera20BrothersVault",
       DB_VERSION: 2,
@@ -604,20 +607,28 @@
       { no: 24, name: "Sheryl John", phone: "+254791172503", pin: "2026", location: "Mabera" },
       { no: 25, name: "Kelvin Marwa", phone: "+254710453454", pin: "2026", location: "Mabera" },
       { no: 26, name: "Charles Rioba", phone: "+254745363999", pin: "2026", location: "Mabera" },
-      { no: 27, name: "David Mogesi", phone: "+254740567875", pin: "2026", location: "Mabera" },
+      { no: 27, name: "David Sasi", phone: "+254740567875", pin: "2026", location: "Mabera" },
       { no: 28, name: "Steve Surveyor", phone: "+254745076628", pin: "2026", location: "Mabera" }
     ]);
 
     const C1_SHARES_PAID = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,18,20,21,23,27,28]);
+
+    const C2_SHARES_PATCH = Object.freeze({
+      13: { shares: 2500, target: 2750, balance: 250, note: "C2 Shares: 2,500 paid · Fine/Bal 250 (of 2,750)" },
+      23: { shares: 2750, target: 2750, balance: 0,   note: "C2 Shares: 2,750 cleared & clean ✅" },
+      27: { shares: 2500, target: 2750, balance: 250, note: "C2 Shares: 2,500 paid · Fine/Bal 250 (of 2,750)" }
+    });
+
     const C2_SHARES_MAP = {
       1:  { amount: 2500, note: "C2 Shares ✅" },
       2:  { amount: 2500, note: "C2 Shares ✅" },
       5:  { amount: 2500, note: "C2 Shares ✅" },
-      13: { amount: 2500, note: "C2 Shares ✅ · Bal 250 (Fine 250, total 2750)" },
+      13: { amount: 2500, note: C2_SHARES_PATCH[13].note },
       18: { amount: 2500, note: "C2 Shares ✅" },
-      23: { amount: 2750, note: "C2 Shares ✅ (incl. 250)" },
-      27: { amount: 2500, note: "C2 Shares ✅" }
+      23: { amount: 2750, note: C2_SHARES_PATCH[23].note },
+      27: { amount: 2500, note: C2_SHARES_PATCH[27].note }
     };
+
     const C2_WELFARE_MAP = {
       1:  { amount: 1220, note: "Cleared ✅" },
       2:  { amount: 1320, note: "Cleared ✅" },
@@ -658,6 +669,28 @@
       };
     }
 
+    function applyCycle2SharesPatch(targetState, force = false) {
+      const patches = Array.isArray(targetState.appliedPatches) ? [...targetState.appliedPatches] : [];
+      if (!force && patches.includes(PATCH_ID)) return targetState;
+
+      if (!targetState.records) targetState.records = {};
+      Object.entries(C2_SHARES_PATCH).forEach(([noStr, cfg]) => {
+        const no = Number(noStr);
+        if (!targetState.records[no]) targetState.records[no] = {};
+        const prev = targetState.records[no]["2026-11"] || { shares: 0, welfare: 0, note: "" };
+        const wNote = (prev.note || "").split("·").map(x => x.trim()).filter(x => x && !x.startsWith("C2 Shares")).join(" · ");
+        targetState.records[no]["2026-11"] = {
+          shares: cfg.shares,
+          welfare: Number(prev.welfare || 0),
+          note: wNote ? `${cfg.note} · ${wNote}` : cfg.note
+        };
+      });
+
+      if (!patches.includes(PATCH_ID)) patches.push(PATCH_ID);
+      targetState.appliedPatches = patches;
+      return targetState;
+    }
+
     function buildDefaultState() {
       const records = {};
       const members = INITIAL_MEMBERS.map(normalizeMember);
@@ -686,8 +719,9 @@
         });
       });
 
-      return {
+      const built = {
         updatedAt: new Date().toISOString(),
+        appliedPatches: [PATCH_ID],
         groupLogo: "",
         members,
         records,
@@ -698,6 +732,7 @@
           { order: 4, name: "Sammy Rioba", status: "Pending Settlement" }
         ]
       };
+      return applyCycle2SharesPatch(built, true);
     }
 
     function enforceRosterAndBaseline(targetState) {
@@ -706,7 +741,8 @@
       const members = INITIAL_MEMBERS.map(init => {
         const existing = byNo.get(init.no);
         if (!existing) return normalizeMember(init);
-        return normalizeMember({ ...init, ...existing, no: init.no });
+        const keepName = init.no === 27 ? init.name : (existing.name || init.name);
+        return normalizeMember({ ...init, ...existing, no: init.no, name: keepName });
       });
 
       const records = {};
@@ -720,13 +756,16 @@
         });
       });
 
-      return {
+      const merged = {
         updatedAt: targetState.updatedAt || new Date().toISOString(),
+        appliedPatches: Array.isArray(targetState.appliedPatches) ? [...targetState.appliedPatches] : [],
         groupLogo: isValidDataImage(targetState.groupLogo) ? targetState.groupLogo : "",
         members,
         records,
         visitation: Array.isArray(targetState.visitation) && targetState.visitation.length ? targetState.visitation : base.visitation
       };
+
+      return applyCycle2SharesPatch(merged, false);
     }
 
     function openVaultDB() {
@@ -836,6 +875,7 @@
     function loadLocalStateSync() {
       const keys = [
         PORTAL_CONFIG.STORAGE_KEY,
+        "mabera_20_brothers_v12_c2_updates",
         "mabera_20_brothers_v11_media_vault",
         "mabera_20_brothers_v10_auth_fixed",
         "mabera_20_brothers_v9_vault_hardened"
@@ -846,18 +886,7 @@
           if (raw) {
             const parsed = enforceRosterAndBaseline(JSON.parse(raw));
             if (key !== PORTAL_CONFIG.STORAGE_KEY) {
-              const base = buildDefaultState();
-              [13, 23, 27].forEach(no => {
-                const cur = parsed.records[no] && parsed.records[no]["2026-11"];
-                const def = base.records[no]["2026-11"];
-                if (!cur || Number(cur.shares || 0) === 0) {
-                  parsed.records[no]["2026-11"] = {
-                    shares: def.shares,
-                    welfare: cur ? cur.welfare : def.welfare,
-                    note: cur && cur.note ? `${cur.note} · ${def.note}` : def.note
-                  };
-                }
-              });
+              applyCycle2SharesPatch(parsed, true);
             }
             return parsed;
           }
@@ -885,16 +914,30 @@
 
     async function initVaultAndHydrate() {
       const idbState = await readVaultIDB();
+      const idbHasPatch = idbState && Array.isArray(idbState.appliedPatches) && idbState.appliedPatches.includes(PATCH_ID);
       const idbTime = idbState ? (Date.parse(idbState.updatedAt || 0) || 0) : 0;
       const locTime = Date.parse(state.updatedAt || 0) || 0;
-      if (idbState && idbTime >= locTime) {
+
+      if (idbState && idbHasPatch && idbTime >= locTime) {
         state = enforceRosterAndBaseline(idbState);
+      } else {
+        applyCycle2SharesPatch(state, true);
       }
+
       state = await hydrateMediaVault(state);
       saveState(state);
       refreshAllUI();
-      setSyncStatus(`Media vault active · ${state.members.length} members · Unpaid = 0.`);
+      setSyncStatus(`Media vault active · Patch ${PATCH_ID} applied · ${state.members.length} members.`);
       syncFromCloud(true, false);
+    }
+
+    function reapplyCycle2PatchManual() {
+      if (!isSecretarySession) return;
+      applyCycle2SharesPatch(state, true);
+      saveState(state);
+      refreshAllUI();
+      showToast("Cycle 2 shares patch (#13, #23, #27) re-applied!");
+      pushToCloud("Re-applied C2 shares patch", true);
     }
 
     function togglePinVisibility() {
@@ -925,14 +968,16 @@
         const data = await res.json();
         if (!data || !data.ok || !data.state) return;
 
+        const cloudHasPatch = Array.isArray(data.state.appliedPatches) && data.state.appliedPatches.includes(PATCH_ID);
         const cloudTime = Date.parse(data.state.updatedAt || 0) || 0;
         const localTime = Date.parse(state.updatedAt || 0) || 0;
-        if (!forcePull && cloudTime <= localTime) {
-          setSyncStatus(`Local vault is newer (${new Date(state.updatedAt || Date.now()).toLocaleTimeString()}).`);
+        if (!forcePull && (!cloudHasPatch || cloudTime <= localTime)) {
+          setSyncStatus(`Local vault is authoritative (${new Date(state.updatedAt || Date.now()).toLocaleTimeString()}).`);
           return;
         }
 
         const merged = enforceRosterAndBaseline(data.state);
+        applyCycle2SharesPatch(merged, !cloudHasPatch);
         merged.groupLogo = state.groupLogo || merged.groupLogo || "";
         const localMap = new Map(state.members.map(m => [m.no, m]));
         merged.members = merged.members.map(m => {
@@ -959,7 +1004,7 @@
         saveState(state);
         refreshAllUI();
         setSyncStatus(`Pulled & merged cloud records (${new Date().toLocaleTimeString()}).`);
-        if (!silent) showToast("Pulled cloud records (photos protected).");
+        if (!silent) showToast("Pulled cloud records (C2 patch preserved).");
       } catch (err) {
         setSyncStatus("Cloud offline — using protected media vault.");
         if (!silent) showToast("Cloud sync offline.");
@@ -1269,7 +1314,8 @@
         const rec = (state.records[freshMember.no] && state.records[freshMember.no][c.id]) || { shares: 0, welfare: 0, note: "" };
         sharesPaid += Number(rec.shares || 0);
         welfarePaid += Number(rec.welfare || 0);
-        const sBadge = rec.shares >= PORTAL_CONFIG.SHARES_TARGET ? `<span class="badge b-ok">Cleared</span>` : rec.shares > 0 ? `<span class="badge b-mid">Partial</span>` : `<span class="badge b-due">0 / Unpaid</span>`;
+        const sTarget = (c.id === "2026-11" && C2_SHARES_PATCH[freshMember.no]) ? C2_SHARES_PATCH[freshMember.no].target : PORTAL_CONFIG.SHARES_TARGET;
+        const sBadge = rec.shares >= sTarget ? `<span class="badge b-ok">Cleared</span>` : rec.shares > 0 ? `<span class="badge b-mid">Partial</span>` : `<span class="badge b-due">0 / Unpaid</span>`;
         const wBadge = rec.welfare >= PORTAL_CONFIG.WELFARE_TARGET ? `<span class="badge b-ok">Cleared</span>` : rec.welfare > 0 ? `<span class="badge b-mid">Partial</span>` : `<span class="badge b-due">0 / Unpaid</span>`;
         return `<tr><td><strong>${escapeHtml(c.label)}</strong></td><td>KES ${Number(rec.shares || 0).toLocaleString()}</td><td>${sBadge}</td><td>KES ${Number(rec.welfare || 0).toLocaleString()}</td><td>${wBadge}</td><td>${escapeHtml(rec.note || "-")}</td></tr>`;
       }).join("");
@@ -1353,11 +1399,20 @@
         if (w >= PORTAL_CONFIG.WELFARE_TARGET) clearedCount++;
         else if (w > 0) halfClearedCount++;
         else unclearedCount++;
-        return `<tr><td>${m.no}</td><td><strong>${escapeHtml(m.name)}</strong></td><td>${escapeHtml(m.phone)}</td><td>KES ${s.toLocaleString()}</td><td>KES ${w.toLocaleString()} ${rec.note ? `(${escapeHtml(rec.note)})` : ""}</td><td><button class="pill-badge" style="min-height:34px; padding:4px 10px; font-size:12px;" type="button" onclick="openMemberProfile(${m.no})">Open</button></td></tr>`;
+
+        let fineBalHtml = `<span class="badge b-due">-</span>`;
+        if (selectedCycleId === "2026-11" && C2_SHARES_PATCH[m.no]) {
+          const bal = C2_SHARES_PATCH[m.no].balance;
+          fineBalHtml = bal === 0
+            ? `<span class="badge b-ok">Clean (0)</span>`
+            : `<span class="badge b-mid">Bal ${bal} (of ${C2_SHARES_PATCH[m.no].target})</span>`;
+        }
+
+        return `<tr><td>${m.no}</td><td><strong>${escapeHtml(m.name)}</strong></td><td>${escapeHtml(m.phone)}</td><td>KES ${s.toLocaleString()}</td><td>${fineBalHtml}</td><td>KES ${w.toLocaleString()} ${rec.note ? `(${escapeHtml(rec.note)})` : ""}</td><td><button class="pill-badge" style="min-height:34px; padding:4px 10px; font-size:12px;" type="button" onclick="openMemberProfile(${m.no})">Open</button></td></tr>`;
       }).join("");
 
       const cycleObj = CYCLES.find(c => c.id === selectedCycleId) || CYCLES[0];
-      document.getElementById("cycleTotalsBanner").textContent = `${cycleObj.label}: Shares KES ${sSum.toLocaleString()} (Target ${(state.members.length * PORTAL_CONFIG.SHARES_TARGET).toLocaleString()}) · Welfare KES ${wSum.toLocaleString()}`;
+      document.getElementById("cycleTotalsBanner").textContent = `${cycleObj.label}: Shares KES ${sSum.toLocaleString()} · Welfare KES ${wSum.toLocaleString()}`;
       document.getElementById("welfareSummaryBanner").textContent = `Summary (${cycleObj.label} Welfare): Cleared ${clearedCount} · Half Cleared ${halfClearedCount} · Zero/Uncleared ${unclearedCount}`;
       document.getElementById("visitationBody").innerHTML = state.visitation.map(v => `<tr><td><strong>${v.order}</strong></td><td>${escapeHtml(v.name)}</td><td><span class="badge b-mid">${escapeHtml(v.status)}</span></td></tr>`).join("");
     }
@@ -1404,7 +1459,7 @@
       fresh.groupLogo = keptLogo;
       fresh.members = fresh.members.map(m => {
         const k = keptMembers.find(x => x.no === m.no);
-        return k ? normalizeMember({ ...m, ...k }) : m;
+        return k ? normalizeMember({ ...m, ...k, name: m.name }) : m;
       });
       state = fresh;
       saveState(state);
